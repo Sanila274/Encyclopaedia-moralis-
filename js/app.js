@@ -251,7 +251,7 @@
   var routes = {
     login: viewLogin, home: viewHome, quiz: viewQuizSetup, play: viewPlay, summary: viewSummary,
     history: viewHistory, dictionary: viewDictionary, concept: viewConcept, philosophers: viewPhilosophers,
-    philosopher: viewPhilosopher, timeline: viewTimeline, tree: viewTree, reads: viewReads, progress: viewProgress, bookmarks: viewBookmarks,
+    philosopher: viewPhilosopher, timeline: viewTimeline, tree: viewTree, today: viewToday, reads: viewReads, progress: viewProgress, bookmarks: viewBookmarks,
     settings: viewSettings, about: viewAbout
   };
   var scrollMemory = {};
@@ -303,12 +303,14 @@
     document.body.classList.toggle('logged-out', !user);
     $('#btn-back').style.visibility = (name === 'home' || name === 'login') ? 'hidden' : 'visible';
     $('#btn-back span').textContent = t('back');
-    var activeMap = { play: 'quiz', summary: 'quiz', concept: 'dictionary', bookmarks: 'dictionary', philosopher: 'philosophers', tree: 'timeline', history: 'progress' };
+    var activeMap = { play: 'quiz', summary: 'quiz', concept: 'dictionary', bookmarks: 'dictionary', philosopher: 'philosophers', tree: 'timeline', history: 'progress', today: 'home' };
     var active = activeMap[name] || name;
     $('#mainnav').innerHTML = user ? NAV.map(function (n) {
       return '<a href="#/' + n[0] + '" class="' + (active === n[0] ? 'active' : '') + '">' + esc(t(n[1])) + '</a>';
     }).join('') : '';
-    $('#btn-theme').textContent = isManuscript() ? t('themeToModern') : t('themeToManuscript');
+    var themeLabel = isManuscript() ? t('themeToModern') : t('themeToManuscript');
+    var sp = themeLabel.indexOf(' ');
+    $('#btn-theme').innerHTML = '<span class="tb-icon">' + esc(themeLabel.slice(0, sp)) + '</span> <span class="tb-text">' + esc(themeLabel.slice(sp + 1)) + '</span>';
     $('#btn-theme').title = t('switchTheme');
     $('#btn-lang').textContent = lang() === 'zh' ? 'English' : '中文';
     $('#btn-lang').title = t('switchLanguage');
@@ -405,9 +407,50 @@
     });
   }
 
-  function conceptOfTheDay() {
+  function dayKey(offset) { // 'YYYY-MM-DD' for today (0), yesterday (-1), ...
+    var d = new Date(); d.setDate(d.getDate() + (offset || 0));
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function conceptOfTheDay(offset) {
     var withEx = EM.concepts;
-    return withEx[hash('cotd' + Store.today()) % withEx.length];
+    return withEx[hash('cotd' + (offset ? dayKey(offset) : Store.today())) % withEx.length];
+  }
+
+  /* --- idea of the day: the page the home-screen app opens on --- */
+  function viewToday() {
+    var c = conceptOfTheDay();
+    setTitle(t('ideaOfDay'));
+    var date = new Date().toLocaleDateString(lang() === 'zh' ? 'zh-CN' : 'en-GB', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    var ps = (c.p || []).map(philLink).filter(Boolean);
+    var scen = EM.scenariosByConcept[c.id] || [];
+    var past = [-1, -2, -3, -4, -5, -6].map(function (o) { return { o: o, c: conceptOfTheDay(o) }; });
+    view.innerHTML = '<article class="today">' +
+      '<div class="card today-card dropcap"><div class="eyebrow">' + esc(t('ideaOfDay')) + ' · ' + esc(date) + '</div>' +
+      '<h1 class="today-title">' + esc(L(c.n)) + '</h1><div class="sub big">' + esc(other(c.n)) + '</div>' +
+      '<div class="today-meta">' + catTag(c.c) + levelDots(c.l) + '</div>' +
+      prose(L(c.d)) +
+      (c.ex ? '<div class="today-ex"><h3>' + esc(t('example')) + '</h3>' + prose(L(c.ex)) + '</div>' : '') +
+      (c.q ? quoteBlock(c.q) : '') +
+      (ps.length ? '<div class="chips">' + ps.join('') + '</div>' : '') +
+      '<div class="btn-row today-actions">' +
+      '<a class="btn btn-primary" href="#/concept/' + c.id + '">' + esc(t('readMore')) + '</a>' +
+      (c.ex || scen.length ? '<button class="btn btn-ghost" id="today-practice">' + esc(t('practiceThis')) + '</button>' : '') +
+      '<a class="btn btn-ghost" href="#/home">' + esc(t('continueHome')) + ' →</a></div></div>' +
+      '<section class="card today-past"><h2>' + esc(t('earlierIdeas')) + '</h2><ul>' + past.map(function (x) {
+        var d = new Date(); d.setDate(d.getDate() + x.o);
+        var label = x.o === -1 ? t('yesterday') : d.toLocaleDateString(lang() === 'zh' ? 'zh-CN' : 'en-GB', { weekday: 'short', month: 'short', day: 'numeric' });
+        return '<li><span class="muted small">' + esc(label) + '</span> <a href="#/concept/' + x.c.id + '">' + esc(L(x.c.n)) + '</a></li>';
+      }).join('') + '</ul>' +
+      (isStandalone() ? '' : '<p class="small muted">' + esc(t('installTip')) + '</p>') + '</section></article>';
+    var pr = $('#today-practice');
+    if (pr) pr.addEventListener('click', function () {
+      var ids = scen.map(function (s) { return 'sc:' + s; });
+      if (c.ex) ids.unshift('id:' + c.id);
+      startSession(lastOpts, ids);
+    });
+  }
+  function isStandalone() {
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
   }
 
   function stats() {
@@ -434,7 +477,7 @@
       '<div class="grid home-grid">' +
       '<a class="card cta cta-quiz" href="#/quiz"><span class="cta-icon">⚖</span><h2>' + esc(t('navQuiz')) + '</h2><p>' + esc(t('quizBlurb')) + '</p></a>' +
       '<a class="card cta cta-dict" href="#/dictionary"><span class="cta-icon">📖</span><h2>' + esc(t('navDictionary')) + '</h2><p>' + esc(t('dictBlurb', { n: EM.concepts.length })) + '</p></a>' +
-      '<div class="card cotd"><div class="eyebrow">' + esc(t('conceptOfDay')) + '</div>' +
+      '<div class="card cotd"><div class="eyebrow"><a href="#/today">' + esc(t('conceptOfDay')) + ' →</a></div>' +
       '<h2><a href="#/concept/' + c.id + '">' + esc(L(c.n)) + '</a></h2><div class="sub">' + esc(other(c.n)) + '</div>' +
       catTag(c.c) + prose(L(c.d)) +
       (c.q ? quoteBlock(c.q) : '') +
@@ -1347,7 +1390,7 @@
       '<p class="muted">' + esc(t('nameMeaning')) + '</p></div></div>' +
       '<section class="card dropcap"><h2>' + esc(t('aboutHeading')) + '</h2>' + prose(t('aboutText')) + '</section>' +
       '<section class="card"><h2>' + esc(t('howHeading')) + '</h2><ol class="how">' +
-      ['how1', 'how2', 'how3', 'how4', 'how5', 'how6', 'how7'].map(function (k) { return '<li>' + inline(t(k)) + '</li>'; }).join('') + '</ol></section>' +
+      ['how1', 'how2', 'how3', 'how4', 'how5', 'how6', 'how7', 'how8'].map(function (k) { return '<li>' + inline(t(k)) + '</li>'; }).join('') + '</ol></section>' +
       '<section class="card"><h2>' + esc(t('whatsInside')) + '</h2><p>' + esc(t('footerCount', { c: EM.concepts.length, p: Object.keys(EM.philosophers).length, s: EM.scenarios.length })) + '</p><ul class="cat-about">' + catsList + '</ul></section>' +
       '<section class="card"><h2>' + esc(t('accuracyHeading')) + '</h2>' + prose(t('accuracyText')) + '</section>' +
       '<section class="card"><h2>' + esc(t('privacyHeading')) + '</h2>' + prose(t('privacyText')) + '</section>' +
@@ -1358,5 +1401,9 @@
 
   /* ---------- start ---------- */
   EM.debug = { buildQuestion: buildQuestion, candidateIds: candidateIds };
+  // offline support and "Add to Home Screen" (needs http/https, so not when opened as a file)
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
   route();
 })();

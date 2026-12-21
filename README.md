@@ -12,6 +12,7 @@
 - **Two looks**, switchable any time: a clean dark modern one, and a medieval manuscript with parchment, blackletter, drop caps, page-turn animation and a quill that writes your answer.
 - **English and 中文**, switchable any time. Everything (questions, explanations, dictionary) is written in both. English mode shows English only; Chinese mode adds the English original as a small subtitle.
 - In-app Back button, keyboard shortcuts (1–4, H, Enter, N), built for laptop and desktop screens.
+- **Home-screen app.** On iPhone or iPad, open the site in Safari, tap Share, then “Add to Home Screen”. It gets its own icon, opens full screen on the **Idea of the day** page, and works offline once visited (`manifest.webmanifest`, `sw.js`). Android and desktop Chrome offer “Install app”.
 - Login is just a name, stored only on this device (localStorage). Progress can be exported and imported as a file in Settings.
 
 ## Running it
