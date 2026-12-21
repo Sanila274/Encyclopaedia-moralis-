@@ -102,6 +102,24 @@
     var c = cat(id);
     return '<span class="cat-tag" style="--cat:' + (c.color || 'var(--accent)') + '">' + esc(L(c.n)) + '</span>';
   }
+  // a yes/no question in the app's own look, instead of the browser's confirm() box
+  function askConfirm(msg, onYes) {
+    var back = document.createElement('div');
+    back.className = 'modal-back';
+    back.innerHTML = '<div class="card modal" role="alertdialog" aria-modal="true"><p>' + esc(msg) + '</p>' +
+      '<div class="btn-row"><button class="btn btn-ghost" data-a="no">' + esc(t('cancel')) + '</button>' +
+      '<button class="btn btn-bad" data-a="yes">' + esc(t('confirmYes')) + '</button></div></div>';
+    function close() { back.remove(); document.removeEventListener('keydown', key); }
+    function key(e) { if (e.key === 'Escape') close(); }
+    back.addEventListener('click', function (e) {
+      var a = e.target.dataset && e.target.dataset.a;
+      if (e.target === back || a === 'no') close();
+      else if (a === 'yes') { close(); onYes(); }
+    });
+    document.addEventListener('keydown', key);
+    document.body.appendChild(back);
+    $('[data-a="no"]', back).focus();
+  }
   function ornament() { return '<div class="ornament" aria-hidden="true"><span>❦</span></div>'; }
   function toast(msg) {
     var el = document.createElement('div');
@@ -1372,10 +1390,10 @@
       });
     });
     $('#reset').addEventListener('click', function () {
-      if (confirm(t('confirmReset'))) { Store.resetProgress(); toast(t('saved')); rerender(); }
+      askConfirm(t('confirmReset'), function () { Store.resetProgress(); toast(t('saved')); rerender(); });
     });
     $('#delete').addEventListener('click', function () {
-      if (confirm(t('confirmDelete'))) { Store.deleteProfile(p.name); go('#/login'); }
+      askConfirm(t('confirmDelete'), function () { Store.deleteProfile(p.name); go('#/login'); });
     });
   }
 

@@ -125,3 +125,22 @@
     linear-gradient(90deg, rgba(120, 80, 30, .25) 0%, rgba(255, 245, 220, 0) 12%, rgba(255, 245, 220, 0) 80%, rgba(90, 60, 20, .35) 100%),
     linear-gradient(#efdfb6, #e6cf98);
 }
+
+/* form controls: an ink-drawn box that gets a pen nib when ticked, not a blue browser tick */
+[data-theme="manuscript"] input[type=checkbox] {
+  width: 1.35rem; height: 1.35rem; border: 1.6px solid var(--heading);
+  border-radius: 3px 5px 2px 6px / 5px 2px 6px 3px; background-color: rgba(255, 250, 232, .7);
+  box-shadow: inset 0 0 4px rgba(150, 100, 40, .25);
+}
+[data-theme="manuscript"] input[type=checkbox]:hover { border-color: var(--accent); }
+[data-theme="manuscript"] input[type=checkbox]:checked {
+  background-color: rgba(255, 250, 232, .7); border-color: var(--heading);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg transform='rotate%2835 12 12%29'%3E%3Cpath d='M12 1.5c3.2 3 5.3 6.4 5.6 9.6L12 22.5 6.4 11.1C6.7 7.9 8.8 4.5 12 1.5z' fill='%233a2814'/%3E%3Cpath d='M12 9.2V21' stroke='%23f3e5c0' stroke-width='1.1'/%3E%3Ccircle cx='12' cy='9.2' r='1.6' fill='%23f3e5c0'/%3E%3Cpath d='M8.2 5.2h7.6' stroke='%238b2a14' stroke-width='1.4'/%3E%3C/g%3E%3C/svg%3E"); background-size: 115%; animation: nib-in .35s ease-out;
+}
+@keyframes nib-in { from { background-size: 0%; opacity: 0; } 60% { background-size: 130%; opacity: 1; } to { background-size: 115%; } }
+[data-theme="manuscript"] select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M1 1.8c2.5 1.4 4.6 3.9 7 6.6 2.3-2.8 4.4-5.1 7-6.7' fill='none' stroke='%234a1c0c' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); background-size: .9rem; background-repeat: no-repeat; background-position: right .8rem center; font-family: var(--font-body); }
+[data-theme="manuscript"] input[type=search]::-webkit-search-cancel-button { filter: sepia(1) saturate(3) hue-rotate(-20deg) brightness(.6); }
+[data-theme="manuscript"] ::selection { background: rgba(139, 42, 20, .22); color: var(--heading); }
+html[data-theme="manuscript"] { scrollbar-color: #8b6a3e #d9bf8a; }
+[data-theme="manuscript"] .modal { border-radius: 4px; font-family: var(--font-body); }
+[data-theme="manuscript"] input[type=checkbox] { background-repeat: no-repeat; background-position: center; }
