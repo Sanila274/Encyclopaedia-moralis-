@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="modern">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Encyclopaedia Moralis</title>
+  <meta name="description" content="Encyclopaedia Moralis: learn philosophy through scenarios, and explore a dictionary of moral ideas, fallacies and philosophical concepts.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=UnifrakturMaguntia&family=Homemade+Apple&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/theme-modern.css">
+  <link rel="stylesheet" href="css/theme-manuscript.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar" id="topbar">
+      <button class="btn-back" id="btn-back" type="button" aria-label="Back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-i18n="back">Back</span>
+      </button>
+      <a class="brand" href="#/home">
+        <img src="assets/logo.svg" alt="" class="brand-logo">
+        <span class="brand-name">Encyclopaedia Moralis</span>
+      </a>
+      <nav class="mainnav" id="mainnav"></nav>
+      <div class="topbar-tools">
+        <button class="tool-btn" id="btn-theme" type="button"></button>
+        <button class="tool-btn" id="btn-lang" type="button"></button>
+        <a class="tool-btn user-chip" id="user-chip" href="#/settings"></a>
+      </div>
+    </header>
+    <main id="view" class="view" tabindex="-1"></main>
+    <footer class="footer" id="footer"></footer>
+  </div>
+  <div id="page-turn" class="page-turn" aria-hidden="true"><div class="page-turn-leaf"></div></div>
+
+  <!-- Data: each file adds to window.EM. To add concepts, append to a data/concepts-*.js file. -->
+  <script src="js/i18n.js"></script>
+  <script src="data/categories.js"></script>
+  <script src="data/philosophers.js"></script>
+  <script src="data/philosophers-modern.js"></script>
+  <script src="data/concepts-fallacies.js"></script>
+  <script src="data/concepts-logic.js"></script>
+  <script src="data/concepts-ethics.js"></script>
+  <script src="data/concepts-epistemology.js"></script>
+  <script src="data/concepts-metaphysics.js"></script>
+  <script src="data/concepts-existentialism.js"></script>
+  <script src="data/concepts-political.js"></script>
+  <script src="data/concepts-mind-language-science.js"></script>
+  <script src="data/concepts-religion-aesthetics.js"></script>
+  <script src="data/concepts-eastern.js"></script>
+  <script src="data/concepts-continental.js"></script>
+  <script src="data/concepts-ancient.js"></script>
+  <script src="data/concepts-thought-experiments.js"></script>
+  <script src="data/scenarios.js"></script>
+  <script src="data/scenarios-existential.js"></script>
+  <script src="data/scenarios-knowledge-mind.js"></script>
+  <script src="data/scenarios-fallacies.js"></script>
+  <script src="data/scenarios-world.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/quill.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
