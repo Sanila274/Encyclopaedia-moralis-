@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#c39a4b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Placeholder logo: a seated thinker holding a balance (feather and heart), resting on an open book. To be replaced by the hand-drawn logo. -->
+  <!-- balance beam and chains -->
+  <line x1="50" y1="12" x2="50" y2="26"/>
+  <circle cx="50" cy="10" r="2.2" fill="#c39a4b"/>
+  <line x1="18" y1="18" x2="82" y2="18"/>
+  <path d="M18 18 L10 36 M18 18 L26 36"/>
+  <path d="M82 18 L74 36 M82 18 L90 36"/>
+  <path d="M8 36 Q18 44 28 36 Z"/>
+  <path d="M72 36 Q82 44 92 36 Z"/>
+  <!-- heart on left pan -->
+  <path d="M18 34 C14 30 12 27 15 25.5 C17 24.5 18 26 18 27 C18 26 19 24.5 21 25.5 C24 27 22 30 18 34 Z" fill="#c39a4b" stroke-width="1"/>
+  <!-- feather on right pan -->
+  <path d="M77 35 C80 28 85 23 89 22 C88 27 84 32 77 35 Z" stroke-width="1.4"/>
+  <path d="M77 35 L86 25" stroke-width="1"/>
+  <!-- thinker: head resting on hand, seated -->
+  <circle cx="50" cy="34" r="6"/>
+  <path d="M44 42 C40 46 39 54 41 62 L58 62 C60 55 59 47 55 43"/>
+  <path d="M46 47 C50 50 53 46 52 40"/>
+  <path d="M41 62 L38 72 M58 62 L62 72"/>
+  <!-- open book -->
+  <path d="M14 74 C26 70 40 71 50 77 C60 71 74 70 86 74 L86 90 C74 86 60 87 50 92 C40 87 26 86 14 90 Z"/>
+  <line x1="50" y1="77" x2="50" y2="92"/>
+  <path d="M22 78 C30 76 38 77 44 80 M22 83 C30 81 38 82 44 85 M56 80 C62 77 70 76 78 78 M56 85 C62 82 70 81 78 83" stroke-width="1.2"/>
+</svg>
