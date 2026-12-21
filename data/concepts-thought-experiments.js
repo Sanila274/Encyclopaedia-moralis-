@@ -1,6 +1,10 @@
 /* Famous thought experiments (category 'thought'), plus pragmatism and Montaigne's scepticism
    which several of them point to. Same format as concepts-fallacies.js. */
 EM.addPhilosophers({
+  laplace: { n: ['Pierre-Simon Laplace', '皮埃尔-西蒙·拉普拉斯'], y: [1749, 1827], s: ['Mathematics; determinism', '数学；决定论'],
+    b: ['French mathematician and astronomer who developed probability theory and celestial mechanics, and described an intellect that, knowing all forces and positions at one instant, could predict the whole future: a classic picture of determinism.',
+      '法国数学家和天文学家，发展了概率论和天体力学，并描述了一种智能：只要知道某一瞬间的所有力和位置，就能预测整个未来。这是决定论的经典图景。'],
+    w: [['Celestial Mechanics', '天体力学', 1799], ['A Philosophical Essay on Probabilities', '概率的哲学随笔', 1814]], inf: ['leibniz'] },
   bostrom: { n: ['Nick Bostrom', '尼克·博斯特罗姆'], y: [1973, null], s: ['Analytic philosophy; existential risk', '分析哲学；生存风险'],
     b: ['Swedish philosopher, long at Oxford, known for the simulation argument and for work on the risks of advanced artificial intelligence.',
       '瑞典哲学家，长期任职于牛津大学，以模拟论证以及对先进人工智能风险的研究而闻名。'],

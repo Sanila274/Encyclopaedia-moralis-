@@ -173,5 +173,5 @@ EM.addConcepts('metaphysics', [
       '皮埃尔-西蒙·拉普拉斯在1814年设想的一个智者：它在某一时刻知道一切作用力和每个粒子的位置，因此能计算出整个过去与未来。它形象地表达了决定论；量子力学和混沌理论常被引用来反驳它。'],
     ex: ['A mathematician imagines a vast mind that, given the exact state of every atom in the universe right now, could write tomorrow’s newspaper, and every newspaper after it, without error.',
       '一位数学家设想一个巨大的心灵：只要知道此刻宇宙中每个原子的精确状态，它就能毫无差错地写出明天的报纸，以及之后的每一份报纸。'],
-    p: [], r: ['determinism'] }
+    p: ['laplace'], r: ['determinism', 'hard-determinism'] }
 ]);
