@@ -44,10 +44,34 @@ EM.scenarios.forEach(s => {
   ['s', 'q', 'x'].forEach(k => { if (!s[k] || !s[k][0] || !s[k][1]) problems.push(`scenario ${s.id}: missing ${k}`); });
   s.o.forEach((o, i) => { if (!o[0] || !o[1]) problems.push(`scenario ${s.id}: option ${i} missing a language`); });
 });
+// philosophy reads
+const readIds = new Set();
+(EM.reads || []).forEach(r => {
+  if (readIds.has(r.id)) problems.push(`read ${r.id}: duplicate id`);
+  readIds.add(r.id);
+  [].concat(r.by || []).forEach(p => { if (!EM.philosophers[p]) problems.push(`read ${r.id}: unknown thinker ${p}`); });
+  if (!EM.catById[r.c]) problems.push(`read ${r.id}: unknown category ${r.c}`);
+  if (!['book', 'dialogue', 'essay', 'guide'].includes(r.k)) problems.push(`read ${r.id}: bad kind ${r.k}`);
+  if (!/^https:\/\//.test(r.url || '')) problems.push(`read ${r.id}: url must be https`);
+  ['t', 'd'].forEach(k => { if (!r[k] || !r[k][0] || !r[k][1]) problems.push(`read ${r.id}: missing ${k}`); });
+  if (r.k !== 'guide' && r.y == null) problems.push(`read ${r.id}: missing year`);
+});
+const urls = {};
+(EM.reads || []).forEach(r => { if (urls[r.url]) problems.push(`read ${r.id}: same link as ${urls[r.url]}`); urls[r.url] = r.id; });
+// tree branches: every thinker on exactly one branch
+const onTree = {};
+(EM.treeLanes || []).forEach(l => l.m.forEach(id => {
+  if (!EM.philosophers[id]) problems.push(`tree ${l.id}: unknown thinker ${id}`);
+  if (onTree[id]) problems.push(`tree: ${id} is on two branches (${onTree[id]}, ${l.id})`);
+  onTree[id] = l.id;
+}));
+Object.entries(EM.treeKey || {}).forEach(([p, c]) => { if (!EM.philosophers[p] || !EM.byId[c]) problems.push(`tree key idea: ${p} -> ${c}`); });
+Object.keys(EM.philosophers).forEach(id => { if (!onTree[id]) problems.push(`tree: ${id} is on no branch (add it to data/tree.js)`); });
 const usedThinkers = new Set(EM.concepts.flatMap(c => c.p || []));
 const unused = Object.keys(EM.philosophers).filter(p => !usedThinkers.has(p));
 console.log('Concepts:', EM.concepts.length, byCat);
 console.log('Thinkers:', Object.keys(EM.philosophers).length, '| not linked to any concept:', unused.join(', ') || 'none');
 console.log('Scenarios:', EM.scenarios.length);
+console.log('Reads:', (EM.reads || []).length);
 console.log(problems.length ? problems.join('\n') : 'No problems found.');
 process.exitCode = problems.length ? 1 : 0;

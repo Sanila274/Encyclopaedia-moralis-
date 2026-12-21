@@ -265,7 +265,7 @@ EM.addPhilosophers({
       '澳大利亚哲学家，提出了反对物理主义的“知识论证”（玛丽的房间），但后来他本人转而接受物理主义。'], w: [['Epiphenomenal Qualia', '副现象的感受质', 1982], ['What Mary Didn’t Know', '玛丽不知道的事', 1986]], inf: [] },
   singer: { n: ['Peter Singer', '彼得·辛格'], y: [1946, null], s: ['Utilitarianism; effective altruism', '功利主义；有效利他主义'],
     b: ['Australian philosopher whose Animal Liberation attacked “speciesism” and whose drowning-child argument holds that the affluent are obliged to give much more to relieve poverty.',
-      '澳大利亚哲学家，其《动物解放》抨击“物种歧视”，他的“溺水儿童”论证主张富裕者有义务捐出更多以减轻贫困。'], w: [['Famine, Affluence, and Morality', '饥荒、富裕与道德', 1972], ['Animal Liberation', '动物解放', 1975], ['Practical Ethics', '实践伦理学', 1979], ['The Life You Can Save', '你能拯救的生命', 2009]], inf: ['bentham', 'mill', 'sidgwick'] },
+      '澳大利亚哲学家，其《动物解放》抨击“物种歧视”，他的“溺水儿童”论证主张富裕者有义务捐出更多以减轻贫困。'], w: [['Famine, Affluence, and Morality', '饥荒、富裕与道德', 1972], ['Animal Liberation', '动物解放', 1975], ['Practical Ethics', '实践伦理学', 1979], ['The Life You Can Save', '你能拯救的生命', 2009]], inf: ['bentham', 'mill', 'sidgwick', 'hare'] },
   nussbaum: { n: ['Martha Nussbaum', '玛莎·努斯鲍姆'], y: [1947, null], s: ['Capabilities approach; neo-Aristotelianism', '可行能力进路；新亚里士多德主义'],
     b: ['American philosopher who, with the economist Amartya Sen, developed the capabilities approach to justice, and has written on emotions, Greek tragedy and the fragility of goodness.',
       '美国哲学家，与经济学家阿马蒂亚·森共同发展了正义的“可行能力进路”，并就情感、希腊悲剧和善的脆弱性著书立说。'], w: [['The Fragility of Goodness', '善的脆弱性', 1986], ['Creating Capabilities', '创造能力', 2011]], inf: ['aristotle', 'rawls', 'seneca'] },
