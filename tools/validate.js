@@ -65,6 +65,7 @@ const onTree = {};
   if (onTree[id]) problems.push(`tree: ${id} is on two branches (${onTree[id]}, ${l.id})`);
   onTree[id] = l.id;
 }));
+Object.entries(EM.treeKey || {}).forEach(([p, c]) => { if (!EM.philosophers[p] || !EM.byId[c]) problems.push(`tree key idea: ${p} -> ${c}`); });
 Object.keys(EM.philosophers).forEach(id => { if (!onTree[id]) problems.push(`tree: ${id} is on no branch (add it to data/tree.js)`); });
 const usedThinkers = new Set(EM.concepts.flatMap(c => c.p || []));
 const unused = Object.keys(EM.philosophers).filter(p => !usedThinkers.has(p));

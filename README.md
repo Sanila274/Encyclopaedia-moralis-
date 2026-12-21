@@ -5,11 +5,12 @@
 ## What is inside
 
 - **Quiz.** 145 hand-written scenarios plus a question generated from every dictionary entry’s example. Every question has four choices *and* a box to write your own answer. A hint gives the branch and a philosopher, never the answer. After answering you see right or wrong, the branch, the philosophers, a full explanation and the dictionary entries involved. A written-only answer shows the real answer and you mark yourself (no AI grading, so it costs nothing to run).
-- **Dictionary.** 475 entries in 18 branches: fallacies, logic, moral theories, metaethics, applied ethics, ancient, Chinese/Indian/Buddhist, epistemology, metaphysics, mind, existentialism, German idealism and critical theory, political, science, language, religion, aesthetics and thought experiments. Each has a definition, an example, key thinkers, related and opposing ideas, and many have a checked primary-source quote.
-- **Thinkers and timeline.** 170 philosophers with dates, schools, short biographies, main works and who influenced whom.
+- **Dictionary.** 657 entries in 18 branches: fallacies, logic, moral theories, metaethics, applied ethics, ancient, Chinese/Indian/Buddhist, epistemology, metaphysics, mind, existentialism, German idealism and critical theory, political, science, language, religion, aesthetics and thought experiments. Each has a definition, an example, key thinkers, related and opposing ideas, and many have a checked primary-source quote.
+- **Thinkers, timeline and branching tree.** 199 philosophers with dates, schools, short biographies, main works and who influenced whom. The timeline has a list view and a **branching tree**: 15 traditions laid out by year of birth, with curves for every influence. Click a thinker to see their key ideas and light up their whole lineage.
+- **Philosophy reads.** 95 classic texts and guides you can read free and legally online: dialogues, books and essays on Project Gutenberg (public domain in the US) and Stanford Encyclopedia of Philosophy guides. Thinker pages list their free works.
 - **Progress.** Streaks, badges (one per branch, e.g. “Stoic”, “Existentialist”), mastery per concept, bookmarks, concept of the day, and a list of every past question.
 - **Two looks**, switchable any time: a clean dark modern one, and a medieval manuscript with parchment, blackletter, drop caps, page-turn animation and a quill that writes your answer.
-- **English and 中文**, switchable any time. Everything (questions, explanations, dictionary) is written in both.
+- **English and 中文**, switchable any time. Everything (questions, explanations, dictionary) is written in both. English mode shows English only; Chinese mode adds the English original as a small subtitle.
 - In-app Back button, keyboard shortcuts (1–4, H, Enter, N), built for laptop and desktop screens.
 - Login is just a name, stored only on this device (localStorage). Progress can be exported and imported as a file in Settings.
 
@@ -30,6 +31,8 @@ All content lives in `data/` as plain JavaScript files, with English and Chinese
 - `data/concepts-*.js`: dictionary entries (`EM.addConcepts(category, [...])`). The format is described at the top of `data/concepts-fallacies.js`.
 - `data/philosophers*.js`: thinkers (`EM.addPhilosophers({...})`).
 - `data/scenarios*.js`: quiz scenarios (`EM.addScenarios([...])`). The format is described at the top of `data/scenarios.js`.
+- `data/reads.js`: Philosophy reads (`EM.addReads([...])`). Only link texts that are free and legal to read.
+- `data/tree.js`: which branch of the tree each thinker sits on, and an optional key idea to show under their name. Every thinker must be on exactly one branch.
 
 New files need a `<script>` line in `index.html`. Then check everything with:
 
@@ -42,3 +45,7 @@ It reports unknown thinkers or cross-links, missing translations, wrong answer i
 ## Logo
 
 `assets/logo.svg` is a placeholder (a thinker, a scale with a heart and a feather, and a book). Replace it with the final drawing, keeping the file name.
+
+---
+
+© Encyclopaedia Moralis · by Sanila.N.K

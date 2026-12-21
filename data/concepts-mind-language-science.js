@@ -29,7 +29,7 @@ EM.addConcepts('mind', [
       '这种观点由U·T·普莱斯和J·J·C·斯马特在1950年代发展：心理状态就是大脑状态，正如闪电就是放电一样。'],
     ex: ['A scientist says that being in pain doesn’t merely go along with certain nerve fibres firing: pain just *is* that firing, discovered in the way we discovered that water is H₂O.',
       '一位科学家说，疼痛不只是伴随着某些神经纤维的放电：疼痛*就是*那种放电，正如我们发现水就是H₂O那样。'],
-    p: [], r: ['physicalism'], o: ['functionalism', 'substance-dualism'] },
+    p: ['smart'], r: ['physicalism', 'multiple-realizability', 'eliminative-materialism'], o: ['functionalism', 'substance-dualism'] },
   { id: 'functionalism', l: 3, n: ['Functionalism', '功能主义'],
     d: ['The view that a mental state is defined by what it does, its causal role between inputs, other states and behaviour, not by what it is made of. So in principle minds could run on silicon as well as neurons. Hilary Putnam proposed an early version, later rejecting it.',
       '这种观点认为心理状态由其作用来界定，即它在输入、其他状态与行为之间所扮演的因果角色，而不是由它的构成材料来界定。因此原则上心灵既可以在神经元上运行，也可以在硅上运行。希拉里·普特南提出过一个早期版本，后来又放弃了。'],

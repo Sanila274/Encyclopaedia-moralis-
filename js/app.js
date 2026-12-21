@@ -1007,7 +1007,10 @@
     var list = (main.length ? main : all).slice();
     // a thinker's own theories first; fallacies they named and cases about them after
     var rank = function (cid) { var c = concept(cid).c; return c === 'fallacy' || c === 'applied' ? 1 : 0; };
-    return list.sort(function (a, b) { return rank(a) - rank(b); });
+    list.sort(function (a, b) { return rank(a) - rank(b); });
+    var key = (EM.treeKey || {})[id];
+    if (key && concept(key)) list = [key].concat(list.filter(function (x) { return x !== key; }));
+    return list;
   }
   var treeOpts = { ideas: false, lineage: true, sel: null };
   var measureCtx = null;
