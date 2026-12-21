@@ -49,7 +49,8 @@ img { max-width: 100%; }
 .brand { display: flex; align-items: center; gap: .55rem; color: var(--heading); text-decoration: none !important; white-space: nowrap; }
 .brand-logo { width: 34px; height: 34px; }
 .brand-name { font-family: var(--font-brand); font-size: 1.18rem; letter-spacing: .01em; }
-.mainnav { display: flex; gap: .15rem; flex: 1; justify-content: center; flex-wrap: wrap; }
+.mainnav { display: flex; gap: .15rem; flex: 1; justify-content: center; flex-wrap: nowrap; min-width: 0; }
+.mainnav a { white-space: nowrap; }
 .mainnav a { padding: .4rem .7rem; border-radius: var(--radius); color: var(--muted); font-size: .93rem; text-decoration: none; }
 .mainnav a:hover { color: var(--text); background: var(--surface-2); }
 .mainnav a.active { color: var(--heading); background: var(--surface-2); box-shadow: inset 0 -2px 0 var(--accent); }
@@ -327,8 +328,12 @@ textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
 .cat-about li { margin-bottom: .35rem; }
 
 /* ---------- laptop and smaller ---------- */
-@media (max-width: 1180px) {
-  .mainnav a { padding: .35rem .5rem; font-size: .88rem; }
+@media (max-width: 1480px) {
+  .topbar { gap: .6rem; }
+  .mainnav { gap: 0; }
+  .mainnav a { padding: .38rem .5rem; font-size: .9rem; }
+}
+@media (max-width: 1300px) {
   .brand-name { display: none; }
 }
 @media (max-width: 900px) {

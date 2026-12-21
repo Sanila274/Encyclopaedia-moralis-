@@ -76,7 +76,7 @@
 [data-theme="manuscript"] .btn, [data-theme="manuscript"] .seg-btn, [data-theme="manuscript"] .tool-btn { font-family: var(--font-head); letter-spacing: .03em; }
 [data-theme="manuscript"] .option { background: rgba(255, 248, 225, .45); }
 [data-theme="manuscript"] .opt-letter { font-family: var(--font-brand); font-size: 1.05rem; background: transparent; color: var(--accent); border-color: var(--accent); }
-[data-theme="manuscript"] .cat-tag { text-transform: none; letter-spacing: .02em; font-size: .82rem; font-family: var(--font-head); }
+[data-theme="manuscript"] .cat-tag { text-transform: none; letter-spacing: .02em; font-size: .82rem; font-family: var(--font-head); color: color-mix(in srgb, var(--cat, var(--accent)) 55%, #2a1608); background: color-mix(in srgb, var(--cat, var(--accent)) 12%, transparent); }
 [data-theme="manuscript"] .quote { border-left: 0; background: transparent; text-align: center; padding: .6rem 1.5rem; }
 [data-theme="manuscript"] .quote p { font-size: 1.12em; }
 [data-theme="manuscript"] .quote::before { content: '❧'; display: block; color: var(--accent); font-size: 1.3rem; font-style: normal; }

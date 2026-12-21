@@ -134,7 +134,7 @@
       (ca.x || []).indexOf(b) >= 0 || (cb.x || []).indexOf(a) >= 0;
   }
 
-  function hintFor(conceptIds, philIds, catId, answerName) {
+  function hintFor(conceptIds, philIds, catId, answerName, noLetter) {
     var parts = [];
     var c = cat(catId);
     parts.push([t('hintCategory', { x: c.n[0] }), EM.strings.zh.hintCategory.replace('{x}', c.n[1])]);
@@ -150,7 +150,7 @@
     } else if (ps.length) {
       var era = EM.eraById[ps[0].era];
       if (era) parts.push([EM.strings.en.hintEra.replace('{x}', era.n[0]), EM.strings.zh.hintEra.replace('{x}', era.n[1])]);
-      if (answerName) parts.push([EM.strings.en.hintLetter.replace('{x}', answerName[0].charAt(0)),
+      if (answerName && !noLetter) parts.push([EM.strings.en.hintLetter.replace('{x}', answerName[0].charAt(0)),
         EM.strings.zh.hintLetter.replace('{x}', answerName[1].charAt(0))]);
     }
     return parts;
@@ -187,7 +187,8 @@
       options: order.map(function (i) { return { label: s.o[i] }; }),
       answer: order.indexOf(s.a),
       explain: s.x, concepts: s.k, phils: s.p || [],
-      hint: s.h ? [s.h] : hintFor(s.k, s.p || (mainConcept && mainConcept.p), s.c || (mainConcept && mainConcept.c), null)
+      // Thinkers named in the right option are left out of the hint, so it never gives the answer away.
+      hint: s.h ? [s.h] : hintFor(s.k, (s.p && s.p.length) ? s.p : (mainConcept && mainConcept.p), s.c || (mainConcept && mainConcept.c), s.o[s.a], true)
     };
   }
 
@@ -784,7 +785,8 @@
       list.sort(function (a, b) {
         if (dict.sort === 'cat' && a.c !== b.c) return EM.cats.indexOf(cat(a.c)) - EM.cats.indexOf(cat(b.c));
         if (dict.sort === 'level' && (a.l || 1) !== (b.l || 1)) return (a.l || 1) - (b.l || 1);
-        return L(a.n).localeCompare(L(b.n), coll);
+        var key = function (c) { return L(c.n).replace(/^[\s"'“”‘’«»(（《「]+/, ''); };
+        return key(a).localeCompare(key(b), coll);
       });
       // if the query matches a name exactly, show that first
       if (q) list.sort(function (a, b) { return (norm(a.n.join(' ')).indexOf(q) < 0) - (norm(b.n.join(' ')).indexOf(q) < 0); });
@@ -983,7 +985,7 @@
     ];
     EM.cats.forEach(function (c) {
       var ids = EM.concepts.filter(function (x) { return x.c === c.id; }).map(function (x) { return x.id; });
-      var m = ids.filter(Store.isMastered).length;
+      var m = ids.filter(function (id) { return Store.isMastered(id); }).length;
       var need = Math.max(1, Math.ceil(ids.length * 0.6));
       list.push({ id: 'cat-' + c.id, icon: c.icon || '◆', title: c.badge, desc: [EM.strings.en.b_cat.replace('{n}', need).replace('{c}', c.n[0]), EM.strings.zh.b_cat.replace('{n}', need).replace('{c}', c.n[1])], ok: m >= need, prog: m + '/' + need });
     });
