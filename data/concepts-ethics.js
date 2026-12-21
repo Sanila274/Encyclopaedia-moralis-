@@ -80,7 +80,7 @@ EM.addConcepts('ethics', [
     d: ['Greek for flourishing or living well. For Aristotle it is the highest human good, the goal of all action: an activity of the soul in accordance with virtue, over a complete life. It is not a passing feeling but a whole life well lived.',
       '希腊语，意为繁盛或活得好。对亚里士多德而言，它是人的最高善，是一切行为的目的：在完整一生中合乎德性的灵魂活动。它不是一种转瞬即逝的感受，而是整个活得好的人生。'],
     ex: ['A retired teacher says her life was happy not because of any one pleasant moment, but because over decades she used her talents well, kept good friends and acted with integrity.',
-      '一位退休教师说，她的人生是幸福的，不是因为某个愉快的时刻，而是因为几十年来她善用了自己的才能，有知心朋友，并且正直地行事。'],
+      '一位退休教师说，她这一生过得很好，不是因为某个愉快的时刻，而是因为几十年来她善用了自己的才能，有知心朋友，并且正直地行事。'],
     p: ['aristotle'], r: ['virtue-ethics', 'golden-mean', 'phronesis'], o: ['hedonism'],
     q: { en: 'For one swallow does not make a summer, nor does one day; and so too one day, or a short time, does not make a man blessed and happy.', zh: '一只燕子造不成春天，一天也不能；同样，一天或短暂的时间也不能使一个人幸福和有福。', by: 'aristotle', w: ['Nicomachean Ethics, I.7', '《尼各马可伦理学》第一卷第七章'] } },
   { id: 'golden-mean', l: 2, n: ['Doctrine of the mean', '中道'], aka: ['Golden mean', '中庸（亚里士多德）'],
