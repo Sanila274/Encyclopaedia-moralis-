@@ -66,6 +66,14 @@ const onTree = {};
   onTree[id] = l.id;
 }));
 Object.entries(EM.treeKey || {}).forEach(([p, c]) => { if (!EM.philosophers[p] || !EM.byId[c]) problems.push(`tree key idea: ${p} -> ${c}`); });
+// answer-option links: one entry per option, each a known concept, a known thinker ("p:id") or null
+Object.entries(EM.optionLinks || {}).forEach(([sid, links]) => {
+  const s = EM.scenarios.find(x => x.id === sid);
+  if (!s) { problems.push(`option links: unknown scenario ${sid}`); return; }
+  if (links.length !== s.o.length) problems.push(`option links ${sid}: ${links.length} links for ${s.o.length} options`);
+  links.forEach(v => { if (v && !(v.indexOf('p:') === 0 ? EM.philosophers[v.slice(2)] : EM.byId[v])) problems.push(`option links ${sid}: unknown ${v}`); });
+});
+EM.scenarios.forEach(s => { if (EM.optionLinks && !EM.optionLinks[s.id]) problems.push(`option links: scenario ${s.id} has none (add it to data/option-links.js)`); });
 Object.keys(EM.philosophers).forEach(id => { if (!onTree[id]) problems.push(`tree: ${id} is on no branch (add it to data/tree.js)`); });
 const usedThinkers = new Set(EM.concepts.flatMap(c => c.p || []));
 const unused = Object.keys(EM.philosophers).filter(p => !usedThinkers.has(p));
