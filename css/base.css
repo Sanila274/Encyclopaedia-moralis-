@@ -195,6 +195,12 @@ textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
 .option.correct { border-color: var(--ok); background: var(--ok-bg); }
 .option.wrong { border-color: var(--bad); background: var(--bad-bg); }
 .option:disabled { cursor: default; }
+.opt-def { justify-self: start; margin: -.35rem 0 .15rem 2.9rem; font-size: .88rem; color: var(--accent); text-decoration: none; border-bottom: 1px dotted currentColor; overflow-wrap: anywhere; }
+.opt-def:hover { border-bottom-style: solid; }
+.opt-def::before { content: '📖 '; }
+.opt-def[href^="#/philosopher"]::before { content: '👤 '; }
+[data-theme="manuscript"] .opt-def::before { content: '☞ '; font-size: 1.15em; }
+[data-theme="manuscript"] .opt-def { font-style: italic; color: var(--link); }
 .opt-letter { flex: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .85rem; background: var(--surface); border: 1px solid var(--border); }
 .option.chosen .opt-letter { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .option.correct .opt-letter { background: var(--ok); color: #fff; border-color: var(--ok); }

@@ -93,6 +93,12 @@
     if (!c) return '';
     return '<a class="chip ' + (cls || '') + '" href="#/concept/' + id + '">' + esc(L(c.n)) + '</a>';
   }
+  function optionLink(o) {
+    var c = o.cid && concept(o.cid), p = o.pid && phil(o.pid);
+    if (c) return '<a class="opt-def" href="#/concept/' + o.cid + '">' + esc(t('optDefinition')) + ': ' + esc(L(c.n)) + ' →</a>';
+    if (p) return '<a class="opt-def" href="#/philosopher/' + o.pid + '">' + esc(t('optThinker')) + ': ' + esc(L(p.n)) + ' →</a>';
+    return '';
+  }
   function philLink(id) {
     var p = phil(id);
     if (!p) return '';
@@ -209,7 +215,10 @@
     return {
       qid: 'sc:' + sid, kind: 'scenario', cat: s.c || (mainConcept && mainConcept.c), level: s.l || 2,
       scenario: s.s, question: s.q,
-      options: order.map(function (i) { return { label: s.o[i] }; }),
+      options: order.map(function (i) {
+        var link = (EM.optionLinks && EM.optionLinks[sid] || [])[i] || null;
+        return link && link.indexOf('p:') === 0 ? { label: s.o[i], pid: link.slice(2) } : { label: s.o[i], cid: link };
+      }),
       answer: order.indexOf(s.a),
       explain: s.x, concepts: s.k, phils: s.p || [],
       // Thinkers named in the right option are left out of the hint, so it never gives the answer away.
@@ -656,6 +665,9 @@
         b.disabled = true;
         if (i === q.answer) b.classList.add('correct');
         if (i === chosen && i !== q.answer) b.classList.add('wrong');
+        // Once answered, each option links to what it names: its dictionary entry or its thinker.
+        var a = optionLink(q.options[i]);
+        if (a) b.insertAdjacentHTML('afterend', a);
       });
       $('#own').disabled = true;
       $('.play-actions').hidden = true;
