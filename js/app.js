@@ -278,7 +278,7 @@
   var routes = {
     login: viewLogin, home: viewHome, quiz: viewQuizSetup, play: viewPlay, summary: viewSummary,
     history: viewHistory, dictionary: viewDictionary, concept: viewConcept, philosophers: viewPhilosophers,
-    philosopher: viewPhilosopher, timeline: viewTimeline, tree: viewTree, today: viewToday, reads: viewReads, progress: viewProgress, bookmarks: viewBookmarks,
+    philosopher: viewPhilosopher, timeline: viewTimeline, tree: viewTree, today: viewToday, reads: viewReads, mine: viewMine, progress: viewProgress, bookmarks: viewBookmarks,
     settings: viewSettings, about: viewAbout
   };
   var scrollMemory = {};
@@ -322,7 +322,7 @@
   }
   var NAV = [
     ['home', 'navHome'], ['quiz', 'navQuiz'], ['dictionary', 'navDictionary'], ['philosophers', 'navPhilosophers'],
-    ['timeline', 'navTimeline'], ['reads', 'navReads'], ['progress', 'navProgress'], ['about', 'navAbout']
+    ['timeline', 'navTimeline'], ['reads', 'navReads'], ['mine', 'navMine'], ['progress', 'navProgress'], ['about', 'navAbout']
   ];
   function applyChrome(name) {
     applyTheme();
@@ -522,6 +522,7 @@
       '</div>' +
       '<a class="card cta" href="#/philosophers"><span class="cta-icon">🏛</span><h2>' + esc(t('navPhilosophers')) + '</h2><p>' + esc(t('philBlurb', { n: Object.keys(EM.philosophers).length })) + '</p></a>' +
       '<a class="card cta" href="#/timeline"><span class="cta-icon">⏳</span><h2>' + esc(t('navTimeline')) + '</h2><p>' + esc(t('timelineBlurb')) + '</p></a>' +
+      '<a class="card cta cta-wide" href="#/mine"><span class="cta-icon">✒</span><h2>' + esc(t('navMine')) + '</h2><p>' + esc(t('mineBlurb')) + (Store.ideas().length ? ' ' + esc(t('mineCount', { n: Store.ideas().length })) + '.' : '') + '</p></a>' +
       '<a class="card cta cta-wide" href="#/reads"><span class="cta-icon">📜</span><h2>' + esc(t('readsTitle')) + '</h2><p>' + esc(t('readsBlurb', { n: EM.reads.length })) + '</p></a>' +
       '</div></section>';
   }
@@ -951,6 +952,614 @@
       (next ? '<a href="#/concept/' + next.id + '">' + esc(L(next.n)) + ' →</a>' : '<span></span>') + '</nav>';
   }
 
+  /* --- Your Philosophy: the person's own notes, mind maps and quote cards, kept on this device --- */
+  var mineQ = '', mineBook = '';
+  function linkName(v) {
+    if (!v) return '';
+    if (v.indexOf('p:') === 0) { var p = phil(v.slice(2)); return p ? L(p.n) : ''; }
+    if (v.indexOf('n:') === 0) { var n = Store.item('ideas', v.slice(2)); return n ? (n.title || snippet(n.text, 40)) : ''; }
+    var c = concept(v); return c ? L(c.n) : '';
+  }
+  function linkHref(v) {
+    if (v.indexOf('p:') === 0) return '#/philosopher/' + v.slice(2);
+    if (v.indexOf('n:') === 0) return '#/mine/' + v.slice(2);
+    return '#/concept/' + v;
+  }
+  function linkChip(v) {
+    var n = linkName(v);
+    if (!n) return '';
+    var cls = v.indexOf('p:') === 0 ? 'chip chip-phil' : v.indexOf('n:') === 0 ? 'chip chip-note' : 'chip';
+    return '<a class="' + cls + '" href="' + linkHref(v) + '">' + esc(n) + '</a>';
+  }
+  // Search box that suggests thinkers, dictionary ideas and (optionally) the person's own notes.
+  function linkSearch(input, box, exclude, onPick, withNotes) {
+    input.addEventListener('input', function () {
+      var q = input.value.trim().toLowerCase();
+      if (q.length < 2) { box.innerHTML = ''; return; }
+      var cands = [];
+      if (withNotes) Store.items('ideas').forEach(function (n) { cands.push(['n:' + n.id, [n.title || snippet(n.text, 40), '']]); });
+      Object.keys(EM.philosophers).forEach(function (id) { cands.push(['p:' + id, EM.philosophers[id].n]); });
+      EM.concepts.forEach(function (c) { cands.push([c.id, c.n]); });
+      var found = cands.map(function (x, i) {
+        var name = (x[1][0] + ' ' + x[1][1]).toLowerCase(), at = name.indexOf(q);
+        if (at < 0 || exclude().indexOf(x[0]) >= 0) return null;
+        return { v: x[0], score: (at === 0 || name[at - 1] === ' ' ? 0 : 100000) + i };
+      }).filter(Boolean).sort(function (a, b) { return a.score - b.score; }).slice(0, 10).map(function (x) { return x.v; });
+      box.innerHTML = found.map(function (v) {
+        var kind = v.indexOf('n:') === 0 ? '✒ ' : v.indexOf('p:') === 0 ? '👤 ' : '';
+        return '<button type="button" class="chip" data-add="' + esc(v) + '">+ ' + kind + esc(linkName(v)) + '</button>';
+      }).join('');
+      $all('[data-add]', box).forEach(function (b) {
+        b.addEventListener('click', function () { input.value = ''; box.innerHTML = ''; onPick(b.dataset.add); });
+      });
+    });
+  }
+  function mineTabs(active) {
+    var tabs = [['notes', '#/mine', 'mineNotes', Store.items('ideas').length], ['maps', '#/mine/maps', 'mineMaps', Store.items('maps').length],
+      ['quotes', '#/mine/quotes', 'mineQuotes', Store.items('quotes').length]];
+    return '<h1>' + esc(t('navMine')) + '</h1><p class="muted">' + esc(t('mineIntro')) + '</p>' +
+      '<nav class="seg mine-tabs">' + tabs.map(function (x) {
+        return '<a href="' + x[1] + '" class="seg-btn' + (x[0] === active ? ' on' : '') + '">' + esc(t(x[2])) + (x[3] ? ' <span class="count">' + x[3] + '</span>' : '') + '</a>';
+      }).join('') + '</nav>';
+  }
+  function download(name, blob) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+  function viewMine(arg) {
+    arg = arg || '';
+    if (arg === 'maps') return mapList();
+    if (arg.indexOf('map/') === 0) return mapEditor(arg.slice(4));
+    if (arg === 'quotes') return quoteList();
+    if (arg.indexOf('quote/') === 0) return quoteMaker(arg.slice(6));
+    if (arg === 'new' || /\/edit$/.test(arg)) return noteEditor(arg === 'new' ? null : Store.item('ideas', arg.replace(/\/edit$/, '')));
+    if (arg) return noteRead(Store.item('ideas', arg));
+    noteList();
+  }
+
+  /* notes */
+  function noteList() {
+    setTitle(t('navMine'));
+    var list = Store.items('ideas').slice().sort(function (a, b) { return b.updated - a.updated; });
+    var books = [];
+    list.forEach(function (x) { if (x.book && books.indexOf(x.book) < 0) books.push(x.book); });
+    books.sort();
+    if (mineBook && books.indexOf(mineBook) < 0) mineBook = '';
+    view.innerHTML = '<section class="mine">' + mineTabs('notes') +
+      '<div class="btn-row"><a class="btn btn-primary" href="#/mine/new">✒ ' + esc(t('mineNew')) + '</a>' +
+      (list.length ? '<button class="btn btn-ghost" id="mine-dl">⇩ ' + esc(t('mineDownload')) + '</button>' : '') + '</div>' +
+      (list.length ? '<input type="search" id="mq" class="wide-search" placeholder="' + esc(t('mineSearch')) + '" value="' + esc(mineQ) + '">' : '') +
+      (books.length ? '<div class="seg book-filter"><button data-book="" class="seg-btn' + (!mineBook ? ' on' : '') + '">' + esc(t('mineAllBooks')) + '</button>' +
+        books.map(function (b) { return '<button data-book="' + esc(b) + '" class="seg-btn' + (mineBook === b ? ' on' : '') + '">📁 ' + esc(b) + '</button>'; }).join('') + '</div>' : '') +
+      '<div id="mlist"></div></section>';
+    function draw() {
+      var q = mineQ.trim().toLowerCase();
+      var shown = list.filter(function (x) {
+        if (mineBook && x.book !== mineBook) return false;
+        return !q || (x.title + ' ' + x.text + ' ' + (x.book || '') + ' ' + (x.links || []).map(linkName).join(' ')).toLowerCase().indexOf(q) >= 0;
+      });
+      $('#mlist').innerHTML = !list.length ? '<p class="empty">' + esc(t('mineEmpty')) + '</p>' :
+        '<p class="small muted">' + esc(t('mineCount', { n: shown.length })) + '</p><div class="grid mine-grid">' + shown.map(function (x) {
+          return '<a class="card idea-card" href="#/mine/' + x.id + '">' + (x.book ? '<div class="eyebrow">📁 ' + esc(x.book) + '</div>' : '') +
+            '<h3>' + esc(x.title || snippet(x.text, 60)) + '</h3>' +
+            '<div class="small muted">' + esc(fmtDate(x.updated)) + '</div>' +
+            (x.title && x.text ? '<p>' + esc(snippet(x.text, 180)) + '</p>' : '') +
+            ((x.links || []).length ? '<div class="small idea-links">' + x.links.map(linkName).filter(Boolean).map(esc).join(' · ') + '</div>' : '') + '</a>';
+        }).join('') + '</div>';
+    }
+    draw();
+    var mq = $('#mq');
+    if (mq) mq.addEventListener('input', function () { mineQ = mq.value; draw(); });
+    $all('[data-book]').forEach(function (b) { b.addEventListener('click', function () { mineBook = b.dataset.book; noteList(); }); });
+    var dl = $('#mine-dl');
+    if (dl) dl.addEventListener('click', function () {
+      var txt = t('navMine') + ' · ' + Store.current().name + '\n' + new Date().toISOString().slice(0, 10) + '\n\n' +
+        list.map(function (x) {
+          return '==== ' + (x.title || '') + ' ====\n' + (x.book ? t('mineBook') + ': ' + x.book + '\n' : '') +
+            t('mineWritten') + ': ' + fmtDate(x.created) + ' · ' + t('mineUpdated') + ': ' + fmtDate(x.updated) + '\n' +
+            ((x.links || []).length ? t('mineLinks') + ': ' + x.links.map(linkName).filter(Boolean).join(', ') + '\n' : '') + '\n' + x.text + '\n';
+        }).join('\n');
+      download('my-philosophy-' + new Date().toISOString().slice(0, 10) + '.txt', new Blob([txt], { type: 'text/plain;charset=utf-8' }));
+    });
+  }
+  function noteRead(x) {
+    if (!x) { location.replace('#/mine'); return; }
+    setTitle(x.title || t('navMine'));
+    // other notes and maps that point at this note
+    var backlinks = Store.items('ideas').filter(function (o) { return o.id !== x.id && (o.links || []).indexOf('n:' + x.id) >= 0; });
+    var inMaps = Store.items('maps').filter(function (m) { return m.nodes.some(function (n) { return n.link === 'n:' + x.id; }); });
+    view.innerHTML = '<article class="card idea-page">' +
+      '<div class="eyebrow"><a href="#/mine">' + esc(t('navMine')) + '</a>' + (x.book ? ' · 📁 ' + esc(x.book) : '') + '</div>' +
+      '<h1>' + esc(x.title || '…') + '</h1>' +
+      '<p class="small muted">' + esc(t('mineWritten')) + ' ' + esc(fmtDate(x.created)) + (x.updated - x.created > 60000 ? ' · ' + esc(t('mineUpdated')) + ' ' + esc(fmtDate(x.updated)) : '') + '</p>' +
+      ornament() +
+      '<div class="idea-text dropcap">' + x.text.split(/\n\s*\n/).map(function (para) { return '<p>' + esc(para).replace(/\n/g, '<br>') + '</p>'; }).join('') + '</div>' +
+      ((x.links || []).length ? '<div class="eyebrow">' + esc(t('mineLinks')) + '</div><div class="idea-related">' + x.links.map(linkChip).join('') + '</div>' : '') +
+      (backlinks.length || inMaps.length ? '<div class="eyebrow">' + esc(t('mineLinkedFrom')) + '</div><div class="idea-related">' +
+        backlinks.map(function (o) { return linkChip('n:' + o.id); }).join('') +
+        inMaps.map(function (m) { return '<a class="chip chip-note" href="#/mine/map/' + m.id + '">🌳 ' + esc(m.title) + '</a>'; }).join('') + '</div>' : '') +
+      '<div class="btn-row"><a class="btn btn-primary" href="#/mine/' + x.id + '/edit">✒ ' + esc(t('mineEdit')) + '</a>' +
+      '<a class="btn btn-ghost" href="#/mine/quote/new?n=' + x.id + '">❝ ' + esc(t('mineMakeQuote')) + '</a>' +
+      '<button class="btn btn-bad" id="idea-del">' + esc(t('mineDelete')) + '</button></div></article>';
+    $('#idea-del').addEventListener('click', function () {
+      askConfirm(t('mineDeleteQ'), function () { Store.deleteItem('ideas', x.id); location.replace('#/mine'); });
+    });
+  }
+  function noteEditor(x) {
+    var draft = x ? JSON.parse(JSON.stringify(x)) : { title: '', text: '', book: mineBook, links: [] };
+    draft.links = draft.links || [];
+    var books = [];
+    Store.items('ideas').forEach(function (n) { if (n.book && books.indexOf(n.book) < 0) books.push(n.book); });
+    setTitle(x ? t('mineEdit') : t('mineNew'));
+    view.innerHTML = '<section class="card idea-editor">' +
+      '<div class="eyebrow"><a href="#/mine">' + esc(t('navMine')) + '</a></div>' +
+      '<h1>' + esc(x ? t('mineEdit') : t('mineNew')) + '</h1>' +
+      '<label for="it">' + esc(t('mineTitle')) + '</label>' +
+      '<input id="it" type="text" maxlength="200" placeholder="' + esc(t('mineTitlePh')) + '" value="' + esc(draft.title) + '">' +
+      '<label for="ib">' + esc(t('mineBook')) + '</label>' +
+      '<input id="ib" type="text" maxlength="60" list="ibooks" placeholder="' + esc(t('mineBookPh')) + '" value="' + esc(draft.book || '') + '">' +
+      '<datalist id="ibooks">' + books.map(function (b) { return '<option value="' + esc(b) + '">'; }).join('') + '</datalist>' +
+      '<label for="ix">' + esc(t('mineText')) + '</label>' +
+      '<textarea id="ix" rows="12" placeholder="' + esc(t('mineTextPh')) + '">' + esc(draft.text) + '</textarea>' +
+      '<label for="il">' + esc(t('mineLinks')) + '</label>' +
+      '<div id="ichips" class="idea-related"></div>' +
+      '<input id="il" type="search" autocomplete="off" placeholder="' + esc(t('mineLinksPh')) + '">' +
+      '<div id="isugg" class="idea-sugg"></div>' +
+      '<div class="btn-row"><button class="btn btn-primary" id="isave">' + esc(t('mineSave')) + '</button>' +
+      '<a class="btn btn-ghost" href="' + (x ? '#/mine/' + x.id : '#/mine') + '">' + esc(t('cancel')) + '</a></div></section>';
+    function chips() {
+      $('#ichips').innerHTML = draft.links.map(function (v, i) {
+        return '<span class="chip idea-chip">' + esc(linkName(v)) + ' <button type="button" aria-label="×" data-rm="' + i + '">×</button></span>';
+      }).join('');
+      $all('[data-rm]').forEach(function (b) { b.addEventListener('click', function () { draft.links.splice(+b.dataset.rm, 1); chips(); }); });
+    }
+    chips();
+    linkSearch($('#il'), $('#isugg'), function () { return draft.links.concat(x ? ['n:' + x.id] : []); },
+      function (v) { draft.links.push(v); chips(); $('#il').focus(); }, true);
+    $('#isave').addEventListener('click', function () {
+      draft.title = $('#it').value.trim().slice(0, 200); draft.text = $('#ix').value.slice(0, 50000);
+      draft.book = $('#ib').value.trim().slice(0, 60);
+      if (!draft.title && !draft.text.trim()) { toast(t('mineNeedText')); return; }
+      var saved = Store.saveItem('ideas', draft);
+      toast(t('mineSaved'));
+      location.replace('#/mine/' + saved.id);
+    });
+    if (!x) $('#it').focus();
+  }
+
+  /* mind maps: a tree of short ideas, growing from one central question */
+  function mapList() {
+    setTitle(t('mineMaps'));
+    var list = Store.items('maps').slice().sort(function (a, b) { return b.updated - a.updated; });
+    view.innerHTML = '<section class="mine">' + mineTabs('maps') +
+      '<div class="btn-row"><button class="btn btn-primary" id="map-new">🌳 ' + esc(t('mapNew')) + '</button></div>' +
+      (list.length ? '<div class="grid mine-grid">' + list.map(function (m) {
+        return '<a class="card idea-card" href="#/mine/map/' + m.id + '"><h3>🌳 ' + esc(m.title) + '</h3>' +
+          '<div class="small muted">' + esc(t('mapCount', { n: m.nodes.length })) + ' · ' + esc(fmtDate(m.updated)) + '</div>' +
+          '<p>' + esc(snippet(m.nodes.filter(function (n) { return n.parent === m.nodes[0].id; }).map(function (n) { return n.text; }).join(' · '), 160)) + '</p></a>';
+      }).join('') + '</div>' : '<p class="empty">' + esc(t('mapEmpty')) + '</p>') + '</section>';
+    $('#map-new').addEventListener('click', function () {
+      var title = t('mapUntitled');
+      var m = Store.saveItem('maps', { title: title, nodes: [{ id: 'r', text: title, parent: null, link: null }] });
+      location.hash = '#/mine/map/' + m.id;
+    });
+  }
+  // branch colours: bright for the modern look, inks and earth pigments for the manuscript
+  function mapColors() {
+    return isManuscript() ? ['#8b2a14', '#2f4f7a', '#4f6b2a', '#9a6b1f', '#5b2a5e', '#2a6b5e', '#7a4a1e', '#3a3a3a']
+      : ['#e5534b', '#4aa3df', '#3fb950', '#d4a72c', '#a371f7', '#2bb3a3', '#f0883e', '#8b949e'];
+  }
+  function mapLayout(m) {
+    var MAP_COLORS = mapColors();
+    var kids = {};
+    m.nodes.forEach(function (n) { if (n.parent) (kids[n.parent] = kids[n.parent] || []).push(n); });
+    var pos = {}, row = 0, maxDepth = 0;
+    (function place(n, depth, branch) {
+      var ch = kids[n.id] || [];
+      var b = depth === 1 ? MAP_COLORS[(m.nodes.filter(function (x) { return x.parent === n.parent; }).indexOf(n)) % MAP_COLORS.length] : branch;
+      if (!ch.length) { pos[n.id] = { x: depth, y: row++, color: b }; }
+      else {
+        ch.forEach(function (c) { place(c, depth + 1, b); });
+        pos[n.id] = { x: depth, y: (pos[ch[0].id].y + pos[ch[ch.length - 1].id].y) / 2, color: b };
+      }
+      if (depth > maxDepth) maxDepth = depth;
+    })(m.nodes[0], 0, null);
+    return { pos: pos, rows: Math.max(row, 1), cols: maxDepth + 1, kids: kids };
+  }
+  function mapEditor(id) {
+    var m = Store.item('maps', id);
+    if (!m) { location.replace('#/mine/maps'); return; }
+    var sel = m.nodes[0].id;
+    var NW = 172, NH = 66, CX = 220, RY = 84, PAD = 24;
+    setTitle(m.title);
+    view.innerHTML = '<section class="mine map-page">' +
+      '<div class="eyebrow"><a href="#/mine/maps">' + esc(t('navMine')) + ' · ' + esc(t('mineMaps')) + '</a></div>' +
+      '<input id="map-title" class="map-title" type="text" maxlength="120" value="' + esc(m.title) + '" aria-label="' + esc(t('mapTitle')) + '">' +
+      '<p class="small muted">' + esc(t('mapHelp')) + '</p>' +
+      '<div class="map-tools card" id="map-tools"></div>' +
+      '<div class="map-scroll card"><div class="map-canvas" id="map-canvas"></div></div>' +
+      '<div class="btn-row"><button class="btn btn-ghost" id="map-png">⇩ ' + esc(t('mapDownload')) + '</button>' +
+      '<button class="btn btn-bad" id="map-del">' + esc(t('mapDelete')) + '</button></div></section>';
+    function node(nid) { return m.nodes.filter(function (n) { return n.id === nid; })[0]; }
+    function persist() { Store.saveItem('maps', m); }
+    function draw() {
+      var lay = mapLayout(m), pos = lay.pos;
+      var W = lay.cols * CX + NW - CX + PAD * 2 + 10, H = lay.rows * RY + PAD * 2;
+      function px(p) { return PAD + p.x * CX; }
+      function py(p) { return PAD + p.y * RY + (RY - NH) / 2; }
+      var svg = '<svg class="map-edges" width="' + W + '" height="' + H + '" aria-hidden="true">' + m.nodes.map(function (n) {
+        if (!n.parent) return '';
+        var a = pos[n.parent], b = pos[n.id];
+        var x1 = px(a) + NW, y1 = py(a) + NH / 2, x2 = px(b), y2 = py(b) + NH / 2, mx = (x1 + x2) / 2;
+        return '<path d="M' + x1 + ',' + y1 + ' C' + mx + ',' + y1 + ' ' + mx + ',' + y2 + ' ' + x2 + ',' + y2 + '" stroke="' + b.color + '"/>';
+      }).join('') + '</svg>';
+      $('#map-canvas').style.width = W + 'px';
+      $('#map-canvas').style.height = H + 'px';
+      $('#map-canvas').innerHTML = svg + m.nodes.map(function (n) {
+        var p = pos[n.id];
+        return '<button type="button" class="map-node' + (n.parent ? '' : ' root') + (n.id === sel ? ' sel' : '') + '" data-node="' + n.id + '" style="left:' + px(p) + 'px;top:' + py(p) + 'px;width:' + NW + 'px;height:' + NH + 'px;--branch:' + (p.color || 'var(--accent)') + '">' +
+          '<span>' + esc(n.text || '…') + '</span>' + (n.link && linkName(n.link) ? '<i class="map-link-mark">' + (n.link.indexOf('p:') === 0 ? '👤' : n.link.indexOf('n:') === 0 ? '✒' : '📖') + '</i>' : '') + '</button>';
+      }).join('');
+      $all('[data-node]').forEach(function (b) {
+        b.addEventListener('click', function () { sel = b.dataset.node; draw(); tools(); });
+        b.addEventListener('dblclick', function () { sel = b.dataset.node; tools(); $('#mt-text').focus(); });
+      });
+    }
+    function tools() {
+      var n = node(sel);
+      var isRoot = !n.parent;
+      $('#map-tools').innerHTML =
+        '<label for="mt-text" class="small">' + esc(t('mapSelected')) + '</label>' +
+        '<input id="mt-text" type="text" maxlength="140" value="' + esc(n.text) + '">' +
+        '<div class="btn-row">' +
+        '<button class="btn btn-primary" id="mt-child">＋ ' + esc(t('mapAddBranch')) + '</button>' +
+        (isRoot ? '' : '<button class="btn btn-ghost" id="mt-sib">＋ ' + esc(t('mapAddSibling')) + '</button>') +
+        (isRoot ? '' : '<button class="btn btn-ghost" id="mt-del">✕ ' + esc(t('mapDeleteNode')) + '</button>') + '</div>' +
+        '<div class="map-linkrow">' + (n.link && linkName(n.link) ? '<span class="small">' + esc(t('mapLinkedTo')) + '</span> ' + linkChip(n.link) +
+          ' <button class="btn btn-ghost btn-sm" id="mt-unlink">' + esc(t('mapUnlink')) + '</button>' :
+          '<input id="mt-link" type="search" autocomplete="off" placeholder="' + esc(t('mapLinkPh')) + '"><div id="mt-sugg" class="idea-sugg"></div>') + '</div>';
+      $('#mt-text').addEventListener('input', function (e) {
+        n.text = e.target.value.slice(0, 140);
+        if (isRoot && !$('#map-title').dataset.touched) { m.title = n.text || t('mapUntitled'); $('#map-title').value = m.title; }
+        persist(); var el = $('[data-node="' + n.id + '"] span'); if (el) el.textContent = n.text || '…';
+      });
+      function add(parent) {
+        var nn = { id: 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), text: '', parent: parent, link: null };
+        m.nodes.push(nn); sel = nn.id; persist(); draw(); tools();
+        $('#mt-text').focus();
+        var el = $('[data-node="' + nn.id + '"]'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
+      $('#mt-child').addEventListener('click', function () { add(n.id); });
+      if (!isRoot) {
+        $('#mt-sib').addEventListener('click', function () { add(n.parent); });
+        $('#mt-del').addEventListener('click', function () {
+          var gone = [n.id], grew = true;
+          while (grew) { grew = false; m.nodes.forEach(function (x) { if (gone.indexOf(x.parent) >= 0 && gone.indexOf(x.id) < 0) { gone.push(x.id); grew = true; } }); }
+          function doIt() { m.nodes = m.nodes.filter(function (x) { return gone.indexOf(x.id) < 0; }); sel = n.parent; persist(); draw(); tools(); }
+          if (gone.length > 1) askConfirm(t('mapDeleteQ', { n: gone.length }), doIt); else doIt();
+        });
+      }
+      if ($('#mt-unlink')) $('#mt-unlink').addEventListener('click', function () { n.link = null; persist(); draw(); tools(); });
+      if ($('#mt-link')) linkSearch($('#mt-link'), $('#mt-sugg'), function () { return []; }, function (v) {
+        n.link = v; if (!n.text) n.text = linkName(v).slice(0, 140); persist(); draw(); tools();
+      }, true);
+    }
+    $('#map-title').addEventListener('input', function (e) { e.target.dataset.touched = '1'; m.title = e.target.value.slice(0, 120) || t('mapUntitled'); persist(); });
+    $('#map-del').addEventListener('click', function () { askConfirm(t('mapDeleteMapQ'), function () { Store.deleteItem('maps', m.id); location.replace('#/mine/maps'); }); });
+    $('#map-png').addEventListener('click', function () { mapPNG(m); });
+    draw(); tools();
+  }
+  // Draw the whole map onto a canvas and save it as a picture.
+  function mapPNG(m) {
+    var lay = mapLayout(m), pos = lay.pos, NW = 172, NH = 66, CX = 220, RY = 84, PAD = 30, S = 2;
+    var W = lay.cols * CX + NW - CX + PAD * 2, H = lay.rows * RY + PAD * 2 + 50;
+    var cs = getComputedStyle(document.body);
+    var cv = document.createElement('canvas'); cv.width = W * S; cv.height = H * S;
+    var g = cv.getContext('2d'); g.scale(S, S);
+    g.fillStyle = cs.getPropertyValue('--bg').trim() || '#fff'; g.fillRect(0, 0, W, H);
+    var font = cs.getPropertyValue('--font-body').trim() || 'serif';
+    g.fillStyle = cs.getPropertyValue('--heading').trim() || '#000'; g.font = '600 20px ' + font; g.fillText(m.title, PAD, PAD + 8);
+    g.translate(0, 40);
+    function px(p) { return PAD + p.x * CX; }
+    function py(p) { return PAD + p.y * RY + (RY - NH) / 2; }
+    g.lineWidth = 2.5;
+    m.nodes.forEach(function (n) {
+      if (!n.parent) return;
+      var a = pos[n.parent], b = pos[n.id], x1 = px(a) + NW, y1 = py(a) + NH / 2, x2 = px(b), y2 = py(b) + NH / 2, mx = (x1 + x2) / 2;
+      g.strokeStyle = b.color; g.beginPath(); g.moveTo(x1, y1); g.bezierCurveTo(mx, y1, mx, y2, x2, y2); g.stroke();
+    });
+    m.nodes.forEach(function (n) {
+      var p = pos[n.id], x = px(p), y = py(p);
+      g.fillStyle = cs.getPropertyValue('--surface').trim() || '#fff';
+      g.strokeStyle = p.color || cs.getPropertyValue('--accent').trim();
+      g.lineWidth = n.parent ? 2 : 3;
+      g.beginPath(); if (g.roundRect) g.roundRect(x, y, NW, NH, 10); else g.rect(x, y, NW, NH); g.fill(); g.stroke();
+      g.fillStyle = cs.getPropertyValue('--text').trim() || '#000';
+      g.font = (n.parent ? '' : '600 ') + '14px ' + font; g.textAlign = 'center';
+      var lines = wrapText(g, n.text || '…', NW - 16).slice(0, 3);
+      lines.forEach(function (ln, i) { g.fillText(ln, x + NW / 2, y + NH / 2 + (i - (lines.length - 1) / 2) * 17 + 5); });
+      g.textAlign = 'left';
+    });
+    cv.toBlob(function (b) { download((m.title || 'mind-map').replace(/[^\w\u4e00-\u9fff -]+/g, '').slice(0, 40) + '.png', b); });
+  }
+  function wrapText(g, text, maxW) {
+    var out = [], cjk = /[\u3000-\u9fff\uff00-\uffef]/.test(text);
+    var tokens = cjk ? Array.from(text) : text.split(/(\s+)/);
+    var line = '';
+    tokens.forEach(function (tk) {
+      if (tk === '\n') { out.push(line); line = ''; return; }
+      var test = line + tk;
+      if (g.measureText(test).width > maxW && line.trim()) { out.push(line.trim()); line = tk.trim() ? tk : ''; }
+      else line = test;
+    });
+    if (line.trim()) out.push(line.trim());
+    // a single word wider than the box is broken by letters
+    return out.reduce(function (acc, l) {
+      if (g.measureText(l).width <= maxW) { acc.push(l); return acc; }
+      var cur = '';
+      Array.from(l).forEach(function (ch) { if (g.measureText(cur + ch).width > maxW && cur) { acc.push(cur); cur = ch; } else cur += ch; });
+      if (cur) acc.push(cur);
+      return acc;
+    }, []);
+  }
+
+  /* quote cards: the person's own words or a philosopher's, framed with an old-style border */
+  var QUOTE_BORDERS = ['illuminated', 'vine', 'gothic', 'laurel', 'knot', 'simple'];
+  var QUOTE_PAPERS = ['parchment', 'ivory', 'night'];
+  var QUOTE_FONTS = ['print', 'hand', 'black', 'modern'];
+  function allQuotes() {
+    var out = [];
+    EM.concepts.forEach(function (c) {
+      if (c.q && c.q.en) out.push({ text: lang() === 'zh' ? c.q.zh || c.q.en : c.q.en, who: c.q.by && phil(c.q.by) ? L(phil(c.q.by).n) : (c.q.who ? L(c.q.who) : ''), work: c.q.w ? L(c.q.w) : '' });
+    });
+    return out;
+  }
+  function quoteList() {
+    setTitle(t('mineQuotes'));
+    var list = Store.items('quotes').slice().sort(function (a, b) { return b.updated - a.updated; });
+    view.innerHTML = '<section class="mine">' + mineTabs('quotes') +
+      '<div class="btn-row"><a class="btn btn-primary" href="#/mine/quote/new">❝ ' + esc(t('quoteNew')) + '</a></div>' +
+      (list.length ? '<div class="grid quote-grid">' + list.map(function (q) {
+        return '<a class="quote-thumb" href="#/mine/quote/' + q.id + '"><canvas data-q="' + q.id + '" width="324" height="405"></canvas></a>';
+      }).join('') + '</div>' : '<p class="empty">' + esc(t('quoteEmpty')) + '</p>') + '</section>';
+    quoteFontsReady().then(function () {
+      $all('[data-q]').forEach(function (cv) { var q = Store.item('quotes', cv.dataset.q); if (q) drawQuote(cv, q); });
+    });
+  }
+  function quoteFontsReady() {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    return Promise.all(['IM Fell English', 'IM Fell English SC', 'UnifrakturMaguntia', 'Homemade Apple', 'Inter', 'Noto Serif SC', 'Ma Shan Zheng'].map(function (f) {
+      return document.fonts.load('40px "' + f + '"').catch(function () {});
+    })).catch(function () {});
+  }
+  function quoteMaker(arg) {
+    var id = arg, qs = location.hash.split('?')[1] || '';   // the router drops the query, so read it here
+    var existing = id !== 'new' ? Store.item('quotes', id) : null;
+    if (id !== 'new' && !existing) { location.replace('#/mine/quotes'); return; }
+    var fromNote = /(?:^|&)n=([\w]+)/.exec(qs);
+    var note = fromNote && Store.item('ideas', fromNote[1]);
+    var q = existing ? JSON.parse(JSON.stringify(existing)) : {
+      text: note ? snippet(note.text || note.title, 400) : '', who: note ? Store.current().name : Store.current().name, work: '',
+      border: isManuscript() ? 'illuminated' : 'laurel', paper: isManuscript() ? 'parchment' : 'night', font: isManuscript() ? 'print' : 'modern'
+    };
+    var famous = allQuotes();
+    setTitle(t('quoteNew'));
+    function opts(list, cur, prefix) {
+      return list.map(function (v) { return '<button type="button" data-' + prefix + '="' + v + '" class="seg-btn' + (cur === v ? ' on' : '') + '">' + esc(t(prefix + '_' + v)) + '</button>'; }).join('');
+    }
+    view.innerHTML = '<section class="mine quote-maker">' +
+      '<div class="eyebrow"><a href="#/mine/quotes">' + esc(t('navMine')) + ' · ' + esc(t('mineQuotes')) + '</a></div>' +
+      '<h1>' + esc(t('quoteNew')) + '</h1>' +
+      '<div class="quote-layout"><div class="quote-preview card"><canvas id="qcv" width="1080" height="1350"></canvas></div>' +
+      '<div class="quote-form card">' +
+      '<label for="qpick">' + esc(t('quotePick')) + '</label>' +
+      '<input id="qpick" type="search" autocomplete="off" placeholder="' + esc(t('quotePickPh')) + '"><div id="qsugg" class="quote-sugg"></div>' +
+      '<label for="qtext">' + esc(t('quoteText')) + '</label>' +
+      '<textarea id="qtext" rows="5" maxlength="600">' + esc(q.text) + '</textarea>' +
+      '<label for="qwho">' + esc(t('quoteWho')) + '</label><input id="qwho" type="text" maxlength="80" value="' + esc(q.who) + '">' +
+      '<label for="qwork">' + esc(t('quoteWork')) + '</label><input id="qwork" type="text" maxlength="120" value="' + esc(q.work || '') + '">' +
+      '<label>' + esc(t('quoteBorder')) + '</label><div class="seg wrap">' + opts(QUOTE_BORDERS, q.border, 'border') + '</div>' +
+      '<label>' + esc(t('quotePaper')) + '</label><div class="seg wrap">' + opts(QUOTE_PAPERS, q.paper, 'paper') + '</div>' +
+      '<label>' + esc(t('quoteFont')) + '</label><div class="seg wrap">' + opts(QUOTE_FONTS, q.font, 'font') + '</div>' +
+      '<div class="btn-row"><button class="btn btn-primary" id="qsave">' + esc(t('quoteSave')) + '</button>' +
+      '<button class="btn btn-ghost" id="qdl">⇩ ' + esc(t('quoteDownload')) + '</button>' +
+      (existing ? '<button class="btn btn-bad" id="qdel">' + esc(t('mineDelete')) + '</button>' : '') + '</div>' +
+      '</div></div></section>';
+    var cv = $('#qcv');
+    function redraw() { drawQuote(cv, q); }
+    quoteFontsReady().then(redraw);
+    redraw();
+    ['qtext', 'qwho', 'qwork'].forEach(function (fid) {
+      $('#' + fid).addEventListener('input', function (e) { q[{ qtext: 'text', qwho: 'who', qwork: 'work' }[fid]] = e.target.value; redraw(); });
+    });
+    ['border', 'paper', 'font'].forEach(function (k) {
+      $all('[data-' + k + ']').forEach(function (b) {
+        b.addEventListener('click', function () {
+          q[k] = b.dataset[k];
+          $all('[data-' + k + ']').forEach(function (x) { x.classList.toggle('on', x === b); });
+          redraw();
+        });
+      });
+    });
+    var pick = $('#qpick');
+    pick.addEventListener('input', function () {
+      var s = pick.value.trim().toLowerCase();
+      var found = s.length < 2 ? [] : famous.filter(function (f) { return (f.text + ' ' + f.who + ' ' + f.work).toLowerCase().indexOf(s) >= 0; }).slice(0, 6);
+      $('#qsugg').innerHTML = found.map(function (f, i) { return '<button type="button" data-fq="' + i + '"><span>“' + esc(snippet(f.text, 110)) + '”</span><em>' + esc(f.who) + '</em></button>'; }).join('');
+      $all('[data-fq]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var f = found[+b.dataset.fq];
+          q.text = f.text; q.who = f.who; q.work = f.work;
+          $('#qtext').value = q.text; $('#qwho').value = q.who; $('#qwork').value = q.work;
+          pick.value = ''; $('#qsugg').innerHTML = ''; redraw();
+        });
+      });
+    });
+    $('#qsave').addEventListener('click', function () {
+      if (!q.text.trim()) { toast(t('mineNeedText')); return; }
+      var saved = Store.saveItem('quotes', q);
+      toast(t('mineSaved'));
+      if (!existing) location.replace('#/mine/quote/' + saved.id);
+    });
+    $('#qdl').addEventListener('click', function () {
+      cv.toBlob(function (b) { download('quote-' + new Date().toISOString().slice(0, 10) + '.png', b); });
+    });
+    if (existing) $('#qdel').addEventListener('click', function () {
+      askConfirm(t('mineDeleteQ'), function () { Store.deleteItem('quotes', existing.id); location.replace('#/mine/quotes'); });
+    });
+  }
+  // Everything is drawn in a 1080 × 1350 frame and scaled to the canvas, so thumbnails match the full picture.
+  function drawQuote(cv, q) {
+    var g = cv.getContext('2d'), W = 1080, H = 1350;
+    g.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+    var P = {
+      parchment: { bg1: '#f7e9c6', bg2: '#dfc48c', ink: '#3b2413', accent: '#8b2a14', gold: '#a8812c', speck: 'rgba(120,80,30,.07)' },
+      ivory: { bg1: '#fdfaf2', bg2: '#efe6d2', ink: '#25211c', accent: '#6f1d1b', gold: '#9a7b2f', speck: 'rgba(0,0,0,.035)' },
+      night: { bg1: '#1d2030', bg2: '#0c0d14', ink: '#efe8d8', accent: '#c9a45a', gold: '#e0c27a', speck: 'rgba(255,255,255,.03)' }
+    }[q.paper] || {};
+    var grd = g.createRadialGradient(W / 2, H / 2, 100, W / 2, H / 2, 900);
+    grd.addColorStop(0, P.bg1); grd.addColorStop(1, P.bg2);
+    g.fillStyle = grd; g.fillRect(0, 0, W, H);
+    // paper fibres: a fixed pseudo-random speckle so the picture is the same every time
+    var seed = 7; function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    g.fillStyle = P.speck;
+    for (var i = 0; i < 900; i++) g.fillRect(rnd() * W, rnd() * H, 1 + rnd() * 3, 1 + rnd() * 2);
+    drawBorder(g, q.border, W, H, P);
+    var zh = /[\u3000-\u9fff]/.test(q.text);
+    var fam = zh ? (q.font === 'hand' ? '"Ma Shan Zheng"' : '"Noto Serif SC"') :
+      { print: '"IM Fell English"', hand: '"Homemade Apple"', black: '"IM Fell English"', modern: 'Inter' }[q.font] || 'serif';
+    var top = q.border === 'gothic' ? 380 : 250, bottom = q.border === 'laurel' ? 1000 : 1060, maxW = 760;
+    var text = String(q.text || '').trim() || '…';
+    var size = 80, lines, lh, extra = 110 + (q.who ? 80 : 0) + (q.work ? 60 : 0);
+    for (; size >= 24; size -= 2) {
+      g.font = (q.font === 'modern' ? '500 ' : '') + size + 'px ' + fam;
+      lines = wrapText(g, text, maxW);
+      lh = size * (q.font === 'hand' && !zh ? 1.75 : 1.4);
+      if (lines.length * lh <= bottom - top - extra) break;
+    }
+    var blockH = lines.length * lh, y0 = top + (bottom - top - extra - blockH) / 2 + 110;
+    // opening mark
+    g.fillStyle = P.accent; g.textAlign = 'center';
+    g.font = (q.font === 'black' ? '150px "UnifrakturMaguntia"' : '150px ' + (zh ? '"Noto Serif SC"' : '"IM Fell English"'));
+    g.fillText(zh ? '「' : '“', W / 2, y0 - 10);
+    g.fillStyle = P.ink;
+    g.font = (q.font === 'modern' ? '500 ' : '') + size + 'px ' + fam;
+    lines.forEach(function (ln, i) { g.fillText(ln, W / 2, y0 + 40 + i * lh + size * .35); });
+    var yA = y0 + 40 + blockH + 60;
+    if (q.who) {
+      g.fillStyle = P.accent;
+      g.font = q.font === 'black' && !/[\u3000-\u9fff]/.test(q.who) ? '46px "UnifrakturMaguntia"' : (q.font === 'modern' ? '600 34px Inter' : (zh ? '36px "Noto Serif SC"' : 'italic 40px "IM Fell English"'));
+      g.fillText('— ' + q.who, W / 2, yA);
+    }
+    if (q.work) {
+      g.fillStyle = P.ink; g.globalAlpha = .75;
+      g.font = (q.font === 'modern' ? '26px Inter' : (/[\u3000-\u9fff]/.test(q.work) ? '26px "Noto Serif SC"' : 'italic 28px "IM Fell English"'));
+      wrapText(g, q.work, 700).slice(0, 2).forEach(function (ln, i) { g.fillText(ln, W / 2, yA + 48 + i * 34); });
+      g.globalAlpha = 1;
+    }
+    g.textAlign = 'left';
+  }
+  function drawBorder(g, kind, W, H, P) {
+    var m = 54;
+    g.save();
+    g.lineJoin = 'round'; g.lineCap = 'round';
+    function rect(o, lw, col) { g.lineWidth = lw; g.strokeStyle = col; g.strokeRect(m + o, m + o, W - 2 * (m + o), H - 2 * (m + o)); }
+    function glyph(ch, x, y, size, col, rot) {
+      g.save(); g.translate(x, y); g.rotate(rot || 0); g.fillStyle = col; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = size + 'px "IM Fell English", serif'; g.fillText(ch, 0, 0); g.restore();
+    }
+    function leaf(x, y, ang, len, col) {
+      g.save(); g.translate(x, y); g.rotate(ang); g.fillStyle = col;
+      g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(len / 2, -len / 3, len, 0); g.quadraticCurveTo(len / 2, len / 3, 0, 0); g.fill(); g.restore();
+    }
+    if (kind === 'illuminated') {
+      rect(0, 7, P.accent); rect(16, 2, P.gold); rect(26, 1, P.accent);
+      [[m, m], [W - m, m], [m, H - m], [W - m, H - m]].forEach(function (c) {
+        g.fillStyle = P.accent; g.fillRect(c[0] - 34, c[1] - 34, 68, 68);
+        g.strokeStyle = P.gold; g.lineWidth = 3; g.strokeRect(c[0] - 28, c[1] - 28, 56, 56);
+        glyph('❦', c[0], c[1] + 2, 40, P.gold);
+      });
+      glyph('❧', W / 2, m + 70, 54, P.accent); glyph('☙', W / 2, H - m - 70, 54, P.accent);
+    } else if (kind === 'vine') {
+      rect(0, 3, P.accent); rect(44, 1.5, P.accent);
+      g.strokeStyle = P.gold; g.lineWidth = 3;
+      var edges = [[m + 22, m + 22, W - m - 22, m + 22], [W - m - 22, m + 22, W - m - 22, H - m - 22], [W - m - 22, H - m - 22, m + 22, H - m - 22], [m + 22, H - m - 22, m + 22, m + 22]];
+      edges.forEach(function (e) {
+        var len = Math.hypot(e[2] - e[0], e[3] - e[1]), ux = (e[2] - e[0]) / len, uy = (e[3] - e[1]) / len, nx = -uy, ny = ux, steps = Math.round(len / 60);
+        g.beginPath();
+        for (var s = 0; s <= steps * 8; s++) {
+          var d = s / (steps * 8) * len, off = Math.sin(d / 60 * Math.PI) * 9;
+          var x = e[0] + ux * d + nx * off, y = e[1] + uy * d + ny * off;
+          if (s === 0) g.moveTo(x, y); else g.lineTo(x, y);
+        }
+        g.stroke();
+        for (var k = 1; k < steps; k++) {
+          var dd = k * 60 + 30, side = k % 2 ? 1 : -1, bx = e[0] + ux * dd, by = e[1] + uy * dd;
+          leaf(bx, by, Math.atan2(uy, ux) + side * 0.9, 22, k % 3 ? P.accent : P.gold);
+        }
+      });
+      [[m + 22, m + 22], [W - m - 22, m + 22], [m + 22, H - m - 22], [W - m - 22, H - m - 22]].forEach(function (c) {
+        g.fillStyle = P.accent; g.beginPath(); g.arc(c[0], c[1], 12, 0, 7); g.fill();
+        g.fillStyle = P.gold; g.beginPath(); g.arc(c[0], c[1], 5, 0, 7); g.fill();
+      });
+    } else if (kind === 'gothic') {
+      [[0, 6, P.accent], [18, 2, P.gold]].forEach(function (r) {
+        var o = m + r[0], apexY = o, springY = o + 250, mid = W / 2;
+        g.lineWidth = r[1]; g.strokeStyle = r[2];
+        g.beginPath(); g.moveTo(o, H - o); g.lineTo(o, springY);
+        g.quadraticCurveTo(o, apexY + 40, mid, apexY); g.quadraticCurveTo(W - o, apexY + 40, W - o, springY);
+        g.lineTo(W - o, H - o); g.closePath(); g.stroke();
+      });
+      // trefoil at the top and small rosettes in the lower corners
+      [[W / 2, m + 120]].forEach(function (c) {
+        g.strokeStyle = P.accent; g.lineWidth = 3;
+        for (var a = 0; a < 3; a++) { g.beginPath(); g.arc(c[0] + Math.cos(a * 2.094 - 1.571) * 22, c[1] + Math.sin(a * 2.094 - 1.571) * 22, 20, 0, 7); g.stroke(); }
+      });
+      [[m + 60, H - m - 60], [W - m - 60, H - m - 60]].forEach(function (c) { glyph('✠', c[0], c[1], 44, P.accent); });
+      g.strokeStyle = P.gold; g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(m + 90, H - m - 110); g.lineTo(W - m - 90, H - m - 110); g.stroke();
+    } else if (kind === 'laurel') {
+      rect(0, 2, P.gold); rect(12, 1, P.gold);
+      glyph('✦', W / 2, m + 60, 40, P.accent);
+      [-1, 1].forEach(function (side) {
+        var cx = W / 2, cy = H - m - 200, r = 150;
+        g.strokeStyle = P.accent; g.lineWidth = 4;
+        g.beginPath();
+        var a0 = Math.PI / 2 + side * 0.15, a1 = Math.PI / 2 + side * 1.75;
+        g.arc(cx, cy, r, Math.min(a0, a1), Math.max(a0, a1)); g.stroke();
+        for (var k = 0; k <= 9; k++) {
+          var a = a0 + (a1 - a0) * k / 9, x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+          var tang = a + side * Math.PI / 2;
+          leaf(x, y, tang - side * 0.55 + Math.PI, 34, P.accent);
+          leaf(x, y, tang + side * 0.55 + Math.PI, 30, P.gold);
+        }
+      });
+      g.fillStyle = P.accent; g.beginPath(); g.arc(W / 2, H - m - 48, 8, 0, 7); g.fill();
+    } else if (kind === 'knot') {
+      // a band of interlaced rings around the page
+      var band = 40, o = m + band / 2, step = 40;
+      rect(0, 2, P.accent); rect(band, 2, P.accent);
+      g.lineWidth = 3;
+      function rings(x1, y1, x2, y2) {
+        var len = Math.hypot(x2 - x1, y2 - y1), n = Math.round(len / step), ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+        for (var k = 0; k <= n; k++) {
+          g.strokeStyle = k % 2 ? P.gold : P.accent;
+          g.beginPath(); g.arc(x1 + ux * k * len / n, y1 + uy * k * len / n, band * .42, 0, 7); g.stroke();
+        }
+      }
+      rings(o, o, W - o, o); rings(W - o, o, W - o, H - o); rings(W - o, H - o, o, H - o); rings(o, H - o, o, o);
+      glyph('✥', W / 2, m + band + 60, 44, P.accent);
+    } else {
+      rect(0, 1.5, P.ink);
+      g.strokeStyle = P.accent; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(W / 2 - 80, H - m - 120); g.lineTo(W / 2 + 80, H - m - 120); g.stroke();
+    }
+    g.restore();
+  }
+
   function viewBookmarks() {
     setTitle(t('bookmarks'));
     var p = Store.current();
@@ -1277,7 +1886,18 @@
       (who && !hideAuthor ? '<div class="read-by">' + who + '</div>' : '') +
       '<p>' + esc(L(r.d)) + '</p>' +
       '<div class="read-foot"><span class="small muted">' + esc(r.src) + (r.tr ? ' · ' + esc(t('translatedBy', { n: r.tr })) : '') + '</span>' +
-      '<a class="btn btn-primary btn-sm" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(t('readFree')) + ' ↗</a></div></article>';
+      '<a class="btn btn-primary btn-sm" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(t('readFree')) + ' ↗</a></div>' +
+      readDownloads(r) + '</article>';
+  }
+  // Project Gutenberg serves every book as a full text in standard formats at fixed addresses.
+  function readDownloads(r) {
+    var m = /^https:\/\/www\.gutenberg\.org\/ebooks\/(\d+)$/.exec(r.url);
+    if (!m) return '';
+    var base = 'https://www.gutenberg.org/ebooks/' + m[1];
+    return '<div class="read-dl small"><span class="muted">⇩ ' + esc(t('downloadFull')) + ':</span> ' +
+      [['.epub3.images', 'EPUB'], ['.kf8.images', 'Kindle'], ['.txt.utf-8', t('plainText')], ['.html.images', t('webPage')]].map(function (f) {
+        return '<a href="' + base + f[0] + '" target="_blank" rel="noopener noreferrer">' + esc(f[1]) + '</a>';
+      }).join(' · ') + '</div>';
   }
   function viewReads() {
     setTitle(t('readsTitle'));
