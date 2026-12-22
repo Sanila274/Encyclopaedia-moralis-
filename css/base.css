@@ -197,6 +197,64 @@ textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
 .option:disabled { cursor: default; }
 .opt-def { justify-self: start; margin: -.35rem 0 .15rem 2.9rem; font-size: .88rem; color: var(--accent); text-decoration: none; border-bottom: 1px dotted currentColor; overflow-wrap: anywhere; }
 .opt-def:hover { border-bottom-style: solid; }
+/* Your Philosophy */
+.mine-grid { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
+.idea-card { display: block; color: inherit; text-decoration: none; }
+.idea-card h3 { margin: 0 0 .2rem; overflow-wrap: anywhere; }
+.idea-card p { margin: .5rem 0 0; overflow-wrap: anywhere; }
+.idea-links { margin-top: .5rem; color: var(--accent); }
+.idea-page, .idea-editor { max-width: 760px; margin: 0 auto; }
+.idea-page h1 { overflow-wrap: anywhere; }
+.idea-text p { line-height: 1.75; overflow-wrap: anywhere; }
+.idea-related { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0 1rem; }
+.idea-editor label { display: block; font-weight: 600; margin: 1rem 0 .35rem; }
+.idea-editor input[type="text"], .idea-editor input[type="search"], .idea-editor textarea { width: 100%; box-sizing: border-box; }
+.idea-editor textarea { min-height: 16rem; line-height: 1.6; }
+.idea-chip button { background: none; border: 0; color: inherit; cursor: pointer; font-size: 1rem; padding: 0 0 0 .2rem; }
+.idea-sugg { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .5rem; }
+.idea-sugg .chip { cursor: pointer; font: inherit; font-size: .85rem; }
+a.seg-btn { text-decoration: none; display: inline-block; }
+.seg-btn .count { font-size: .78em; opacity: .75; }
+.mine-tabs { margin: .4rem 0 1.2rem; }
+.book-filter { margin: .2rem 0 1rem; }
+.chip-note { border-style: dashed; }
+/* mind maps */
+.map-title { font-family: var(--font-head); font-size: 1.6rem; width: 100%; box-sizing: border-box; margin: .3rem 0; background: transparent; border: 1px dashed transparent; color: var(--heading); padding: .2rem .4rem; }
+.map-title:hover, .map-title:focus { border-color: var(--border); }
+.map-tools { padding: .8rem 1rem; margin-bottom: .8rem; }
+.map-tools input[type="text"], .map-tools input[type="search"] { width: 100%; box-sizing: border-box; }
+.map-tools .btn-row { margin: .6rem 0 .4rem; }
+.map-linkrow { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.map-linkrow > input { flex: 1 1 100%; }
+.map-scroll { overflow: auto; padding: 0; max-height: 70vh; -webkit-overflow-scrolling: touch; }
+.map-canvas { position: relative; }
+.map-edges { position: absolute; inset: 0; }
+.map-edges path { fill: none; stroke-width: 2.5; opacity: .85; }
+.map-node { position: absolute; box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center; padding: .3rem .55rem; border-radius: 10px;
+  background: var(--surface); color: var(--text); border: 2px solid var(--branch); font: inherit; font-size: .88rem; line-height: 1.25; cursor: pointer; overflow: hidden; }
+.map-node span { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.map-node.root { border-width: 3px; border-color: var(--accent); font-weight: 700; font-family: var(--font-head); }
+.map-node.sel { box-shadow: 0 0 0 3px var(--accent-soft, rgba(128,128,255,.35)); background: color-mix(in srgb, var(--branch) 14%, var(--surface)); }
+.map-link-mark { position: absolute; right: 4px; top: 2px; font-style: normal; font-size: .7rem; }
+[data-theme="manuscript"] .map-node { background: rgba(255, 248, 225, .85); }
+/* quote cards */
+.quote-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+.quote-preview { padding: .6rem; position: sticky; top: 80px; }
+.quote-preview canvas { width: 100%; height: auto; display: block; border-radius: 6px; }
+.quote-form label { display: block; font-weight: 600; margin: .9rem 0 .35rem; }
+.quote-form input, .quote-form textarea { width: 100%; box-sizing: border-box; }
+.seg.wrap { display: flex; }
+.quote-sugg { display: grid; gap: .35rem; margin-top: .4rem; }
+.quote-sugg button { text-align: left; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: .5rem .7rem; cursor: pointer; color: var(--text); font: inherit; font-size: .88rem; }
+.quote-sugg button em { display: block; color: var(--accent); font-size: .82rem; margin-top: .2rem; }
+.quote-grid { grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); }
+.quote-thumb canvas { width: 100%; height: auto; display: block; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+@media (max-width: 760px) {
+  .quote-layout { grid-template-columns: minmax(0, 1fr); }
+  .quote-preview { position: static; }
+}
+.read-dl { margin-top: .6rem; padding-top: .5rem; border-top: 1px dashed var(--border); }
+.read-dl a { color: var(--accent); }
 .opt-def::before { content: '📖 '; }
 .opt-def[href^="#/philosopher"]::before { content: '👤 '; }
 [data-theme="manuscript"] .opt-def::before { content: '☞ '; font-size: 1.15em; }

@@ -21,6 +21,9 @@
       history: [],          // {qid, kind, ts, chosen, chosenLabel, typed, correct, self}
       bookmarks: [],        // concept ids
       viewed: [],           // concept ids opened in the dictionary
+      ideas: [],            // Your Philosophy notes: {id, title, text, book, links: ['concept-id' | 'p:thinker-id'], created, updated}
+      maps: [],             // mind maps: {id, title, nodes: [{id, text, parent, link}], created, updated}
+      quotes: [],           // quote cards: {id, text, who, work, border, paper, font, created, updated}
       mastery: {},          // conceptId -> {r: right, w: wrong, last: bool}
       streak: { last: null, count: 0, best: 0 }
     };
@@ -142,6 +145,25 @@
       if (p && p.viewed.indexOf(id) < 0) { p.viewed.push(id); save(); }
     },
 
+    // The person's own writing: notes ('ideas'), mind maps ('maps') and quote cards ('quotes').
+    items: function (kind) { var p = this.current(); if (!p) return []; return p[kind] || (p[kind] = []); },
+    item: function (kind, id) { return this.items(kind).filter(function (x) { return x.id === id; })[0] || null; },
+    saveItem: function (kind, obj) {
+      var list = this.items(kind), now = Date.now();
+      obj.updated = now;
+      if (!obj.id) { obj.id = kind[0] + now.toString(36) + Math.random().toString(36).slice(2, 6); obj.created = now; list.push(obj); }
+      else { var i = list.findIndex(function (x) { return x.id === obj.id; }); if (i >= 0) list[i] = obj; else list.push(obj); }
+      save();
+      return obj;
+    },
+    deleteItem: function (kind, id) {
+      var p = this.current();
+      if (!p) return;
+      p[kind] = this.items(kind).filter(function (x) { return x.id !== id; });
+      save();
+    },
+    ideas: function () { return this.items('ideas'); },
+
     exportJSON: function () { return JSON.stringify(this.current(), null, 2); },
     importJSON: function (text) {
       var data = JSON.parse(text);
@@ -158,6 +180,7 @@
       if (!p) return;
       var fresh = blankProfile(p.name);
       fresh.created = p.created;
+      ['ideas', 'maps', 'quotes'].forEach(function (k) { fresh[k] = p[k] || []; });   // resetting quiz progress never deletes the person's own writing
       state.profiles[p.name] = fresh;
       save();
     }
