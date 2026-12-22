@@ -75,11 +75,50 @@ Object.entries(EM.optionLinks || {}).forEach(([sid, links]) => {
 });
 EM.scenarios.forEach(s => { if (EM.optionLinks && !EM.optionLinks[s.id]) problems.push(`option links: scenario ${s.id} has none (add it to data/option-links.js)`); });
 Object.keys(EM.philosophers).forEach(id => { if (!onTree[id]) problems.push(`tree: ${id} is on no branch (add it to data/tree.js)`); });
+// "Which philosopher are you?": every answer scores known thinkers, and every thinker who can win has a result text
+const pair = (x) => Array.isArray(x) && x[0] && x[1];
+if (EM.whichQuiz) {
+  const scored = new Set();
+  EM.whichQuiz.questions.forEach((q, i) => {
+    if (!pair(q.q)) problems.push(`which quiz: question ${i} missing a language`);
+    q.o.forEach((o, j) => {
+      if (!pair(o.t)) problems.push(`which quiz: question ${i} option ${j} missing a language`);
+      Object.keys(o.w).forEach(p => { scored.add(p); if (!EM.philosophers[p]) problems.push(`which quiz: unknown thinker ${p}`); });
+    });
+  });
+  scored.forEach(p => { if (!pair(EM.whichQuiz.results[p])) problems.push(`which quiz: no result text for ${p}`); });
+  Object.keys(EM.whichQuiz.results).forEach(p => { if (!scored.has(p)) problems.push(`which quiz: result for ${p} can never win`); });
+}
+// great debates
+const debateIds = new Set();
+(EM.debates || []).forEach(d => {
+  if (debateIds.has(d.id)) problems.push(`debate ${d.id}: duplicate id`); debateIds.add(d.id);
+  if (!pair(d.q) || !pair(d.intro)) problems.push(`debate ${d.id}: missing question or intro`);
+  if (!EM.catById[d.c]) problems.push(`debate ${d.id}: unknown category ${d.c}`);
+  (d.k || []).forEach(k => { if (!EM.byId[k]) problems.push(`debate ${d.id}: unknown concept ${k}`); });
+  [d.a, d.b].forEach(side => {
+    if (!EM.philosophers[side.p]) problems.push(`debate ${d.id}: unknown thinker ${side.p}`);
+    if (!pair(side.stance) || !side.points.every(pair)) problems.push(`debate ${d.id}: ${side.p} missing a language`);
+    if (side.quote && (!pair(side.quote.t) || !pair(side.quote.w))) problems.push(`debate ${d.id}: ${side.p} quote needs text and source`);
+  });
+});
+// learning paths
+const pathIds = new Set(), readIdSet = new Set((EM.reads || []).map(r => r.id));
+(EM.paths || []).forEach(pa => {
+  if (pathIds.has(pa.id)) problems.push(`path ${pa.id}: duplicate id`); pathIds.add(pa.id);
+  if (!pair(pa.n) || !pair(pa.d)) problems.push(`path ${pa.id}: missing name or description`);
+  pa.days.forEach((d, i) => {
+    if (!pair(d.t) || !pair(d.txt) || !pair(d.try)) problems.push(`path ${pa.id} day ${i + 1}: missing a language`);
+    (d.k || []).forEach(k => { if (!EM.byId[k]) problems.push(`path ${pa.id} day ${i + 1}: unknown concept ${k}`); });
+    (d.p || []).forEach(p => { if (!EM.philosophers[p]) problems.push(`path ${pa.id} day ${i + 1}: unknown thinker ${p}`); });
+    if (d.r && !readIdSet.has(d.r)) problems.push(`path ${pa.id} day ${i + 1}: unknown read ${d.r}`);
+  });
+});
 const usedThinkers = new Set(EM.concepts.flatMap(c => c.p || []));
 const unused = Object.keys(EM.philosophers).filter(p => !usedThinkers.has(p));
 console.log('Concepts:', EM.concepts.length, byCat);
 console.log('Thinkers:', Object.keys(EM.philosophers).length, '| not linked to any concept:', unused.join(', ') || 'none');
 console.log('Scenarios:', EM.scenarios.length);
-console.log('Reads:', (EM.reads || []).length);
+console.log('Reads:', (EM.reads || []).length, '| Debates:', (EM.debates || []).length, '| Paths:', (EM.paths || []).length, '| Which-philosopher questions:', EM.whichQuiz ? EM.whichQuiz.questions.length : 0);
 console.log(problems.length ? problems.join('\n') : 'No problems found.');
 process.exitCode = problems.length ? 1 : 0;
