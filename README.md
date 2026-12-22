@@ -45,7 +45,7 @@ It reports unknown thinkers or cross-links, missing translations, wrong answer i
 
 ## Logo
 
-`assets/logo.svg` is a placeholder (a thinker, a scale with a heart and a feather, and a book). Replace it with the final drawing, keeping the file name.
+The logo shows the Thinker (drawn after Rodin's statue) under a scale that weighs a heart against a feather, on an open book. `assets/logo.svg` is the gold version for the modern look and `assets/logo-manuscript.svg` the ink-and-red version for the manuscript look. The `logo-small` files are simplified for the top bar and browser tab. The home-screen icons are in `assets/icons/`.
 
 ---
 

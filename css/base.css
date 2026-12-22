@@ -47,7 +47,7 @@ img { max-width: 100%; }
 .btn-back svg { width: 18px; height: 18px; }
 .btn-back:hover { border-color: var(--accent); }
 .brand { display: flex; align-items: center; gap: .55rem; color: var(--heading); text-decoration: none !important; white-space: nowrap; }
-.brand-logo { width: 34px; height: 34px; }
+.brand-logo { width: 42px; height: 42px; flex: none; }
 .brand-name { font-family: var(--font-brand); font-size: 1.18rem; letter-spacing: .01em; }
 .mainnav { display: flex; gap: .15rem; flex: 1; justify-content: center; flex-wrap: nowrap; min-width: 0; }
 .mainnav a { white-space: nowrap; }
@@ -138,7 +138,7 @@ textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
 /* ---------- login ---------- */
 .login { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.5rem 2.5rem; align-items: start; max-width: 1080px; margin: 1rem auto; }
 .login-hero { grid-column: 1 / -1; text-align: center; margin-bottom: .5rem; }
-.login-logo { width: 120px; height: 120px; }
+.login-logo { width: 190px; height: 190px; }
 .title-display { font-family: var(--font-brand); font-size: clamp(2.3rem, 5vw, 3.6rem); margin: .3rem 0; }
 .tagline { color: var(--muted); max-width: 620px; margin: 0 auto; font-size: 1.08rem; }
 .login-card label { display: block; font-weight: 600; margin-bottom: .4rem; }
@@ -557,7 +557,7 @@ html { scrollbar-color: var(--border) var(--bg); }
   .title-display { font-size: 1.9rem; overflow-wrap: anywhere; }
   .about-hero { flex-direction: column; text-align: center; }
   .about-logo { width: 80px; height: 80px; }
-  .login-logo { width: 90px; height: 90px; }
+  .login-logo { width: 150px; height: 150px; }
 }
 
 
