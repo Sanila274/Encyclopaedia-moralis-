@@ -686,3 +686,13 @@ ul.plain { padding-left: 1.1rem; }
 .cx-key { position: relative; display: inline-block; top: 2px; transform: none; vertical-align: baseline; }
 .cx-me { background: var(--accent); box-shadow: 0 0 0 2px var(--surface); z-index: 2; }
 .cx-them { background: transparent; border: 2px solid var(--text); z-index: 1; }
+
+/* Welcome tour */
+.tour { max-width: 460px; text-align: center; }
+.tour-icon { font-size: 2.6rem; line-height: 1; margin: .2rem 0 .6rem; }
+.tour h2 { margin: .3rem 0 .5rem; }
+.tour-links { justify-content: center; margin: .8rem 0; }
+.tour-dots { display: flex; justify-content: center; gap: .4rem; margin: .6rem 0 .2rem; }
+.tour-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--border); }
+.tour-dots i.on { background: var(--accent); }
+.tour-btns { justify-content: center; flex-wrap: wrap; }

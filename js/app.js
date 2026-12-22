@@ -126,6 +126,41 @@
     document.body.appendChild(back);
     $('[data-a="no"]', back).focus();
   }
+  // Welcome tour: three short screens shown once, on the first visit to the home page.
+  function showTour() {
+    if ($('.tour-back')) return;
+    var steps = [
+      { icon: '⚖️', h: 'tour1Title', p: 'tour1Text', links: [['#/quiz', 'navQuiz'], ['#/dictionary', 'navDictionary']] },
+      { icon: '🧭', h: 'tour2Title', p: 'tour2Text', links: [['#/which', 'whichTitle'], ['#/debates', 'debatesTitle'], ['#/paths', 'pathsTitle'], ['#/reads', 'readsTitle']] },
+      { icon: '✒️', h: 'tour3Title', p: 'tour3Text', links: [['#/mine', 'navMine'], ['#/settings', 'navSettings']] }
+    ];
+    var i = 0, back = document.createElement('div');
+    back.className = 'modal-back tour-back';
+    function close() { back.remove(); document.removeEventListener('keydown', key); Store.setSetting('tourDone', true); }
+    function key(e) { if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight' && i < 2) { i++; draw(); } else if (e.key === 'ArrowLeft' && i > 0) { i--; draw(); } }
+    function draw() {
+      var st = steps[i];
+      back.innerHTML = '<div class="card modal tour" role="dialog" aria-modal="true" aria-labelledby="tour-h">' +
+        '<div class="tour-icon" aria-hidden="true">' + st.icon + '</div>' +
+        '<div class="eyebrow">' + esc(t('tourStep', { i: i + 1, n: steps.length })) + '</div>' +
+        '<h2 id="tour-h">' + esc(t(st.h)) + '</h2><p>' + esc(t(st.p)) + '</p>' +
+        '<div class="chips tour-links">' + st.links.map(function (l) { return '<a class="chip" href="' + l[0] + '" data-a="go">' + esc(t(l[1])) + '</a>'; }).join('') + '</div>' +
+        '<div class="tour-dots" aria-hidden="true">' + steps.map(function (_, k) { return '<i class="' + (k === i ? 'on' : '') + '"></i>'; }).join('') + '</div>' +
+        '<div class="btn-row tour-btns"><button class="btn btn-ghost" data-a="skip">' + esc(t('tourSkip')) + '</button>' +
+        (i ? '<button class="btn btn-ghost" data-a="prev">← ' + esc(t('tourBack')) + '</button>' : '') +
+        '<button class="btn btn-primary" data-a="next">' + esc(t(i < steps.length - 1 ? 'tourNext' : 'tourDone')) + '</button></div></div>';
+      $('[data-a="next"]', back).focus();
+    }
+    back.addEventListener('click', function (e) {
+      var el = e.target.closest ? e.target.closest('[data-a]') : null, a = el && el.dataset.a;
+      if (e.target === back || a === 'skip' || a === 'go') close();
+      else if (a === 'prev') { i--; draw(); }
+      else if (a === 'next') { if (i < steps.length - 1) { i++; draw(); } else close(); }
+    });
+    document.addEventListener('keydown', key);
+    document.body.appendChild(back);
+    draw();
+  }
   function ornament() { return '<div class="ornament" aria-hidden="true"><span>❦</span></div>'; }
   function toast(msg) {
     var el = document.createElement('div');
@@ -305,6 +340,7 @@
 
     applyChrome(name);
     view.className = 'view view-' + name;
+    stopSpeaking();
     routes[name](arg);
     document.title = (view.dataset.title ? view.dataset.title + ' · ' : '') + 'Encyclopaedia Moralis';
     if (goingBack && scrollMemory[h] != null) window.scrollTo(0, scrollMemory[h]);
@@ -536,6 +572,7 @@
       '<a class="card cta cta-wide" href="#/reads"><span class="cta-icon">📜</span><h2>' + esc(t('readsTitle')) + '</h2><p>' + esc(t('readsBlurb', { n: EM.reads.length })) + '</p></a>' +
       '</div></section>';
     bindThemeLang();
+    if (!Store.settings().tourDone) setTimeout(showTour, 400);
     var ld = $('#look-dismiss');
     if (ld) ld.addEventListener('click', function () { Store.setSetting('triedBoth', true); $('.look-banner').remove(); applyChrome('home'); });
   }
@@ -921,6 +958,56 @@
     draw();
   }
 
+  /* ---------- listen, share and sources (dictionary entries, thinkers, debates) ---------- */
+  var canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  function toolButtons() {
+    return (canSpeak ? '<button class="btn btn-ghost" id="listen" aria-pressed="false">🔊 ' + esc(t('listen')) + '</button>' : '') +
+      '<button class="btn btn-ghost" id="share-link">' + esc(t('shareLink')) + '</button>';
+  }
+  function plain(s) { return String(s || '').replace(/\*\*?|_/g, '').replace(/\s+/g, ' ').trim(); }
+  function stopSpeaking() { if (canSpeak) window.speechSynthesis.cancel(); }
+  function speak(parts, btn) {
+    var synth = window.speechSynthesis, zh = lang() === 'zh';
+    if (synth.speaking) { synth.cancel(); return; }
+    var voices = synth.getVoices(), want = zh ? /^zh(-|_)?(CN|Hans)?/i : /^en(-|_)?(GB)?/i;
+    var voice = voices.filter(function (v) { return want.test(v.lang); }).sort(function (a, b) { return (b.lang.indexOf(zh ? 'CN' : 'GB') >= 0) - (a.lang.indexOf(zh ? 'CN' : 'GB') >= 0); })[0];
+    var left = parts.filter(Boolean).length;
+    function setOn(on) { if (!btn) return; btn.setAttribute('aria-pressed', on); btn.innerHTML = (on ? '■ ' + esc(t('stopListening')) : '🔊 ' + esc(t('listen'))); }
+    parts.filter(Boolean).forEach(function (txt) {
+      var u = new SpeechSynthesisUtterance(plain(txt));
+      u.lang = zh ? 'zh-CN' : 'en-GB'; if (voice) u.voice = voice; u.rate = zh ? 0.95 : 1;
+      u.onend = u.onerror = function () { if (--left <= 0) setOn(false); };
+      synth.speak(u);
+    });
+    setOn(true);
+  }
+  function bindTools(title, parts) {
+    var lb = $('#listen');
+    if (lb) lb.addEventListener('click', function () { speak(parts(), lb); });
+    $('#share-link').addEventListener('click', function () {
+      var url = location.href;
+      if (navigator.share) { navigator.share({ title: title + ' · Encyclopaedia Moralis', url: url }).catch(function () {}); return; }
+      var done = function () { toast(t('linkCopied')); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { window.prompt(t('copyThisLink'), url); });
+      else window.prompt(t('copyThisLink'), url);
+    });
+  }
+  // "Where this comes from": free original texts by the thinkers behind an idea, and trusted references to check it in.
+  function sourcesCard(nameEn, nameZh, thinkers, withReads, cat) {
+    var q = encodeURIComponent(nameEn.replace(/\s*\(.*?\)\s*/g, ' ').trim());
+    var texts = withReads ? EM.reads.filter(function (r) { return r.k !== 'guide' && readAuthors(r).some(function (a) { return thinkers.indexOf(a) >= 0; }); })
+      .map(function (r, i) { return [r, (r.c === cat ? 0 : 1), i]; }).sort(function (x, y) { return (x[1] - y[1]) || (x[2] - y[2]); }).map(function (x) { return x[0]; }).slice(0, 3) : [];
+    var refs = [
+      ['https://plato.stanford.edu/search/searcher.py?query=' + q, t('srcSep')],
+      ['https://iep.utm.edu/?s=' + q, t('srcIep')],
+      lang() === 'zh' && nameZh ? ['https://zh.wikipedia.org/w/index.php?search=' + encodeURIComponent(nameZh.replace(/（.*?）/g, '').trim()), t('srcWikiZh')] : ['https://en.wikipedia.org/w/index.php?search=' + q, t('srcWiki')]
+    ];
+    return '<section class="card sources"><h2>' + esc(t('whereFrom')) + '</h2>' +
+      (texts.length ? '<p class="small muted">' + esc(t('srcOriginals')) + '</p><ul class="plain">' + texts.map(function (r) {
+        return '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(L(r.t)) + '</a> <span class="muted small">' + esc(readAuthors(r).map(function (a) { return phil(a) ? L(phil(a).n) : ''; }).filter(Boolean).join(', ')) + '</span></li>';
+      }).join('') + '</ul>' : '') +
+      '<p class="small muted">' + esc(t('srcCheck')) + '</p><div class="chips">' + refs.map(function (r) { return '<a class="chip" href="' + r[0] + '" target="_blank" rel="noopener">' + esc(r[1]) + ' ↗</a>'; }).join('') + '</div></section>';
+  }
   function viewConcept(id) {
     var c = concept(id);
     if (!c) { view.innerHTML = '<p class="empty">' + esc(t('notFound')) + '</p>'; return; }
@@ -940,6 +1027,7 @@
       '<div class="btn-row">' +
       '<button class="btn btn-ghost" id="bm">' + (bm ? '★ ' + esc(t('bookmarked')) : '☆ ' + esc(t('bookmark'))) + '</button>' +
       (c.ex || scen.length ? '<button class="btn btn-primary" id="practice">' + esc(t('practiceThis')) + '</button>' : '') +
+      toolButtons() +
       (m ? '<span class="muted small">' + esc(t('masteryLine', { r: m.r, w: m.w })) + (Store.isMastered(id) ? ' · ✓ ' + esc(t('mastered')) : '') + '</span>' : '') +
       '</div></div>' +
       '<div class="entry-body">' +
@@ -955,12 +1043,14 @@
       (related.length ? '<section class="card"><h2>' + esc(t('relatedIdeas')) + '</h2><div class="chips">' + related.map(function (x) { return conceptLink(x); }).join('') + '</div></section>' : '') +
       (opposed.length ? '<section class="card"><h2>' + esc(t('opposingIdeas')) + '</h2><div class="chips">' + opposed.map(function (x) { return conceptLink(x, 'chip-opp'); }).join('') + '</div></section>' : '') +
       (c.src ? '<section class="card"><h2>' + esc(t('furtherReading')) + '</h2><ul class="reading">' + c.src.map(function (s) { return '<li>' + inline(L(s)) + '</li>'; }).join('') + '</ul></section>' : '') +
+      sourcesCard(c.n[0], c.n[1], c.p || [], true, c.c) +
       '</div>' + pagerFor(id) + '</article>';
     $('#bm').addEventListener('click', function () {
       var on = Store.toggleBookmark(id);
       this.innerHTML = on ? '★ ' + esc(t('bookmarked')) : '☆ ' + esc(t('bookmark'));
       toast(t(on ? 'bookmarkAdded' : 'bookmarkRemoved'));
     });
+    bindTools(L(c.n), function () { return [L(c.n), L(c.d), c.ex ? t('example') + '. ' + L(c.ex) : '']; });
     var pr = $('#practice');
     if (pr) pr.addEventListener('click', function () {
       var ids = scen.map(function (s) { return 'sc:' + s; });
@@ -1635,7 +1725,7 @@
     view.innerHTML = '<article class="entry phil-page">' +
       '<div class="card entry-head"><div class="entry-meta"><span class="cat-tag">' + esc(L((EM.eraById[p.era] || {}).n)) + '</span></div>' +
       '<h1 class="entry-title">' + esc(L(p.n)) + '</h1><div class="sub big">' + esc(other(p.n)) + '</div>' +
-      '<div class="muted">' + esc(lifespan(p)) + ' · ' + esc(L(p.s)) + '</div></div>' +
+      '<div class="muted">' + esc(lifespan(p)) + ' · ' + esc(L(p.s)) + '</div><div class="btn-row">' + toolButtons() + '</div></div>' +
       '<div class="entry-body">' +
       '<section class="card dropcap"><h2>' + esc(t('aboutThinker')) + '</h2>' + prose(L(p.b)) + '</section>' +
       (p.w && p.w.length ? '<section class="card"><h2>' + esc(t('keyWorks')) + '</h2><ul class="works">' + p.w.map(function (w) {
@@ -1646,7 +1736,9 @@
       (guides.length ? '<section class="card"><h2>' + esc(t('readsAbout')) + '</h2><div class="read-grid">' + guides.map(function (r) { return readCard(r, true); }).join('') + '</div></section>' : '') +
       (infBy.length ? '<section class="card"><h2>' + esc(t('influencedBy')) + '</h2><div class="chips">' + infBy.map(philLink).join('') + '</div></section>' : '') +
       (infTo.length ? '<section class="card"><h2>' + esc(t('influenced')) + '</h2><div class="chips">' + infTo.map(philLink).join('') + '</div></section>' : '') +
+      sourcesCard(p.n[0], p.n[1], [id], false) +
       '</div></article>';
+    bindTools(L(p.n), function () { return [L(p.n), lifespan(p), L(p.b)]; });
   }
 
   /* --- timeline --- */
@@ -2017,7 +2109,7 @@
     view.innerHTML = '<section class="settings"><h1>' + esc(t('navSettings')) + '</h1>' +
       '<div class="card"><h3>' + esc(t('chooseLook')) + '</h3><div class="theme-pick">' + themeCard('modern') + themeCard('manuscript') + '</div>' +
       '<h3>' + esc(t('language')) + '</h3><div class="seg"><button class="seg-btn ' + (lang() === 'en' ? 'on' : '') + '" data-lang="en">English</button><button class="seg-btn ' + (lang() === 'zh' ? 'on' : '') + '" data-lang="zh">中文</button></div>' +
-      '<h3>' + esc(t('animations')) + '</h3><label class="check"><input type="checkbox" id="anim"' + (animOn() ? ' checked' : '') + '> ' + esc(t('animationsDesc')) + '</label></div>' +
+      '<h3>' + esc(t('animations')) + '</h3><label class="check"><input type="checkbox" id="anim"' + (animOn() ? ' checked' : '') + '> ' + esc(t('animationsDesc')) + '</label><div class="btn-row"><button class="btn btn-ghost" id="tour-again">' + esc(t('tourAgain')) + '</button></div></div>' +
       '<div class="card"><h3>' + esc(t('profile')) + '</h3>' +
       '<form id="rename" class="row"><input id="newname" maxlength="40" value="' + esc(p.name) + '"><button class="btn btn-ghost" type="submit">' + esc(t('rename')) + '</button></form>' +
       '<div class="btn-row"><button class="btn btn-ghost" id="logout">' + esc(t('switchUser')) + '</button></div>' +
@@ -2026,6 +2118,7 @@
       '<button class="btn btn-bad" id="delete">' + esc(t('deleteProfile')) + '</button></div></div>' +
       backupCard() + '</section>';
     bindThemeLang();
+    $('#tour-again').addEventListener('click', showTour);
     $('#anim').addEventListener('change', function (e) { Store.setSetting('animations', e.target.checked); applyTheme(); });
     $('#rename').addEventListener('submit', function (e) {
       e.preventDefault();
@@ -2283,7 +2376,7 @@
         (s.quote ? '<blockquote class="quote"><p>“' + esc(L(s.quote.t)) + '”</p><cite>' + esc(L(s.quote.w)) + '</cite></blockquote>' : '') + '</div>';
     }
     view.innerHTML = '<article class="debate"><div class="eyebrow"><a href="#/debates">' + esc(t('debatesTitle')) + '</a> · ' + catTag(d.c) + '</div>' +
-      '<h1>' + esc(L(d.q)) + '</h1>' + prose(L(d.intro)) +
+      '<h1>' + esc(L(d.q)) + '</h1><div class="btn-row">' + toolButtons() + '</div>' + prose(L(d.intro)) +
       '<div class="debate-sides">' + side(d.a, 'a') + '<div class="debate-vs" aria-hidden="true">' + esc(t('versus')) + '</div>' + side(d.b, 'b') + '</div>' +
       '<div class="card debate-vote"><h3>' + esc(t('debateWho')) + '</h3><div class="seg wrap">' +
       [['a', L(phil(d.a.p).n)], ['b', L(phil(d.b.p).n)], ['n', t('debateUnsure')]].map(function (o) {
@@ -2300,6 +2393,10 @@
         $('.side-a').classList.toggle('chosen', b.dataset.vote === 'a');
         $('.side-b').classList.toggle('chosen', b.dataset.vote === 'b');
       });
+    });
+    bindTools(L(d.q), function () {
+      var sideText = function (x) { return L(phil(x.p).n) + '. ' + L(x.stance) + ' ' + x.points.map(function (pt) { return L(pt); }).join(' '); };
+      return [L(d.q), L(d.intro), sideText(d.a), sideText(d.b)];
     });
   }
 
