@@ -255,6 +255,22 @@ a.seg-btn { text-decoration: none; display: inline-block; }
 }
 .read-dl { margin-top: .6rem; padding-top: .5rem; border-top: 1px dashed var(--border); }
 .read-dl a { color: var(--accent); }
+/* the other look, shown off until it has been tried */
+#btn-theme.tb-new { position: relative; border-color: var(--accent); box-shadow: 0 0 0 0 var(--accent); animation: tb-pulse 2.4s ease-out 3; }
+#btn-theme.tb-new::after { content: ''; position: absolute; top: -3px; right: -3px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+@keyframes tb-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+.no-anim #btn-theme.tb-new { animation: none; }
+.look-banner { display: flex; gap: 1.2rem; align-items: center; margin-bottom: 1.2rem; }
+.look-banner h2 { margin: .2rem 0 .4rem; }
+.look-banner p { margin: 0 0 .6rem; }
+.look-art { flex: none; width: 110px; height: 130px; border-radius: 8px; display: grid; place-items: center; position: relative; }
+.look-to-manuscript .look-art { background: radial-gradient(circle at 30% 30%, #f6e6bf, #d9bb82); border: 3px double #8b2a14; box-shadow: inset 0 0 18px rgba(120, 70, 20, .35); }
+.look-to-manuscript .lb-initial { font-family: 'UnifrakturMaguntia', serif; font-size: 3.6rem; color: #8b2a14; }
+.look-to-manuscript .lb-quill { position: absolute; right: 8px; bottom: 4px; font-size: 1.4rem; color: #3b2413; }
+.look-to-manuscript.look-banner { background: linear-gradient(120deg, color-mix(in srgb, #d9bb82 22%, var(--surface)), var(--surface)); border-color: #a5844f; }
+.look-to-modern .look-art { background: #12141a; border: 1px solid #2a2f3a; }
+.look-to-modern .lb-aa { font-family: Inter, sans-serif; font-weight: 700; font-size: 2.8rem; color: #a78bfa; }
+@media (max-width: 600px) { .look-banner { flex-direction: column; align-items: flex-start; } .look-art { width: 100%; height: 90px; } }
 .opt-def::before { content: '📖 '; }
 .opt-def[href^="#/philosopher"]::before { content: '👤 '; }
 [data-theme="manuscript"] .opt-def::before { content: '☞ '; font-size: 1.15em; }
@@ -518,7 +534,8 @@ html { scrollbar-color: var(--border) var(--bg); }
 /* phones (mainly for the home-screen app) */
 @media (max-width: 600px) {
   .topbar { gap: .4rem; }
-  .btn-back span, .tb-text, .user-chip span:last-child { display: none; }
+  .btn-back span, .user-chip span:last-child { display: none; }
+  #btn-theme { padding-left: .55rem; padding-right: .6rem; font-size: .85rem; }
   .tool-btn { padding-left: .55rem; padding-right: .55rem; }
   .topbar-tools { gap: .3rem; margin-left: auto; }
   .today-past li span { min-width: 6.5rem; }

@@ -339,6 +339,7 @@
     var sp = themeLabel.indexOf(' ');
     $('#btn-theme').innerHTML = '<span class="tb-icon">' + esc(themeLabel.slice(0, sp)) + '</span> <span class="tb-text">' + esc(themeLabel.slice(sp + 1)) + '</span>';
     $('#btn-theme').title = t('switchTheme');
+    $('#btn-theme').classList.toggle('tb-new', !Store.settings().triedBoth);
     $('#btn-lang').textContent = lang() === 'zh' ? 'English' : '中文';
     $('#btn-lang').title = t('switchLanguage');
     var chip = $('#user-chip');
@@ -349,10 +350,12 @@
       '</span> · <a href="#/about">' + esc(t('navAbout')) + '</a> · <a href="#/settings">' + esc(t('navSettings')) + '</a>' +
       '<div class="footer-credit">© ' + new Date().getFullYear() + ' Encyclopaedia Moralis · ' + esc(t('madeBy', { n: 'Sanila.N.K' })) + '</div>';
   }
-  $('#btn-theme').addEventListener('click', function () {
-    Store.setSetting('theme', isManuscript() ? 'modern' : 'manuscript');
+  function setTheme(th) {
+    Store.setSetting('theme', th);
+    Store.setSetting('triedBoth', true);
     rerender();
-  });
+  }
+  $('#btn-theme').addEventListener('click', function () { setTheme(isManuscript() ? 'modern' : 'manuscript'); });
   $('#btn-lang').addEventListener('click', function () {
     Store.setSetting('lang', lang() === 'zh' ? 'en' : 'zh');
     rerender();
@@ -427,7 +430,7 @@
   }
   function bindThemeLang() {
     $all('[data-theme-pick]').forEach(function (b) {
-      b.addEventListener('click', function () { Store.setSetting('theme', b.dataset.themePick); rerender(); });
+      b.addEventListener('click', function () { setTheme(b.dataset.themePick); });
     });
     $all('[data-lang]').forEach(function (b) {
       b.addEventListener('click', function () { Store.setSetting('lang', b.dataset.lang); rerender(); });
@@ -501,6 +504,7 @@
       '<section class="home">' +
       '<div class="home-head"><h1>' + esc(t('greeting', { name: p.name })) + '</h1>' +
       '<p class="muted">' + esc(t('homeSub')) + '</p></div>' +
+      lookBanner() +
       '<div class="grid home-grid">' +
       '<a class="card cta cta-quiz" href="#/quiz"><span class="cta-icon">⚖</span><h2>' + esc(t('navQuiz')) + '</h2><p>' + esc(t('quizBlurb')) + '</p></a>' +
       '<a class="card cta cta-dict" href="#/dictionary"><span class="cta-icon">📖</span><h2>' + esc(t('navDictionary')) + '</h2><p>' + esc(t('dictBlurb', { n: EM.concepts.length })) + '</p></a>' +
@@ -525,6 +529,21 @@
       '<a class="card cta cta-wide" href="#/mine"><span class="cta-icon">✒</span><h2>' + esc(t('navMine')) + '</h2><p>' + esc(t('mineBlurb')) + (Store.ideas().length ? ' ' + esc(t('mineCount', { n: Store.ideas().length })) + '.' : '') + '</p></a>' +
       '<a class="card cta cta-wide" href="#/reads"><span class="cta-icon">📜</span><h2>' + esc(t('readsTitle')) + '</h2><p>' + esc(t('readsBlurb', { n: EM.reads.length })) + '</p></a>' +
       '</div></section>';
+    bindThemeLang();
+    var ld = $('#look-dismiss');
+    if (ld) ld.addEventListener('click', function () { Store.setSetting('triedBoth', true); $('.look-banner').remove(); applyChrome('home'); });
+  }
+  // Until someone has tried both looks, the home page shows the other one off.
+  function lookBanner() {
+    if (Store.settings().triedBoth) return '';
+    var other = isManuscript() ? 'modern' : 'manuscript';
+    return '<div class="card look-banner look-to-' + other + '">' +
+      '<div class="look-art" aria-hidden="true">' + (other === 'manuscript' ? '<span class="lb-initial">M</span><span class="lb-quill">✒</span>' : '<span class="lb-aa">Aa</span>') + '</div>' +
+      '<div class="look-text"><div class="eyebrow">' + esc(t('lookEyebrow')) + '</div>' +
+      '<h2>' + esc(t(other === 'manuscript' ? 'lookTryManuscript' : 'lookTryModern')) + '</h2>' +
+      '<p>' + esc(t(other === 'manuscript' ? 'lookManuscriptPitch' : 'lookModernPitch')) + '</p>' +
+      '<div class="btn-row"><button class="btn btn-primary" data-theme-pick="' + other + '">' + esc(t(other === 'manuscript' ? 'lookSwitchManuscript' : 'lookSwitchModern')) + '</button>' +
+      '<button class="btn btn-ghost" id="look-dismiss">' + esc(t('lookLater')) + '</button></div></div></div>';
   }
   function statBox(v, label) { return '<div class="stat"><strong>' + esc(v) + '</strong><span>' + esc(label) + '</span></div>'; }
   function quoteBlock(q) {
