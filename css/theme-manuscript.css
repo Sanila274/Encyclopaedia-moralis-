@@ -118,6 +118,9 @@
 [data-theme="manuscript"] .tl-dot { background: var(--accent); border-color: var(--surface); }
 [data-theme="manuscript"] .timeline::before { background: repeating-linear-gradient(var(--border) 0 6px, transparent 6px 10px); }
 [data-theme="manuscript"] .toast { background: #3a2814; color: #f3e5c0; font-family: var(--font-head); }
+/* The logo in ink and red */
+[data-theme="manuscript"] .login-logo, [data-theme="manuscript"] .about-logo { content: url("../assets/logo-manuscript.svg"); }
+[data-theme="manuscript"] .brand-logo { content: url("../assets/logo-small-manuscript.svg"); }
 [data-theme="manuscript"] .badge-icon { filter: sepia(.6); }
 [data-theme="manuscript"] .avatar { font-family: var(--font-brand); }
 [data-theme="manuscript"] .page-turn-leaf {
