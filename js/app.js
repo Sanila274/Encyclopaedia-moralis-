@@ -2056,84 +2056,149 @@
     $('#ex-search').addEventListener('submit', function (e) { e.preventDefault(); go('#/search?q=' + encodeURIComponent($('#ex-q').value.trim())); });
   }
 
-  /* ---------- Which philosopher are you? ---------- */
-  var whichState = null;
-  function whichMax() {
-    var max = {};
-    EM.whichQuiz.questions.forEach(function (q) {
-      var m = {};
-      q.o.forEach(function (o) { Object.keys(o.w).forEach(function (k) { m[k] = Math.max(m[k] || 0, o.w[k]); }); });
-      Object.keys(m).forEach(function (k) { max[k] = (max[k] || 0) + m[k]; });
-    });
-    return max;
-  }
+  /* ---------- Which philosopher are you? (the philosophical compass) ---------- */
+  var whichState = null;   // { answers: [{q, o}], cur: question index, sel: chosen option or null }
+  function whichPortrait(id) { return (EM.whichQuiz.results || {})[id] || EM.compass.blurbs[id]; }
+  function whichPct(score) { return Math.round(score * 100); }
   function viewWhich(arg) {
-    var W = EM.whichQuiz, p = Store.current();
-    if (arg === 'result') return p.which && phil(p.which.id) ? whichResult(p.which) : location.replace('#/which');
-    if (arg === 'go' && whichState) return drawWhichQ();
+    var C = EM.compass, E = EM.compassEngine, p = Store.current();
+    var saved = p.which && p.which.answers && phil(p.which.id) ? p.which : null;
+    if (arg === 'result') return saved ? whichResult(saved) : location.replace('#/which');
+    if (arg === 'go') {
+      if (!whichState) {
+        var run = p.whichRun && p.whichRun.answers ? p.whichRun : null;
+        if (!run) return location.replace('#/which');
+        whichState = { answers: run.answers.slice(), cur: -1, sel: null };
+      }
+      return drawWhichQ();
+    }
     setTitle(t('whichTitle'));
-    view.innerHTML = '<section class="which"><div class="card which-intro"><div class="eyebrow">' + esc(t('navExplore')) + '</div>' +
-      '<h1>' + esc(t('whichTitle')) + '</h1><p>' + esc(t('whichIntro', { n: W.questions.length, p: Object.keys(W.results).length })) + '</p>' +
-      '<div class="btn-row"><button class="btn btn-primary" id="which-start">' + esc(t('whichStart')) + '</button>' +
-      (p.which && phil(p.which.id) ? '<a class="btn btn-ghost" href="#/which/result">' + esc(t('whichLast', { name: L(phil(p.which.id).n) })) + '</a>' : '') + '</div>' +
-      '<p class="small muted">' + esc(t('whichNote')) + '</p></div></section>';
-    $('#which-start').addEventListener('click', function () { whichState = { i: 0, picks: [] }; go('#/which/go'); });
+    var ids = Object.keys(C.thinkers).sort(function (a, b) { return (phil(a).y[0] || 0) - (phil(b).y[0] || 0); });
+    var run = p.whichRun && p.whichRun.answers && p.whichRun.answers.length ? p.whichRun : null;
+    view.innerHTML = '<section class="which"><div class="card which-intro"><div class="eyebrow"><a href="#/explore">' + esc(t('navExplore')) + '</a></div>' +
+      '<h1>' + esc(t('whichTitle')) + '</h1><p>' + esc(t('whichIntro2', { q: C.questions.length, a: Object.keys(C.axes).length, p: ids.length })) + '</p>' +
+      '<ul class="which-how"><li>' + esc(t('whichHow1')) + '</li><li>' + esc(t('whichHow2', { n: E.MIN, q: C.questions.length })) + '</li><li>' + esc(t('whichHow3')) + '</li></ul>' +
+      '<div class="btn-row"><button class="btn btn-primary" id="which-start">' + esc(t(run ? 'whichRestart' : 'whichStart')) + '</button>' +
+      (run ? '<button class="btn btn-ghost" id="which-resume">' + esc(t('whichResume', { n: run.answers.length })) + '</button>' : '') +
+      (saved ? '<a class="btn btn-ghost" href="#/which/result">' + esc(t('whichLast', { name: L(phil(saved.id).n) })) + '</a>' : '') + '</div>' +
+      '<details class="which-all"><summary>' + esc(t('whichAll', { n: ids.length })) + '</summary><div class="which-all-list">' +
+      ids.map(function (id) { return '<a class="chip" href="#/philosopher/' + id + '">' + esc(L(phil(id).n)) + '</a>'; }).join('') + '</div>' +
+      '<p class="small muted">' + esc(t('whichAllNote')) + '</p></details>' +
+      '<p class="small muted">' + esc(t('whichNote2')) + '</p></div></section>';
+    $('#which-start').addEventListener('click', function () { whichState = { answers: [], cur: -1, sel: null }; Store.setField('whichRun', { answers: [] }); go('#/which/go'); });
+    if ($('#which-resume')) $('#which-resume').addEventListener('click', function () { whichState = { answers: run.answers.slice(), cur: -1, sel: null }; go('#/which/go'); });
+  }
+  function whichSave() { Store.setField('whichRun', { answers: whichState.answers.slice(), ts: Date.now() }); }
+  function whichFinish() {
+    var E = EM.compassEngine, st = whichState, r = E.rank(st.answers);
+    var res = { v: 2, id: r[0].id, top: r.slice(0, 5).map(function (x) { return [x.id, whichPct(x.score)]; }), answers: st.answers.slice(), ts: Date.now() };
+    Store.setField('which', res);
+    whichSave();
+    location.replace('#/which/result');
   }
   function drawWhichQ() {
-    var W = EM.whichQuiz, st = whichState, q = W.questions[st.i];
+    var C = EM.compass, E = EM.compassEngine, st = whichState;
+    if (st.cur < 0) st.cur = E.next(st.answers);
+    if (st.cur < 0) return whichFinish();
+    var q = C.questions[st.cur], n = st.answers.length, total = C.questions.length;
     setTitle(t('whichTitle'));
-    // answer order is shuffled, but stays the same for each question so going back shows the same order
-    var order = shuffle(q.o.map(function (_, i) { return i; }), seeded('which' + st.i));
+    // answers are shuffled, but always in the same order for the same question
+    var order = shuffle(q.o.map(function (_, i) { return i; }), seeded('compass' + st.cur));
+    var ready = n >= E.MIN;
     view.innerHTML = '<section class="which"><div class="card which-q">' +
-      '<div class="which-top"><span class="small muted">' + esc(t('whichProgress', { i: st.i + 1, n: W.questions.length })) + '</span>' +
-      (st.i ? '<button class="btn btn-ghost btn-sm" id="which-prev">← ' + esc(t('whichPrev')) + '</button>' : '') + '</div>' +
-      '<div class="which-bar"><i style="width:' + Math.round(100 * st.i / W.questions.length) + '%"></i></div>' +
-      '<h2>' + esc(L(q.q)) + '</h2><div class="which-opts">' + order.map(function (i) {
-        return '<button class="which-opt' + (st.picks[st.i] === i ? ' on' : '') + '" data-i="' + i + '">' + esc(L(q.o[i].t)) + '</button>';
-      }).join('') + '</div></div></section>';
+      '<div class="which-top"><span class="small muted">' + esc(t('whichCount', { i: n + 1, n: total })) + '</span>' +
+      (n ? '<button type="button" class="btn btn-ghost btn-sm" id="which-prev">← ' + esc(t('whichPrev')) + '</button>' : '') + '</div>' +
+      '<div class="which-bar"><i style="width:' + Math.round(100 * n / total) + '%"></i></div>' +
+      '<div class="small muted which-topic">' + esc(L(C.axes[q.a].n)) + '</div>' +
+      '<h2>' + esc(L(q.q)) + '</h2><div class="which-opts" role="radiogroup">' + order.map(function (i) {
+        return '<button type="button" role="radio" aria-checked="false" class="which-opt" data-i="' + i + '">' + esc(L(q.o[i].t)) + '</button>';
+      }).join('') + '</div>' +
+      '<div class="btn-row which-actions"><button type="button" class="btn btn-primary" id="which-ok" disabled>' + esc(t('whichConfirm')) + '</button>' +
+      '<button type="button" class="btn btn-ghost" id="which-skip">' + esc(t('whichNotSure')) + '</button></div>' +
+      '<p class="small muted which-status">' + esc(ready ? t('whichReady') : t('whichUntil', { n: E.MIN - n })) + '</p>' +
+      (ready ? '<div class="btn-row"><button type="button" class="btn btn-ghost" id="which-done">' + esc(t('whichSeeNow')) + '</button></div>' : '') +
+      '</div></section>';
+    // a fresh screen: nothing is chosen, and nothing keeps focus from the last tap
+    st.sel = null;
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    var ok = $('#which-ok');
     $all('.which-opt').forEach(function (b) {
       b.addEventListener('click', function () {
-        st.picks[st.i] = +b.dataset.i;
-        if (st.i + 1 < W.questions.length) { st.i++; drawWhichQ(); window.scrollTo(0, 0); return; }
-        var res = whichScore(st.picks);
-        Store.setField('which', res);
-        whichState = null;
-        location.replace('#/which/result');
+        st.sel = +b.dataset.i;
+        $all('.which-opt').forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); });
+        ok.disabled = false;
       });
     });
-    if ($('#which-prev')) $('#which-prev').addEventListener('click', function () { st.i--; drawWhichQ(); });
-  }
-  // Scores are added up; ties go to whoever reached a larger share of their best possible score.
-  function whichScore(picks) {
-    var W = EM.whichQuiz, s = {}, max = whichMax();
-    picks.forEach(function (oi, qi) { var w = W.questions[qi].o[oi].w; Object.keys(w).forEach(function (k) { s[k] = (s[k] || 0) + w[k]; }); });
-    var ranked = Object.keys(s).sort(function (a, b) { return (s[b] - s[a]) || (s[b] / max[b] - s[a] / max[a]); });
-    return { id: ranked[0], top: ranked.slice(0, 3).map(function (k) { return [k, s[k]]; }), ts: Date.now() };
+    function answer(o) {
+      st.answers.push({ q: st.cur, o: o });
+      whichSave();
+      st.cur = -1;
+      if (st.answers.length >= C.questions.length) return whichFinish();
+      drawWhichQ(); window.scrollTo(0, 0);
+    }
+    ok.addEventListener('click', function () { if (st.sel !== null) answer(st.sel); });
+    $('#which-skip').addEventListener('click', function () { answer(null); });
+    if ($('#which-prev')) $('#which-prev').addEventListener('click', function () {
+      var last = st.answers.pop(); whichSave();
+      st.cur = last.q; drawWhichQ(); window.scrollTo(0, 0);
+    });
+    if ($('#which-done')) $('#which-done').addEventListener('click', whichFinish);
   }
   function whichResult(res) {
-    var ph = phil(res.id), W = EM.whichQuiz;
+    var C = EM.compass, E = EM.compassEngine;
+    var ranked = E.rank(res.answers), top = ranked.slice(0, 5), ph = phil(top[0].id);
+    var me = E.where(res.answers), cmp = E.compare(top[0].id, res.answers), ideas = E.ideas(res.answers);
+    var answered = res.answers.filter(function (a) { return a.o !== null && a.o !== undefined; }).length;
+    var nameOf = function (id) { return L(phil(id).n); };
+    var poleText = function (a, v) { return L(v > 0 ? C.axes[a].hi : C.axes[a].lo); };
+    var axisRow = function (a) {
+      var u = me[a].v, tv = E.pos[top[0].id][a];
+      var pos = function (v) { return (50 + v * 25).toFixed(1) + '%'; };
+      return '<div class="cx-row"><div class="cx-name">' + esc(L(C.axes[a].n)) + '</div>' +
+        '<div class="cx-line"><span class="cx-lo">' + esc(L(C.axes[a].lo)) + '</span><span class="cx-hi">' + esc(L(C.axes[a].hi)) + '</span>' +
+        '<span class="cx-track">' + (tv !== undefined ? '<i class="cx-them" style="left:' + pos(tv) + '" title="' + esc(L(ph.n)) + '"></i>' : '') +
+        '<i class="cx-me" style="left:' + pos(u) + '"></i></span></div></div>';
+    };
+    var axesShown = E.axes.filter(function (a) { return me[a]; });
+    var chip = function (id, strong) { var c = concept(id); return c ? '<a class="chip' + (strong ? ' chip-strong' : '') + '" href="#/concept/' + id + '">' + esc(L(c.n)) + '</a>' : ''; };
+    var maxW = ideas.like.length ? ideas.like[0].w : 1;
+    var readsBy = (EM.reads || []).filter(function (r) { return top.slice(0, 3).some(function (x) { return x.id === r.by; }); }).slice(0, 6);
+    var debates = EM.debates.filter(function (d) { return top.slice(0, 3).some(function (x) { return d.a.p === x.id || d.b.p === x.id; }); });
     setTitle(t('whichTitle'));
-    var best = res.top[0][1] || 1;
-    var debates = EM.debates.filter(function (d) { return d.a.p === res.id || d.b.p === res.id; });
     view.innerHTML = '<section class="which"><div class="which-result">' +
       '<div class="card which-card-wrap"><canvas id="which-cv" width="1080" height="1350"></canvas>' +
       '<div class="btn-row"><button class="btn btn-primary" id="which-dl">⇩ ' + esc(t('whichDownload')) + '</button>' +
       '<button class="btn btn-ghost" id="which-share" hidden>' + esc(t('whichShare')) + '</button></div></div>' +
-      '<div class="card which-text"><div class="eyebrow">' + esc(t('whichYouAre')) + '</div>' +
-      '<h1><a href="#/philosopher/' + res.id + '">' + esc(L(ph.n)) + '</a></h1><div class="sub">' + esc([other(ph.n), lifespan(ph)].filter(Boolean).join(' · ')) + '</div>' +
-      prose(L(W.results[res.id])) +
-      '<h3>' + esc(t('whichTop')) + '</h3><div class="which-bars">' + res.top.map(function (x) {
-        var q = phil(x[0]);
-        return '<div class="which-row"><a href="#/philosopher/' + x[0] + '">' + esc(L(q.n)) + '</a><span class="which-bar"><i style="width:' + Math.round(100 * x[1] / best) + '%"></i></span></div>';
-      }).join('') + '</div>' +
-      (debates.length ? '<h3>' + esc(t('whichDebates')) + '</h3><ul class="plain">' + debates.map(function (d) { return '<li><a href="#/debate/' + d.id + '">' + esc(L(d.q)) + '</a></li>'; }).join('') + '</ul>' : '') +
-      '<div class="btn-row"><a class="btn btn-ghost" href="#/philosopher/' + res.id + '">' + esc(t('whichMeet', { name: L(ph.n) })) + '</a>' +
+      '<div class="which-text">' +
+      '<div class="card"><div class="eyebrow">' + esc(t('whichYouAre')) + '</div>' +
+      '<h1><a href="#/philosopher/' + top[0].id + '">' + esc(L(ph.n)) + '</a> <span class="which-pct">' + whichPct(top[0].score) + '%</span></h1>' +
+      '<div class="sub">' + esc([other(ph.n), lifespan(ph)].filter(Boolean).join(' · ')) + '</div>' +
+      prose(L(whichPortrait(top[0].id))) +
+      '<p class="small muted">' + esc(t('whichBasis', { n: answered, a: axesShown.length })) + '</p></div>' +
+      '<div class="card"><h3>' + esc(t('whichTop5')) + '</h3><div class="which-bars">' + top.map(function (x, i) {
+        return '<div class="which-row"><a href="#/philosopher/' + x.id + '">' + (i + 1) + '. ' + esc(nameOf(x.id)) + '</a><span class="which-bar"><i style="width:' + whichPct(x.score) + '%"></i></span><b>' + whichPct(x.score) + '%</b></div>';
+      }).join('') + '</div><p class="small muted">' + esc(t('whichPctNote')) + '</p></div>' +
+      '<div class="card"><h3>' + esc(t('whichWhy', { name: L(ph.n) })) + '</h3>' +
+      (cmp.agree.length ? '<ul class="which-why">' + cmp.agree.slice(0, 6).map(function (x) { return '<li><b>' + esc(L(C.axes[x.a].n)) + '</b> ' + esc(poleText(x.a, E.pos[top[0].id][x.a] || me[x.a].v)) + '</li>'; }).join('') + '</ul>' : '') +
+      (cmp.differ.length ? '<h4>' + esc(t('whichDiffer', { name: L(ph.n) })) + '</h4><ul class="which-why which-diff">' + cmp.differ.slice(0, 4).map(function (x) {
+        return '<li><b>' + esc(L(C.axes[x.a].n)) + '</b> ' + esc(t('whichYouThey', { you: poleText(x.a, me[x.a].v), they: poleText(x.a, E.pos[top[0].id][x.a]) })) + '</li>';
+      }).join('') + '</ul>' : '') + '</div>' +
+      '<div class="card"><h3>' + esc(t('whichStand')) + '</h3><p class="small muted"><i class="cx-me cx-key"></i> ' + esc(t('whichYou')) + ' &nbsp; <i class="cx-them cx-key"></i> ' + esc(L(ph.n)) + '</p>' +
+      '<div class="cx">' + axesShown.map(axisRow).join('') + '</div></div>' +
+      '<div class="card"><h3>' + esc(t('whichIdeas')) + '</h3><p class="small muted">' + esc(t('whichIdeasNote')) + '</p><div class="chips">' +
+      ideas.like.map(function (x) { return chip(x.id, x.w >= maxW * 0.6); }).join('') + '</div>' +
+      (ideas.challenge.length ? '<h4>' + esc(t('whichChallenge')) + '</h4><div class="chips">' + ideas.challenge.map(function (id) { return chip(id); }).join('') + '</div>' : '') + '</div>' +
+      (readsBy.length || debates.length ? '<div class="card">' +
+        (readsBy.length ? '<h3>' + esc(t('whichRead')) + '</h3><ul class="plain">' + readsBy.map(function (r) { return '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(L(r.t)) + '</a> <span class="muted small">' + esc(nameOf(r.by)) + '</span></li>'; }).join('') + '</ul>' : '') +
+        (debates.length ? '<h3>' + esc(t('whichDebates')) + '</h3><ul class="plain">' + debates.map(function (d) { return '<li><a href="#/debate/' + d.id + '">' + esc(L(d.q)) + '</a></li>'; }).join('') + '</ul>' : '') + '</div>' : '') +
+      '<div class="btn-row">' + (res.answers.length < C.questions.length ? '<button class="btn btn-primary" id="which-more">' + esc(t('whichMore', { n: C.questions.length - res.answers.length })) + '</button>' : '') +
       '<button class="btn btn-ghost" id="which-again">' + esc(t('whichAgain')) + '</button></div>' +
-      '<p class="small muted">' + esc(t('whichNote')) + '</p></div></div></section>';
+      '<p class="small muted">' + esc(t('whichNote2')) + '</p></div></div></section>';
     var cv = $('#which-cv');
-    function draw() { drawWhichCard(cv, res); }
+    var top5 = top.map(function (x) { return [x.id, whichPct(x.score)]; });
+    function draw() { drawWhichCard(cv, top5); }
     draw(); quoteFontsReady().then(draw);
-    var fname = 'my-philosopher-' + res.id + '.png';
+    var fname = 'my-philosopher-' + top[0].id + '.png';
     $('#which-dl').addEventListener('click', function () { cv.toBlob(function (b) { download(fname, b); }); });
     var sh = $('#which-share');
     try {
@@ -2145,12 +2210,13 @@
         navigator.share({ files: [new File([b], fname, { type: 'image/png' })], title: t('whichTitle'), text: t('whichShareText', { name: L(ph.n) }) }).catch(function () {});
       });
     });
-    $('#which-again').addEventListener('click', function () { whichState = { i: 0, picks: [] }; go('#/which/go'); });
+    if ($('#which-more')) $('#which-more').addEventListener('click', function () { whichState = { answers: res.answers.slice(), cur: -1, sel: null }; go('#/which/go'); });
+    $('#which-again').addEventListener('click', function () { whichState = { answers: [], cur: -1, sel: null }; Store.setField('whichRun', { answers: [] }); go('#/which/go'); });
   }
-  function drawWhichCard(cv, res) {
-    var g = cv.getContext('2d'), W = 1080, H = 1350, ms = isManuscript(), zh = lang() === 'zh', ph = phil(res.id);
-    var P = ms ? { bg1: '#f7e9c6', bg2: '#dfc48c', ink: '#3b2413', accent: '#8b2a14', gold: '#a8812c', speck: 'rgba(120,80,30,.07)' }
-      : { bg1: '#1d2030', bg2: '#0c0d14', ink: '#efe8d8', accent: '#c9a45a', gold: '#e0c27a', speck: 'rgba(255,255,255,.03)' };
+  function drawWhichCard(cv, top5) {
+    var g = cv.getContext('2d'), W = 1080, H = 1350, ms = isManuscript(), zh = lang() === 'zh', ph = phil(top5[0][0]);
+    var P = ms ? { bg1: '#f7e9c6', bg2: '#dfc48c', ink: '#3b2413', accent: '#8b2a14', gold: '#a8812c', speck: 'rgba(120,80,30,.07)', bar: 'rgba(59,36,19,.12)' }
+      : { bg1: '#1d2030', bg2: '#0c0d14', ink: '#efe8d8', accent: '#c9a45a', gold: '#e0c27a', speck: 'rgba(255,255,255,.03)', bar: 'rgba(255,255,255,.1)' };
     g.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
     var grd = g.createRadialGradient(W / 2, H / 2, 100, W / 2, H / 2, 900);
     grd.addColorStop(0, P.bg1); grd.addColorStop(1, P.bg2);
@@ -2161,29 +2227,30 @@
     drawBorder(g, ms ? 'illuminated' : 'vine', W, H, P);
     var serif = zh ? '"Noto Serif SC"' : (ms ? '"IM Fell English"' : 'Inter');
     g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-    // measure first, then centre the whole block between the top ornament and the footer line
-    var name = L(ph.n), size = 112, nameFont;
+    var name = L(ph.n), size = 104, nameFont;
     for (; size > 50; size -= 4) { nameFont = (ms ? (zh ? '700 ' : '') : '700 ') + size + 'px ' + (ms && !zh ? '"UnifrakturMaguntia"' : serif); g.font = nameFont; if (g.measureText(name).width <= 780) break; }
-    var text = L(EM.whichQuiz.results[res.id]), lines, lh, fs = 42;
-    for (; fs >= 26; fs -= 2) { g.font = fs + 'px ' + serif; lines = wrapText(g, text, 760); lh = fs * 1.45; if (lines.length * lh <= 460) break; }
-    var second = res.top[1] && phil(res.top[1][0]);
-    var blockH = 50 + size + 70 + 60 + lines.length * lh + (second ? 90 : 0);
-    var y = 190 + (1100 - 190 - blockH) / 2;
+    var y = 250;
     g.fillStyle = P.accent; g.font = (ms || zh ? '' : '600 ') + '40px ' + serif;
-    g.fillText(t('whichYouAre'), W / 2, y + 40);
-    y += 50 + size;
+    g.fillText(t('whichYouAre'), W / 2, y);
+    y += 30 + size;
     g.fillStyle = P.ink; g.font = nameFont; g.fillText(name, W / 2, y);
-    g.globalAlpha = .75; g.font = (ms && !zh ? 'italic ' : '') + '34px ' + serif; g.fillText(lifespan(ph), W / 2, y + 58); g.globalAlpha = 1;
-    y += 100;
+    g.globalAlpha = .75; g.font = (ms && !zh ? 'italic ' : '') + '34px ' + serif; g.fillText(lifespan(ph) + ' · ' + top5[0][1] + '%', W / 2, y + 58); g.globalAlpha = 1;
+    y += 110;
     g.strokeStyle = P.gold; g.lineWidth = 2; g.beginPath(); g.moveTo(W / 2 - 120, y); g.lineTo(W / 2 + 120, y); g.stroke();
-    y += 30;
-    g.fillStyle = P.ink; g.font = fs + 'px ' + serif;
-    lines.forEach(function (ln, k) { g.fillText(ln, W / 2, y + k * lh + fs); });
-    y += lines.length * lh;
-    if (second) {
-      g.fillStyle = P.accent; g.font = (ms && !zh ? 'italic ' : '') + '32px ' + serif;
-      g.fillText(t('whichRunnerUp', { name: L(second.n) }), W / 2, y + 80);
-    }
+    y += 70;
+    g.fillStyle = P.accent; g.font = (ms && !zh ? 'italic ' : '') + '34px ' + serif; g.fillText(t('whichTop5'), W / 2, y);
+    y += 40;
+    // five rows: name on the left, bar, percentage on the right
+    top5.forEach(function (x, k) {
+      var ry = y + k * 92, nm = (k + 1) + '. ' + L(phil(x[0]).n);
+      g.textAlign = 'left'; g.fillStyle = P.ink; g.font = (k === 0 && !ms ? '600 ' : '') + '36px ' + serif;
+      var fs = 36; while (g.measureText(nm).width > 760 && fs > 24) { fs -= 2; g.font = fs + 'px ' + serif; }
+      g.fillText(nm, 160, ry + 40);
+      g.textAlign = 'right'; g.font = '34px ' + serif; g.fillText(x[1] + '%', 920, ry + 40);
+      g.fillStyle = P.bar; g.fillRect(160, ry + 56, 760, 10);
+      g.fillStyle = k === 0 ? P.accent : P.gold; g.fillRect(160, ry + 56, 760 * x[1] / 100, 10);
+    });
+    g.textAlign = 'center';
     g.fillStyle = P.ink; g.globalAlpha = .7; g.font = (ms ? '' : '500 ') + '28px ' + (zh ? '"Noto Serif SC"' : (ms ? '"IM Fell English SC", "IM Fell English"' : 'Inter'));
     g.fillText('Encyclopaedia Moralis · ' + t('whichTitle'), W / 2, 1140); g.globalAlpha = 1;
     g.textAlign = 'left';

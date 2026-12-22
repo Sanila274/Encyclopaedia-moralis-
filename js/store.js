@@ -25,7 +25,8 @@
       maps: [],             // mind maps: {id, title, nodes: [{id, text, parent, link}], created, updated}
       quotes: [],           // quote cards: {id, text, who, work, border, paper, font, created, updated}
       mastery: {},          // conceptId -> {r: right, w: wrong, last: bool}
-      which: null,          // last "Which philosopher are you?" result: {id, top: [[thinker, score]], ts}
+      which: null,          // last "Which philosopher are you?" result: {v: 2, id, top: [[thinker, percent]], answers: [{q, o}], ts}
+      whichRun: null,       // the questionnaire in progress: {answers, ts}
       votes: {},            // great debates: debateId -> 'a' | 'b' | 'n' (not sure)
       paths: {},            // learning paths: pathId -> [finished day indexes]
       streak: { last: null, count: 0, best: 0 }
@@ -219,6 +220,7 @@
       if (bs.last && (!ps.last || bs.last > ps.last)) { ps.last = bs.last; ps.count = bs.count; }
       ps.best = Math.max(ps.best || 0, bs.best || 0, ps.count || 0);
       if (b.which && (!p.which || b.which.ts > p.which.ts)) p.which = b.which;
+      if (b.whichRun && (!p.whichRun || (b.whichRun.ts || 0) > (p.whichRun.ts || 0))) p.whichRun = b.whichRun;
       p.votes = p.votes || {};
       Object.keys(b.votes || {}).forEach(function (id) { if (!p.votes[id]) p.votes[id] = b.votes[id]; });
       p.paths = p.paths || {};
