@@ -279,7 +279,8 @@
     login: viewLogin, home: viewHome, quiz: viewQuizSetup, play: viewPlay, summary: viewSummary,
     history: viewHistory, dictionary: viewDictionary, concept: viewConcept, philosophers: viewPhilosophers,
     philosopher: viewPhilosopher, timeline: viewTimeline, tree: viewTree, today: viewToday, reads: viewReads, mine: viewMine, progress: viewProgress, bookmarks: viewBookmarks,
-    settings: viewSettings, about: viewAbout
+    settings: viewSettings, about: viewAbout,
+    explore: viewExplore, which: viewWhich, debates: viewDebates, debate: viewDebate, paths: viewPaths, path: viewPath, search: viewSearch
   };
   var scrollMemory = {};
   var lastHash = null;
@@ -321,7 +322,7 @@
     document.documentElement.classList.toggle('no-anim', !animOn());
   }
   var NAV = [
-    ['home', 'navHome'], ['quiz', 'navQuiz'], ['dictionary', 'navDictionary'], ['philosophers', 'navPhilosophers'],
+    ['home', 'navHome'], ['quiz', 'navQuiz'], ['dictionary', 'navDictionary'], ['explore', 'navExplore'], ['philosophers', 'navPhilosophers'],
     ['timeline', 'navTimeline'], ['reads', 'navReads'], ['mine', 'navMine'], ['progress', 'navProgress'], ['about', 'navAbout']
   ];
   function applyChrome(name) {
@@ -330,7 +331,7 @@
     document.body.classList.toggle('logged-out', !user);
     $('#btn-back').style.visibility = (name === 'home' || name === 'login') ? 'hidden' : 'visible';
     $('#btn-back span').textContent = t('back');
-    var activeMap = { play: 'quiz', summary: 'quiz', concept: 'dictionary', bookmarks: 'dictionary', philosopher: 'philosophers', tree: 'timeline', history: 'progress', today: 'home' };
+    var activeMap = { play: 'quiz', summary: 'quiz', concept: 'dictionary', bookmarks: 'dictionary', philosopher: 'philosophers', tree: 'timeline', history: 'progress', today: 'home', which: 'explore', debates: 'explore', debate: 'explore', paths: 'explore', path: 'explore', search: 'explore' };
     var active = activeMap[name] || name;
     $('#mainnav').innerHTML = user ? NAV.map(function (n) {
       return '<a href="#/' + n[0] + '" class="' + (active === n[0] ? 'active' : '') + '">' + esc(t(n[1])) + '</a>';
@@ -341,6 +342,8 @@
     $('#btn-theme').title = t('switchTheme');
     $('#btn-theme').classList.toggle('tb-new', !Store.settings().triedBoth);
     $('#btn-lang').textContent = lang() === 'zh' ? 'English' : '中文';
+    $('#btn-search').title = t('searchTitle'); $('#btn-search').setAttribute('aria-label', t('searchTitle'));
+    $('#btn-search').classList.toggle('active', name === 'search');
     $('#btn-lang').title = t('switchLanguage');
     var chip = $('#user-chip');
     chip.style.display = user ? '' : 'none';
@@ -526,6 +529,9 @@
       '</div>' +
       '<a class="card cta" href="#/philosophers"><span class="cta-icon">🏛</span><h2>' + esc(t('navPhilosophers')) + '</h2><p>' + esc(t('philBlurb', { n: Object.keys(EM.philosophers).length })) + '</p></a>' +
       '<a class="card cta" href="#/timeline"><span class="cta-icon">⏳</span><h2>' + esc(t('navTimeline')) + '</h2><p>' + esc(t('timelineBlurb')) + '</p></a>' +
+      '<a class="card cta cta-wide cta-which" href="#/which"><span class="cta-icon">🪞</span><h2>' + esc(t('whichTitle')) + '</h2><p>' + esc(t('whichBlurb')) + (p.which && phil(p.which.id) ? ' ' + esc(t('whichYours', { name: L(phil(p.which.id).n) })) : '') + '</p></a>' +
+      '<a class="card cta" href="#/debates"><span class="cta-icon">⚔</span><h2>' + esc(t('debatesTitle')) + '</h2><p>' + esc(t('debatesBlurb', { n: EM.debates.length })) + '</p></a>' +
+      '<a class="card cta" href="#/paths"><span class="cta-icon">🧭</span><h2>' + esc(t('pathsTitle')) + '</h2><p>' + esc(t('pathsBlurb', { n: EM.paths.length })) + '</p></a>' +
       '<a class="card cta cta-wide" href="#/mine"><span class="cta-icon">✒</span><h2>' + esc(t('navMine')) + '</h2><p>' + esc(t('mineBlurb')) + (Store.ideas().length ? ' ' + esc(t('mineCount', { n: Store.ideas().length })) + '.' : '') + '</p></a>' +
       '<a class="card cta cta-wide" href="#/reads"><span class="cta-icon">📜</span><h2>' + esc(t('readsTitle')) + '</h2><p>' + esc(t('readsBlurb', { n: EM.reads.length })) + '</p></a>' +
       '</div></section>';
@@ -1920,6 +1926,8 @@
   }
   function viewReads() {
     setTitle(t('readsTitle'));
+    var mq = /[?&]q=([^&]*)/.exec(location.hash);
+    if (mq) { readsF.q = decodeURIComponent(mq[1]); readsF.kind = 'all'; readsF.cat = 'all'; }
     var cats = EM.cats.filter(function (c) { return EM.reads.some(function (r) { return r.c === c.id; }); });
     view.innerHTML = '<section class="reads"><h1>' + esc(t('readsTitle')) + '</h1>' +
       '<p class="muted">' + esc(t('readsIntro')) + '</p>' +
@@ -2012,12 +2020,11 @@
       '<h3>' + esc(t('animations')) + '</h3><label class="check"><input type="checkbox" id="anim"' + (animOn() ? ' checked' : '') + '> ' + esc(t('animationsDesc')) + '</label></div>' +
       '<div class="card"><h3>' + esc(t('profile')) + '</h3>' +
       '<form id="rename" class="row"><input id="newname" maxlength="40" value="' + esc(p.name) + '"><button class="btn btn-ghost" type="submit">' + esc(t('rename')) + '</button></form>' +
-      '<div class="btn-row"><button class="btn btn-ghost" id="logout">' + esc(t('switchUser')) + '</button>' +
-      '<button class="btn btn-ghost" id="export">' + esc(t('exportProgress')) + '</button>' +
-      '<label class="btn btn-ghost">' + esc(t('importProgress')) + '<input type="file" id="import" accept="application/json" hidden></label></div>' +
+      '<div class="btn-row"><button class="btn btn-ghost" id="logout">' + esc(t('switchUser')) + '</button></div>' +
       '<p class="small muted">' + esc(t('storageNote')) + '</p>' +
       '<div class="danger"><button class="btn btn-bad" id="reset">' + esc(t('resetProgress')) + '</button>' +
-      '<button class="btn btn-bad" id="delete">' + esc(t('deleteProfile')) + '</button></div></div></section>';
+      '<button class="btn btn-bad" id="delete">' + esc(t('deleteProfile')) + '</button></div></div>' +
+      backupCard() + '</section>';
     bindThemeLang();
     $('#anim').addEventListener('change', function (e) { Store.setSetting('animations', e.target.checked); applyTheme(); });
     $('#rename').addEventListener('submit', function (e) {
@@ -2025,27 +2032,388 @@
       if (Store.rename($('#newname').value)) { toast(t('saved')); rerender(); } else toast(t('nameTaken'));
     });
     $('#logout').addEventListener('click', function () { Store.logout(); go('#/login'); });
-    $('#export').addEventListener('click', function () {
-      var blob = new Blob([Store.exportJSON()], { type: 'application/json' });
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'encyclopaedia-moralis-' + p.name.replace(/[^\w-]+/g, '_') + '.json';
-      a.click();
-      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
-    });
-    $('#import').addEventListener('change', function (e) {
-      var f = e.target.files[0];
-      if (!f) return;
-      f.text().then(function (txt) {
-        try { Store.importJSON(txt); toast(t('imported')); go('#/home'); } catch (err) { toast(t('importFailed')); }
-      });
-    });
+    bindBackup();
     $('#reset').addEventListener('click', function () {
       askConfirm(t('confirmReset'), function () { Store.resetProgress(); toast(t('saved')); rerender(); });
     });
     $('#delete').addEventListener('click', function () {
       askConfirm(t('confirmDelete'), function () { Store.deleteProfile(p.name); go('#/login'); });
     });
+  }
+
+  /* ---------- Explore: the philosopher quiz, debates and learning paths ---------- */
+  function viewExplore() {
+    setTitle(t('navExplore'));
+    var p = Store.current();
+    var done = EM.paths.filter(function (pa) { return pathDone(pa.id).length; }).length;
+    view.innerHTML = '<section class="explore"><h1>' + esc(t('navExplore')) + '</h1>' +
+      '<form class="card search-box" id="ex-search"><input type="search" id="ex-q" placeholder="' + esc(t('searchPh')) + '" aria-label="' + esc(t('searchTitle')) + '"><button class="btn btn-primary" type="submit">' + esc(t('searchGo')) + '</button></form>' +
+      '<div class="grid home-grid">' +
+      '<a class="card cta cta-wide" href="#/which"><span class="cta-icon">🪞</span><h2>' + esc(t('whichTitle')) + '</h2><p>' + esc(t('whichBlurb')) + (p.which && phil(p.which.id) ? ' ' + esc(t('whichYours', { name: L(phil(p.which.id).n) })) : '') + '</p></a>' +
+      '<a class="card cta" href="#/debates"><span class="cta-icon">⚔</span><h2>' + esc(t('debatesTitle')) + '</h2><p>' + esc(t('debatesBlurb', { n: EM.debates.length })) + '</p></a>' +
+      '<a class="card cta" href="#/paths"><span class="cta-icon">🧭</span><h2>' + esc(t('pathsTitle')) + '</h2><p>' + esc(t('pathsBlurb', { n: EM.paths.length })) + (done ? ' ' + esc(t('pathsStarted', { n: done })) : '') + '</p></a>' +
+      '</div></section>';
+    $('#ex-search').addEventListener('submit', function (e) { e.preventDefault(); go('#/search?q=' + encodeURIComponent($('#ex-q').value.trim())); });
+  }
+
+  /* ---------- Which philosopher are you? ---------- */
+  var whichState = null;
+  function whichMax() {
+    var max = {};
+    EM.whichQuiz.questions.forEach(function (q) {
+      var m = {};
+      q.o.forEach(function (o) { Object.keys(o.w).forEach(function (k) { m[k] = Math.max(m[k] || 0, o.w[k]); }); });
+      Object.keys(m).forEach(function (k) { max[k] = (max[k] || 0) + m[k]; });
+    });
+    return max;
+  }
+  function viewWhich(arg) {
+    var W = EM.whichQuiz, p = Store.current();
+    if (arg === 'result') return p.which && phil(p.which.id) ? whichResult(p.which) : location.replace('#/which');
+    if (arg === 'go' && whichState) return drawWhichQ();
+    setTitle(t('whichTitle'));
+    view.innerHTML = '<section class="which"><div class="card which-intro"><div class="eyebrow">' + esc(t('navExplore')) + '</div>' +
+      '<h1>' + esc(t('whichTitle')) + '</h1><p>' + esc(t('whichIntro', { n: W.questions.length, p: Object.keys(W.results).length })) + '</p>' +
+      '<div class="btn-row"><button class="btn btn-primary" id="which-start">' + esc(t('whichStart')) + '</button>' +
+      (p.which && phil(p.which.id) ? '<a class="btn btn-ghost" href="#/which/result">' + esc(t('whichLast', { name: L(phil(p.which.id).n) })) + '</a>' : '') + '</div>' +
+      '<p class="small muted">' + esc(t('whichNote')) + '</p></div></section>';
+    $('#which-start').addEventListener('click', function () { whichState = { i: 0, picks: [] }; go('#/which/go'); });
+  }
+  function drawWhichQ() {
+    var W = EM.whichQuiz, st = whichState, q = W.questions[st.i];
+    setTitle(t('whichTitle'));
+    // answer order is shuffled, but stays the same for each question so going back shows the same order
+    var order = shuffle(q.o.map(function (_, i) { return i; }), seeded('which' + st.i));
+    view.innerHTML = '<section class="which"><div class="card which-q">' +
+      '<div class="which-top"><span class="small muted">' + esc(t('whichProgress', { i: st.i + 1, n: W.questions.length })) + '</span>' +
+      (st.i ? '<button class="btn btn-ghost btn-sm" id="which-prev">← ' + esc(t('whichPrev')) + '</button>' : '') + '</div>' +
+      '<div class="which-bar"><i style="width:' + Math.round(100 * st.i / W.questions.length) + '%"></i></div>' +
+      '<h2>' + esc(L(q.q)) + '</h2><div class="which-opts">' + order.map(function (i) {
+        return '<button class="which-opt' + (st.picks[st.i] === i ? ' on' : '') + '" data-i="' + i + '">' + esc(L(q.o[i].t)) + '</button>';
+      }).join('') + '</div></div></section>';
+    $all('.which-opt').forEach(function (b) {
+      b.addEventListener('click', function () {
+        st.picks[st.i] = +b.dataset.i;
+        if (st.i + 1 < W.questions.length) { st.i++; drawWhichQ(); window.scrollTo(0, 0); return; }
+        var res = whichScore(st.picks);
+        Store.setField('which', res);
+        whichState = null;
+        location.replace('#/which/result');
+      });
+    });
+    if ($('#which-prev')) $('#which-prev').addEventListener('click', function () { st.i--; drawWhichQ(); });
+  }
+  // Scores are added up; ties go to whoever reached a larger share of their best possible score.
+  function whichScore(picks) {
+    var W = EM.whichQuiz, s = {}, max = whichMax();
+    picks.forEach(function (oi, qi) { var w = W.questions[qi].o[oi].w; Object.keys(w).forEach(function (k) { s[k] = (s[k] || 0) + w[k]; }); });
+    var ranked = Object.keys(s).sort(function (a, b) { return (s[b] - s[a]) || (s[b] / max[b] - s[a] / max[a]); });
+    return { id: ranked[0], top: ranked.slice(0, 3).map(function (k) { return [k, s[k]]; }), ts: Date.now() };
+  }
+  function whichResult(res) {
+    var ph = phil(res.id), W = EM.whichQuiz;
+    setTitle(t('whichTitle'));
+    var best = res.top[0][1] || 1;
+    var debates = EM.debates.filter(function (d) { return d.a.p === res.id || d.b.p === res.id; });
+    view.innerHTML = '<section class="which"><div class="which-result">' +
+      '<div class="card which-card-wrap"><canvas id="which-cv" width="1080" height="1350"></canvas>' +
+      '<div class="btn-row"><button class="btn btn-primary" id="which-dl">⇩ ' + esc(t('whichDownload')) + '</button>' +
+      '<button class="btn btn-ghost" id="which-share" hidden>' + esc(t('whichShare')) + '</button></div></div>' +
+      '<div class="card which-text"><div class="eyebrow">' + esc(t('whichYouAre')) + '</div>' +
+      '<h1><a href="#/philosopher/' + res.id + '">' + esc(L(ph.n)) + '</a></h1><div class="sub">' + esc([other(ph.n), lifespan(ph)].filter(Boolean).join(' · ')) + '</div>' +
+      prose(L(W.results[res.id])) +
+      '<h3>' + esc(t('whichTop')) + '</h3><div class="which-bars">' + res.top.map(function (x) {
+        var q = phil(x[0]);
+        return '<div class="which-row"><a href="#/philosopher/' + x[0] + '">' + esc(L(q.n)) + '</a><span class="which-bar"><i style="width:' + Math.round(100 * x[1] / best) + '%"></i></span></div>';
+      }).join('') + '</div>' +
+      (debates.length ? '<h3>' + esc(t('whichDebates')) + '</h3><ul class="plain">' + debates.map(function (d) { return '<li><a href="#/debate/' + d.id + '">' + esc(L(d.q)) + '</a></li>'; }).join('') + '</ul>' : '') +
+      '<div class="btn-row"><a class="btn btn-ghost" href="#/philosopher/' + res.id + '">' + esc(t('whichMeet', { name: L(ph.n) })) + '</a>' +
+      '<button class="btn btn-ghost" id="which-again">' + esc(t('whichAgain')) + '</button></div>' +
+      '<p class="small muted">' + esc(t('whichNote')) + '</p></div></div></section>';
+    var cv = $('#which-cv');
+    function draw() { drawWhichCard(cv, res); }
+    draw(); quoteFontsReady().then(draw);
+    var fname = 'my-philosopher-' + res.id + '.png';
+    $('#which-dl').addEventListener('click', function () { cv.toBlob(function (b) { download(fname, b); }); });
+    var sh = $('#which-share');
+    try {
+      var probe = new File([new Blob(['x'])], fname, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [probe] })) sh.hidden = false;
+    } catch (e) { /* no File constructor */ }
+    sh.addEventListener('click', function () {
+      cv.toBlob(function (b) {
+        navigator.share({ files: [new File([b], fname, { type: 'image/png' })], title: t('whichTitle'), text: t('whichShareText', { name: L(ph.n) }) }).catch(function () {});
+      });
+    });
+    $('#which-again').addEventListener('click', function () { whichState = { i: 0, picks: [] }; go('#/which/go'); });
+  }
+  function drawWhichCard(cv, res) {
+    var g = cv.getContext('2d'), W = 1080, H = 1350, ms = isManuscript(), zh = lang() === 'zh', ph = phil(res.id);
+    var P = ms ? { bg1: '#f7e9c6', bg2: '#dfc48c', ink: '#3b2413', accent: '#8b2a14', gold: '#a8812c', speck: 'rgba(120,80,30,.07)' }
+      : { bg1: '#1d2030', bg2: '#0c0d14', ink: '#efe8d8', accent: '#c9a45a', gold: '#e0c27a', speck: 'rgba(255,255,255,.03)' };
+    g.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+    var grd = g.createRadialGradient(W / 2, H / 2, 100, W / 2, H / 2, 900);
+    grd.addColorStop(0, P.bg1); grd.addColorStop(1, P.bg2);
+    g.fillStyle = grd; g.fillRect(0, 0, W, H);
+    var seed = 11; function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    g.fillStyle = P.speck;
+    for (var i = 0; i < 900; i++) g.fillRect(rnd() * W, rnd() * H, 1 + rnd() * 3, 1 + rnd() * 2);
+    drawBorder(g, ms ? 'illuminated' : 'vine', W, H, P);
+    var serif = zh ? '"Noto Serif SC"' : (ms ? '"IM Fell English"' : 'Inter');
+    g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    // measure first, then centre the whole block between the top ornament and the footer line
+    var name = L(ph.n), size = 112, nameFont;
+    for (; size > 50; size -= 4) { nameFont = (ms ? (zh ? '700 ' : '') : '700 ') + size + 'px ' + (ms && !zh ? '"UnifrakturMaguntia"' : serif); g.font = nameFont; if (g.measureText(name).width <= 780) break; }
+    var text = L(EM.whichQuiz.results[res.id]), lines, lh, fs = 42;
+    for (; fs >= 26; fs -= 2) { g.font = fs + 'px ' + serif; lines = wrapText(g, text, 760); lh = fs * 1.45; if (lines.length * lh <= 460) break; }
+    var second = res.top[1] && phil(res.top[1][0]);
+    var blockH = 50 + size + 70 + 60 + lines.length * lh + (second ? 90 : 0);
+    var y = 190 + (1100 - 190 - blockH) / 2;
+    g.fillStyle = P.accent; g.font = (ms || zh ? '' : '600 ') + '40px ' + serif;
+    g.fillText(t('whichYouAre'), W / 2, y + 40);
+    y += 50 + size;
+    g.fillStyle = P.ink; g.font = nameFont; g.fillText(name, W / 2, y);
+    g.globalAlpha = .75; g.font = (ms && !zh ? 'italic ' : '') + '34px ' + serif; g.fillText(lifespan(ph), W / 2, y + 58); g.globalAlpha = 1;
+    y += 100;
+    g.strokeStyle = P.gold; g.lineWidth = 2; g.beginPath(); g.moveTo(W / 2 - 120, y); g.lineTo(W / 2 + 120, y); g.stroke();
+    y += 30;
+    g.fillStyle = P.ink; g.font = fs + 'px ' + serif;
+    lines.forEach(function (ln, k) { g.fillText(ln, W / 2, y + k * lh + fs); });
+    y += lines.length * lh;
+    if (second) {
+      g.fillStyle = P.accent; g.font = (ms && !zh ? 'italic ' : '') + '32px ' + serif;
+      g.fillText(t('whichRunnerUp', { name: L(second.n) }), W / 2, y + 80);
+    }
+    g.fillStyle = P.ink; g.globalAlpha = .7; g.font = (ms ? '' : '500 ') + '28px ' + (zh ? '"Noto Serif SC"' : (ms ? '"IM Fell English SC", "IM Fell English"' : 'Inter'));
+    g.fillText('Encyclopaedia Moralis · ' + t('whichTitle'), W / 2, 1140); g.globalAlpha = 1;
+    g.textAlign = 'left';
+  }
+
+  /* ---------- Great debates ---------- */
+  function initials(n) { return n.split(/[\s·]+/).filter(Boolean).slice(-1)[0].slice(0, lang() === 'zh' ? 1 : 2); }
+  function viewDebates() {
+    setTitle(t('debatesTitle'));
+    var votes = Store.current().votes || {};
+    view.innerHTML = '<section class="debates"><div class="eyebrow"><a href="#/explore">' + esc(t('navExplore')) + '</a></div><h1>' + esc(t('debatesTitle')) + '</h1>' +
+      '<p class="muted">' + esc(t('debatesIntro')) + '</p><div class="debate-grid">' + EM.debates.map(function (d) {
+        var a = phil(d.a.p), b = phil(d.b.p), v = votes[d.id];
+        return '<a class="card debate-card" href="#/debate/' + d.id + '"><div class="vs"><span class="vs-a">' + esc(L(a.n)) + '</span><em>' + esc(t('versus')) + '</em><span class="vs-b">' + esc(L(b.n)) + '</span></div>' +
+          '<h2>' + esc(L(d.q)) + '</h2>' + catTag(d.c) +
+          (v ? '<div class="small muted debate-voted">✓ ' + esc(v === 'n' ? t('debateUnsure') : t('debateYouSided', { name: L(phil(d[v].p).n) })) + '</div>' : '') + '</a>';
+      }).join('') + '</div></section>';
+  }
+  function viewDebate(id) {
+    var i = EM.debates.findIndex(function (d) { return d.id === id; });
+    if (i < 0) { location.replace('#/debates'); return; }
+    var d = EM.debates[i], next = EM.debates[(i + 1) % EM.debates.length];
+    setTitle(L(d.q));
+    var votes = Store.current().votes || {}, v = votes[d.id];
+    function side(s, key) {
+      var ph = phil(s.p);
+      return '<div class="card debate-side side-' + key + (v === key ? ' chosen' : '') + '">' +
+        '<div class="debate-who"><span class="avatar big">' + esc(initials(L(ph.n))) + '</span><div><h2><a href="#/philosopher/' + s.p + '">' + esc(L(ph.n)) + '</a></h2><div class="small muted">' + esc(lifespan(ph)) + '</div></div></div>' +
+        '<p class="debate-stance">' + inline(L(s.stance)) + '</p><ol class="debate-points">' + s.points.map(function (pt) { return '<li>' + inline(L(pt)) + '</li>'; }).join('') + '</ol>' +
+        (s.quote ? '<blockquote class="quote"><p>“' + esc(L(s.quote.t)) + '”</p><cite>' + esc(L(s.quote.w)) + '</cite></blockquote>' : '') + '</div>';
+    }
+    view.innerHTML = '<article class="debate"><div class="eyebrow"><a href="#/debates">' + esc(t('debatesTitle')) + '</a> · ' + catTag(d.c) + '</div>' +
+      '<h1>' + esc(L(d.q)) + '</h1>' + prose(L(d.intro)) +
+      '<div class="debate-sides">' + side(d.a, 'a') + '<div class="debate-vs" aria-hidden="true">' + esc(t('versus')) + '</div>' + side(d.b, 'b') + '</div>' +
+      '<div class="card debate-vote"><h3>' + esc(t('debateWho')) + '</h3><div class="seg wrap">' +
+      [['a', L(phil(d.a.p).n)], ['b', L(phil(d.b.p).n)], ['n', t('debateUnsure')]].map(function (o) {
+        return '<button class="seg-btn' + (v === o[0] ? ' on' : '') + '" data-vote="' + o[0] + '">' + esc(o[1]) + '</button>';
+      }).join('') + '</div><p class="small muted">' + esc(t('debateVoteNote')) + '</p></div>' +
+      '<div class="card"><h3>' + esc(t('relatedIdeas')) + '</h3><div class="chips">' + d.k.map(function (k) { return conceptLink(k); }).join('') + '</div></div>' +
+      '<p><a class="btn btn-ghost" href="#/debate/' + next.id + '">' + esc(t('debateNext')) + ': ' + esc(L(next.q)) + ' →</a></p></article>';
+    $all('[data-vote]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var all = Store.current().votes || {};
+        all[d.id] = b.dataset.vote;
+        Store.setField('votes', all);
+        $all('[data-vote]').forEach(function (x) { x.classList.toggle('on', x === b); });
+        $('.side-a').classList.toggle('chosen', b.dataset.vote === 'a');
+        $('.side-b').classList.toggle('chosen', b.dataset.vote === 'b');
+      });
+    });
+  }
+
+  /* ---------- Learning paths ---------- */
+  function pathDone(id) { var all = Store.current().paths || {}; return all[id] || []; }
+  function viewPaths() {
+    setTitle(t('pathsTitle'));
+    view.innerHTML = '<section class="paths"><div class="eyebrow"><a href="#/explore">' + esc(t('navExplore')) + '</a></div><h1>' + esc(t('pathsTitle')) + '</h1>' +
+      '<p class="muted">' + esc(t('pathsIntro')) + '</p><div class="path-grid">' + EM.paths.map(function (pa) {
+        var done = pathDone(pa.id).length, n = pa.days.length;
+        return '<a class="card path-card" href="#/path/' + pa.id + '"><span class="cta-icon">' + pa.icon + '</span><h2>' + esc(L(pa.n)) + '</h2><p>' + esc(L(pa.d)) + '</p>' +
+          '<div class="path-meter"><span class="which-bar"><i style="width:' + Math.round(100 * done / n) + '%"></i></span><span class="small muted">' +
+          esc(done === n ? t('pathComplete') : t('pathDaysDone', { d: done, n: n })) + '</span></div></a>';
+      }).join('') + '</div></section>';
+  }
+  function viewPath(id) {
+    var pa = EM.paths.filter(function (x) { return x.id === id; })[0];
+    if (!pa) { location.replace('#/paths'); return; }
+    setTitle(L(pa.n));
+    var done = pathDone(pa.id);
+    var open = pa.days.findIndex(function (_, i) { return done.indexOf(i) < 0; });
+    function read(rid) {
+      var r = EM.reads.filter(function (x) { return x.id === rid; })[0];
+      return r ? '<p class="path-read">📜 ' + esc(t('pathRead')) + ' <a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(L(r.t)) + '</a></p>' : '';
+    }
+    view.innerHTML = '<article class="path"><div class="eyebrow"><a href="#/paths">' + esc(t('pathsTitle')) + '</a></div>' +
+      '<h1>' + pa.icon + ' ' + esc(L(pa.n)) + '</h1><p class="muted">' + esc(L(pa.d)) + '</p>' +
+      '<div class="path-meter"><span class="which-bar"><i style="width:' + Math.round(100 * done.length / pa.days.length) + '%"></i></span><span class="small muted" id="path-count">' +
+      esc(done.length === pa.days.length ? t('pathComplete') : t('pathDaysDone', { d: done.length, n: pa.days.length })) + '</span></div>' +
+      pa.days.map(function (d, i) {
+        var isDone = done.indexOf(i) >= 0;
+        return '<details class="card path-day' + (isDone ? ' done' : '') + '"' + (i === open ? ' open' : '') + '><summary><span class="day-n">' + esc(t('pathDay', { n: i + 1 })) + '</span> ' +
+          '<span class="day-t">' + esc(L(d.t)) + '</span><span class="day-check" aria-hidden="true">' + (isDone ? '✓' : '') + '</span></summary>' +
+          prose(L(d.txt)) +
+          ((d.k || []).length ? '<div class="chips">' + d.k.map(function (k) { return conceptLink(k); }).join('') + '</div>' : '') +
+          ((d.p || []).length ? '<div class="chips">' + d.p.map(philLink).join('') + '</div>' : '') +
+          (d.r ? read(d.r) : '') +
+          '<div class="path-try"><strong>' + esc(t('pathTry')) + '</strong> ' + inline(L(d.try)) + '</div>' +
+          '<div class="btn-row"><button class="btn ' + (isDone ? 'btn-ghost' : 'btn-primary') + '" data-day="' + i + '">' + esc(isDone ? t('pathUndo') : t('pathMark')) + '</button>' +
+          '<a class="btn btn-ghost" href="#/mine/new">' + esc(t('pathNote')) + '</a></div></details>';
+      }).join('') + '</article>';
+    $all('[data-day]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var all = Store.current().paths || {}, list = (all[pa.id] || []).slice(), n = +b.dataset.day, k = list.indexOf(n);
+        if (k >= 0) list.splice(k, 1); else list.push(n);
+        all[pa.id] = list; Store.setField('paths', all);
+        if (k < 0 && list.length === pa.days.length) toast(t('pathCongrats'));
+        var y = window.scrollY; viewPath(id); window.scrollTo(0, y);
+      });
+    });
+  }
+
+  /* ---------- Search everything ---------- */
+  var searchIndex = null;
+  function buildSearchIndex() {
+    var out = [];
+    EM.concepts.forEach(function (c) {
+      out.push({ k: 'concept', id: c.id, href: '#/concept/' + c.id, title: c.n, sub: cat(c.c).n, names: norm(c.n.join(' ') + ' ' + (c.aka || []).join(' ')), body: norm(c.d.join(' ')) });
+    });
+    Object.keys(EM.philosophers).forEach(function (id) {
+      var p = EM.philosophers[id];
+      out.push({ k: 'thinker', id: id, href: '#/philosopher/' + id, title: p.n, sub: null, names: norm(p.n.join(' ')), body: norm(p.s.join(' ') + ' ' + p.b.join(' ') + ' ' + (p.w || []).map(function (w) { return w[0] + ' ' + w[1]; }).join(' ')) });
+    });
+    EM.reads.forEach(function (r) {
+      var by = readAuthors(r).map(function (id) { var p = phil(id); return p ? p.n : null; }).filter(Boolean);
+      out.push({ k: 'read', id: r.id, href: '#/reads?q=' + encodeURIComponent(r.t[0]), title: r.t, sub: by[0] || ['', ''], names: norm(r.t.join(' ')), body: norm(r.d.join(' ') + ' ' + by.map(function (n) { return n.join(' '); }).join(' ')) });
+    });
+    EM.debates.forEach(function (d) {
+      out.push({ k: 'debate', id: d.id, href: '#/debate/' + d.id, title: d.q, sub: [phil(d.a.p).n[0] + ' vs ' + phil(d.b.p).n[0], phil(d.a.p).n[1] + ' 对 ' + phil(d.b.p).n[1]], names: norm(d.q.join(' ')),
+        body: norm(d.intro.join(' ') + ' ' + phil(d.a.p).n.join(' ') + ' ' + phil(d.b.p).n.join(' ') + ' ' + [d.a, d.b].map(function (s) { return s.stance.join(' ') + ' ' + s.points.map(function (x) { return x.join(' '); }).join(' '); }).join(' ')) });
+    });
+    EM.paths.forEach(function (pa) {
+      out.push({ k: 'path', id: pa.id, href: '#/path/' + pa.id, title: pa.n, sub: pa.d, names: norm(pa.n.join(' ')), body: norm(pa.d.join(' ') + ' ' + pa.days.map(function (d) { return d.t.join(' ') + ' ' + d.txt.join(' '); }).join(' ')) });
+    });
+    return out;
+  }
+  // The person's own writing is read fresh each time, since it changes.
+  function mineSearchItems() {
+    var out = [];
+    Store.items('ideas').forEach(function (x) { out.push({ k: 'note', href: '#/mine/' + x.id, title: x.title || snippet(x.text, 60) || '…', sub: x.book || '', names: norm(x.title || ''), body: norm((x.text || '') + ' ' + (x.book || '')) }); });
+    Store.items('maps').forEach(function (m) { out.push({ k: 'map', href: '#/mine/map/' + m.id, title: m.title || '…', sub: '', names: norm(m.title || ''), body: norm((m.nodes || []).map(function (n) { return n.text; }).join(' ')) }); });
+    Store.items('quotes').forEach(function (q) { out.push({ k: 'quote', href: '#/mine/quote/' + q.id, title: snippet(q.text, 80), sub: q.who || '', names: norm(q.who || ''), body: norm(q.text + ' ' + (q.work || '')) }); });
+    return out;
+  }
+  var SEARCH_KINDS = ['concept', 'thinker', 'debate', 'path', 'read', 'note', 'map', 'quote'];
+  function viewSearch() {
+    setTitle(t('searchTitle'));
+    var m = /[?&]q=([^&]*)/.exec(location.hash), q0 = m ? decodeURIComponent(m[1]) : '';
+    var kindF = 'all';
+    view.innerHTML = '<section class="search"><h1>' + esc(t('searchTitle')) + '</h1>' +
+      '<div class="card search-box"><input type="search" id="sq" value="' + esc(q0) + '" placeholder="' + esc(t('searchPh')) + '" aria-label="' + esc(t('searchTitle')) + '" autocomplete="off"></div>' +
+      '<div class="seg wrap" id="sk"></div><p class="small muted" id="scount"></p><div id="sres"></div></section>';
+    if (!searchIndex) searchIndex = buildSearchIndex();
+    function run() {
+      var raw = $('#sq').value.trim(), words = norm(raw).split(/\s+/).filter(Boolean);
+      history.replaceState(null, '', '#/search' + (raw ? '?q=' + encodeURIComponent(raw) : ''));
+      if (!words.length) { $('#sk').innerHTML = ''; $('#scount').textContent = ''; $('#sres').innerHTML = '<p class="muted">' + esc(t('searchHint')) + '</p>'; return; }
+      var hits = searchIndex.concat(mineSearchItems()).map(function (it) {
+        var score = 0;
+        for (var i = 0; i < words.length; i++) {
+          var w = words[i], inName = it.names.indexOf(w), inBody = it.body.indexOf(w);
+          if (inName < 0 && inBody < 0) return null;
+          score += inName === 0 ? 6 : inName > 0 ? 4 : 1;
+        }
+        if (it.names === norm(raw)) score += 10;
+        return { it: it, s: score };
+      }).filter(Boolean).sort(function (a, b) { return b.s - a.s; });
+      var counts = {};
+      hits.forEach(function (h) { counts[h.it.k] = (counts[h.it.k] || 0) + 1; });
+      if (kindF !== 'all' && !counts[kindF]) kindF = 'all';
+      $('#sk').innerHTML = ['all'].concat(SEARCH_KINDS.filter(function (k) { return counts[k]; })).map(function (k) {
+        return '<button class="seg-btn' + (kindF === k ? ' on' : '') + '" data-k="' + k + '">' + esc(t('sk_' + k)) + ' <span class="muted">' + (k === 'all' ? hits.length : counts[k]) + '</span></button>';
+      }).join('');
+      $all('#sk .seg-btn').forEach(function (b) { b.addEventListener('click', function () { kindF = b.dataset.k; run(); }); });
+      var shown = hits.filter(function (h) { return kindF === 'all' || h.it.k === kindF; }).slice(0, 80);
+      $('#scount').textContent = t('searchCount', { n: hits.length });
+      $('#sres').innerHTML = shown.length ? '<ul class="search-list">' + shown.map(function (h) {
+        var it = h.it;
+        if (it.k === 'thinker') it.sub = lifespan(phil(it.id));
+        return '<li><a class="card search-hit" href="' + it.href + '"><span class="sk-tag sk-' + it.k + '">' + esc(t('sk1_' + it.k)) + '</span>' +
+          '<span class="sh-title">' + esc(L(it.title)) + '</span>' + (L(it.sub) ? '<span class="sh-sub small muted">' + esc(snippet(L(it.sub), 120)) + '</span>' : '') + '</a></li>';
+      }).join('') + '</ul>' : '<p class="empty">' + esc(t('noMatches')) + '</p>';
+    }
+    var timer;
+    $('#sq').addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 120); });
+    run();
+    if (!q0) $('#sq').focus();
+  }
+
+  /* --- backup and restore --- */
+  function backupCard() {
+    var p = Store.current();
+    var n = { notes: Store.items('ideas').length, maps: Store.items('maps').length, quotes: Store.items('quotes').length, answers: p.history.length };
+    return '<div class="card backup" id="backup"><h3>' + esc(t('backupTitle')) + '</h3>' +
+      '<p>' + esc(t('backupIntro')) + '</p>' +
+      '<p class="small muted">' + esc(t('backupContains', n)) + '</p>' +
+      '<h4>' + esc(t('backupStep1')) + '</h4>' +
+      '<div class="btn-row"><button class="btn btn-primary" id="bk-file">⇩ ' + esc(t('backupDownload')) + '</button>' +
+      '<button class="btn btn-ghost" id="bk-copy">' + esc(t('backupCopy')) + '</button></div>' +
+      '<h4>' + esc(t('backupStep2')) + '</h4>' +
+      '<div class="btn-row"><label class="btn btn-ghost">' + esc(t('backupOpenFile')) + '<input type="file" id="bk-open" accept="application/json,.json,text/plain" hidden></label></div>' +
+      '<details class="bk-paste"><summary>' + esc(t('backupPasteToggle')) + '</summary>' +
+      '<textarea id="bk-text" rows="4" placeholder="' + esc(t('backupPastePh')) + '"></textarea>' +
+      '<button class="btn btn-ghost" id="bk-paste">' + esc(t('backupRestoreText')) + '</button></details>' +
+      '<div id="bk-choose" class="bk-choose" hidden></div>' +
+      '<p class="small muted">' + esc(t('backupTip')) + '</p></div>';
+  }
+  function bindBackup() {
+    var p = Store.current();
+    function fileName() { return 'encyclopaedia-moralis-backup-' + p.name.replace(/[^\w\u4e00-\u9fff-]+/g, '_') + '-' + Store.today() + '.json'; }
+    $('#bk-file').addEventListener('click', function () { download(fileName(), new Blob([Store.exportJSON()], { type: 'application/json' })); });
+    $('#bk-copy').addEventListener('click', function () {
+      var txt = Store.exportJSON();
+      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { toast(t('backupCopied')); }, function () {
+        $('.bk-paste').open = true; $('#bk-text').value = txt; $('#bk-text').select(); toast(t('backupCopyManual'));
+      });
+    });
+    // After a backup is chosen, ask how to restore it.
+    function offer(txt) {
+      var b;
+      try { b = Store.parseBackup(txt); } catch (e) { toast(t('importFailed')); return; }
+      var box = $('#bk-choose');
+      box.hidden = false;
+      box.innerHTML = '<p><strong>' + esc(t('backupFound', { name: b.name, notes: (b.ideas || []).length, answers: (b.history || []).length })) + '</strong></p>' +
+        '<div class="btn-row"><button class="btn btn-primary" id="bk-merge">' + esc(t('backupMerge')) + '</button>' +
+        '<button class="btn btn-ghost" id="bk-replace">' + esc(t('backupReplace')) + '</button>' +
+        '<button class="btn btn-ghost" id="bk-cancel">' + esc(t('cancel')) + '</button></div>' +
+        '<p class="small muted">' + esc(t('backupMergeNote', { here: p.name })) + '</p>';
+      box.scrollIntoView({ block: 'nearest' });
+      $('#bk-merge').addEventListener('click', function () { Store.mergeJSON(txt); searchIndex = null; toast(t('backupMerged')); rerender(); });
+      $('#bk-replace').addEventListener('click', function () {
+        askConfirm(t('backupReplaceQ', { name: b.name }), function () { Store.importJSON(txt); toast(t('imported')); go('#/home'); });
+      });
+      $('#bk-cancel').addEventListener('click', function () { box.hidden = true; box.innerHTML = ''; });
+    }
+    $('#bk-open').addEventListener('change', function (e) {
+      var f = e.target.files[0];
+      if (f) f.text().then(offer);
+      e.target.value = '';
+    });
+    $('#bk-paste').addEventListener('click', function () { offer($('#bk-text').value); });
   }
 
   /* --- about --- */

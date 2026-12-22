@@ -25,6 +25,9 @@
       maps: [],             // mind maps: {id, title, nodes: [{id, text, parent, link}], created, updated}
       quotes: [],           // quote cards: {id, text, who, work, border, paper, font, created, updated}
       mastery: {},          // conceptId -> {r: right, w: wrong, last: bool}
+      which: null,          // last "Which philosopher are you?" result: {id, top: [[thinker, score]], ts}
+      votes: {},            // great debates: debateId -> 'a' | 'b' | 'n' (not sure)
+      paths: {},            // learning paths: pathId -> [finished day indexes]
       streak: { last: null, count: 0, best: 0 }
     };
   }
@@ -164,16 +167,68 @@
     },
     ideas: function () { return this.items('ideas'); },
 
-    exportJSON: function () { return JSON.stringify(this.current(), null, 2); },
-    importJSON: function (text) {
-      var data = JSON.parse(text);
+    setField: function (k, v) { var p = this.current(); if (p) { p[k] = v; save(); } },
+
+    // A backup is the profile itself plus a small "backup" stamp, so older exports still restore.
+    exportJSON: function () {
+      var p = this.current();
+      var out = { backup: { app: 'Encyclopaedia Moralis', at: new Date().toISOString() } };
+      Object.keys(p).forEach(function (k) { out[k] = p[k]; });
+      return JSON.stringify(out, null, 2);
+    },
+    parseBackup: function (text) {
+      var data = JSON.parse(String(text).trim());
       if (!data || !data.name || !Array.isArray(data.history)) throw new Error('bad file');
+      delete data.backup;
+      return data;
+    },
+    // Restore by replacing: the backup becomes a profile of its own (by its name) and is signed in.
+    importJSON: function (text) {
+      var data = this.parseBackup(text);
       var base = blankProfile(data.name);
       Object.keys(base).forEach(function (k) { if (data[k] === undefined) data[k] = base[k]; });
       state.profiles[data.name] = data;
       state.current = data.name;
       save();
       return data;
+    },
+    // Restore by merging into the signed-in profile: nothing here is lost, and newer edits win.
+    mergeJSON: function (text) {
+      var b = this.parseBackup(text), p = this.current();
+      if (!p) throw new Error('no profile');
+      ['ideas', 'maps', 'quotes'].forEach(function (k) {
+        var mine = p[k] || (p[k] = []);
+        (b[k] || []).forEach(function (x) {
+          var i = mine.findIndex(function (y) { return y.id === x.id; });
+          if (i < 0) mine.push(x); else if ((x.updated || 0) > (mine[i].updated || 0)) mine[i] = x;
+        });
+      });
+      ['bookmarks', 'viewed'].forEach(function (k) {
+        (b[k] || []).forEach(function (id) { if (p[k].indexOf(id) < 0) p[k].push(id); });
+      });
+      var seen = {};
+      p.history.forEach(function (e) { seen[e.ts + '|' + e.qid] = 1; });
+      (b.history || []).forEach(function (e) { if (!seen[e.ts + '|' + e.qid]) p.history.push(e); });
+      p.history.sort(function (x, y) { return (x.ts || 0) - (y.ts || 0); });
+      if (p.history.length > 5000) p.history.splice(0, p.history.length - 5000);
+      Object.keys(b.mastery || {}).forEach(function (id) {
+        var x = b.mastery[id], y = p.mastery[id];
+        if (!y || (x.r + x.w) > (y.r + y.w)) p.mastery[id] = x;
+      });
+      var bs = b.streak || {}, ps = p.streak;
+      if (bs.last && (!ps.last || bs.last > ps.last)) { ps.last = bs.last; ps.count = bs.count; }
+      ps.best = Math.max(ps.best || 0, bs.best || 0, ps.count || 0);
+      if (b.which && (!p.which || b.which.ts > p.which.ts)) p.which = b.which;
+      p.votes = p.votes || {};
+      Object.keys(b.votes || {}).forEach(function (id) { if (!p.votes[id]) p.votes[id] = b.votes[id]; });
+      p.paths = p.paths || {};
+      Object.keys(b.paths || {}).forEach(function (id) {
+        var list = p.paths[id] || (p.paths[id] = []);
+        b.paths[id].forEach(function (d) { if (list.indexOf(d) < 0) list.push(d); });
+      });
+      if (b.created && b.created < p.created) p.created = b.created;
+      save();
+      return p;
     },
     resetProgress: function () {
       var p = this.current();
