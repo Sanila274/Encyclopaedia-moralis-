@@ -1,6 +1,6 @@
 /* Philosophy reads: classic texts and articles that are free and legal to read online.
    Every link was opened and its title, author and translator checked (December 2026).
-   Format: { id, t:[en,zh] title, by: thinker id (or by:[...]), y: year first published (negative = BCE),
+   Format: { id, t:[en,zh] title, by: thinker id (or by:[...]), y: year first published, or written if published much later (negative = BCE),
              k: 'book' | 'dialogue' | 'essay' | 'guide', c: category id, src: where it is hosted,
              url, tr: translator (if any), d:[en,zh] one-line description }
    Project Gutenberg texts are public domain in the United States; check your own country's rules
@@ -161,8 +161,8 @@ EM.addReads([
     d: ['Camus’s life and his philosophy of the absurd and of revolt.', '加缪的生平及其关于荒诞与反抗的哲学。'] },
   { id: 'sep-sartre', t: ['Jean-Paul Sartre', '让-保罗·萨特'], by: 'sartre', y: null, k: 'guide', c: 'existentialism', src: SEP, url: 'https://plato.stanford.edu/entries/sartre/',
     d: ['Sartre’s phenomenology, freedom, bad faith and politics.', '萨特的现象学、自由、自欺与政治。'] },
-  { id: 'sep-beauvoir', t: ['Simone de Beauvoir', '西蒙娜·德·波伏瓦'], by: 'beauvoir', y: null, k: 'guide', c: 'existentialism', src: SEP, url: 'https://plato.stanford.edu/entries/beauvoir/',
-    d: ['Beauvoir’s ethics of ambiguity and The Second Sex.', '波伏瓦的模糊性伦理学与《第二性》。'] },
+  { id: 'sep-beauvoir', t: ['Simone de Beauvoir', '西蒙娜·德·波伏娃'], by: 'beauvoir', y: null, k: 'guide', c: 'existentialism', src: SEP, url: 'https://plato.stanford.edu/entries/beauvoir/',
+    d: ['Beauvoir’s ethics of ambiguity and The Second Sex.', '波伏娃的模糊性伦理学与《第二性》。'] },
   { id: 'sep-heidegger', t: ['Martin Heidegger', '马丁·海德格尔'], by: 'heidegger', y: null, k: 'guide', c: 'existentialism', src: SEP, url: 'https://plato.stanford.edu/entries/heidegger/',
     d: ['Being and Time, the later thought, and the question of his Nazism.', '《存在与时间》、后期思想，以及他的纳粹问题。'] },
   { id: 'sep-nietzsche', t: ['Friedrich Nietzsche', '弗里德里希·尼采'], by: 'nietzsche', y: null, k: 'guide', c: 'existentialism', src: SEP, url: 'https://plato.stanford.edu/entries/nietzsche/',
@@ -170,7 +170,7 @@ EM.addReads([
   { id: 'sep-hegel', t: ['G. W. F. Hegel', '黑格尔'], by: 'hegel', y: null, k: 'guide', c: 'continental', src: SEP, url: 'https://plato.stanford.edu/entries/hegel/',
     d: ['Hegel’s idealism, dialectic and philosophy of history, clearly explained.', '对黑格尔的观念论、辩证法与历史哲学的清晰解释。'] },
   { id: 'sep-deleuze', t: ['Gilles Deleuze', '吉尔·德勒兹'], by: 'deleuze', y: null, k: 'guide', c: 'continental', src: SEP, url: 'https://plato.stanford.edu/entries/deleuze/',
-    d: ['Difference, repetition, the rhizome and the work with Guattari.', '差异、重复、块茎以及与瓜塔里的合作。'] },
+    d: ['Difference, repetition, the rhizome and the work with Guattari.', '差异、重复、块茎以及与加塔利的合作。'] },
   { id: 'sep-foucault', t: ['Michel Foucault', '米歇尔·福柯'], by: 'foucault', y: null, k: 'guide', c: 'continental', src: SEP, url: 'https://plato.stanford.edu/entries/foucault/',
     d: ['Archaeology, genealogy, power/knowledge and the care of the self.', '考古学、谱系学、权力/知识与自我的关照。'] },
   { id: 'sep-descartes', t: ['Descartes’ Epistemology', '笛卡尔的认识论'], by: 'descartes', y: null, k: 'guide', c: 'epistemology', src: SEP, url: 'https://plato.stanford.edu/entries/descartes-epistemology/',
@@ -225,7 +225,7 @@ EM.addReads([
   { id: 'plato-parmenides', t: ['Parmenides', '巴门尼德篇'], by: 'plato', y: -370, k: 'dialogue', c: 'metaphysics', src: PG, url: 'https://www.gutenberg.org/ebooks/1687', tr: 'Benjamin Jowett',
     d: ['The young Socrates’s theory of Forms is tested, including the “third man” objection.', '年轻的苏格拉底的理型论受到检验，包括“第三人”反驳。'] },
   { id: 'plato-sophist', t: ['Sophist', '智者篇'], by: 'plato', y: -360, k: 'dialogue', c: 'metaphysics', src: PG, url: 'https://www.gutenberg.org/ebooks/1735', tr: 'Benjamin Jowett',
-    d: ['How can we speak of what is not? The Eleatic Stranger on being, not-being and falsehood.', '我们怎能谈论不存在的东西？爱利亚客人论存在、非存在与虚假。'] },
+    d: ['How can we speak of what is not? The Eleatic Stranger on being, not-being and falsehood.', '我们怎能谈论不存在的东西？埃利亚客人论存在、非存在与虚假。'] },
   { id: 'plato-statesman', t: ['Statesman', '政治家篇'], by: 'plato', y: -360, k: 'dialogue', c: 'political', src: PG, url: 'https://www.gutenberg.org/ebooks/1738', tr: 'Benjamin Jowett',
     d: ['What knowledge does a true ruler need? Ruling as the art of weaving a city together.', '真正的统治者需要什么知识？统治是将城邦编织在一起的技艺。'] },
   { id: 'plato-philebus', t: ['Philebus', '斐莱布篇'], by: 'plato', y: -350, k: 'dialogue', c: 'ethics', src: PG, url: 'https://www.gutenberg.org/ebooks/1744', tr: 'Benjamin Jowett',
@@ -275,7 +275,7 @@ EM.addReads([
   { id: 'kant-peace', t: ['Perpetual Peace', '永久和平论'], by: 'kant', y: 1795, k: 'essay', c: 'political', src: PG, url: 'https://www.gutenberg.org/ebooks/50922', tr: 'M. Campbell Smith',
     d: ['Conditions for ending war for good: republics, a federation of states and hospitality to strangers.', '永久结束战争的条件：共和制、国家联盟以及对陌生人的友好。'] },
   { id: 'kant-elements-ethics', t: ['The Metaphysical Elements of Ethics', '德性论的形而上学初始根据'], by: 'kant', y: 1797, k: 'book', c: 'ethics', src: PG, url: 'https://www.gutenberg.org/ebooks/5684', tr: 'Thomas Kingsmill Abbott',
-    d: ['Kant’s doctrine of virtue: duties to oneself and to others.', '康德的德性论：对自己的义务与对他人的义务。'] },
+    d: ['The preface and introduction to Kant’s doctrine of virtue: our own perfection and the happiness of others as duties.', '康德德性论的序言与导论：把自身的完善和他人的幸福作为义务。'] },
   { id: 'schopenhauer-wisdom', t: ['The Wisdom of Life', '人生的智慧'], by: 'schopenhauer', y: 1851, k: 'essay', c: 'ethics', src: PG, url: 'https://www.gutenberg.org/ebooks/10741', tr: 'T. Bailey Saunders',
     d: ['What we are matters more than what we have or how others see us.', '我们是什么，比我们拥有什么或别人如何看待我们更重要。'] },
   { id: 'schopenhauer-pessimism', t: ['Studies in Pessimism', '悲观主义研究'], by: 'schopenhauer', y: 1851, k: 'essay', c: 'existentialism', src: PG, url: 'https://www.gutenberg.org/ebooks/10732', tr: 'T. Bailey Saunders',

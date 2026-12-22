@@ -134,7 +134,7 @@ EM.addScenarios([
     o: [['The liar paradox', '说谎者悖论'], ['The sorites paradox', '连锁悖论'], ['The raven paradox', '乌鸦悖论'], ['Newcomb’s paradox', '纽科姆悖论']],
     a: 0,
     x: ['The **liar paradox**, also attributed to Eubulides, seems to violate the principle that every statement is either true or false (bivalence; compare the **law of excluded middle**). Self-reference of this kind inspired Russell’s theory of types, Tarski’s distinction between object language and metalanguage, and Gödel’s incompleteness theorems. The older version, “All Cretans are liars” said by the Cretan Epimenides, is not strictly paradoxical, since it can simply be false. Branch: logic.',
-        '**说谎者悖论**同样归于欧布里德，它似乎违背了每个陈述非真即假的原则（二值原则；可比较**排中律**）。这类自指启发了罗素的类型论、塔斯基对对象语言与元语言的区分，以及哥德尔的不完备性定理。更古老的版本，即克里特人埃庇米尼得斯说“所有克里特人都是说谎者”，严格说来并不构成悖论，因为它可以只是假的。分支：逻辑。'] },
+        '**说谎者悖论**同样归于欧布里德，它似乎违背了每个陈述非真即假的原则（二值原则；可比较**排中律**）。这类自指启发了罗素的类型论、塔斯基对对象语言与元语言的区分，以及哥德尔的不完全性定理。更古老的版本，即克里特人埃庇米尼得斯说“所有克里特人都是说谎者”，严格说来并不构成悖论，因为它可以只是假的。分支：逻辑。'] },
 
   { id: 'barber-russell', k: ['russells-paradox'], c: 'logic', l: 3, p: ['russell', 'frege'],
     s: ['A village barber shaves all and only those villagers who do not shave themselves. Does the barber shave himself? If he does, he doesn’t; if he doesn’t, he does.',

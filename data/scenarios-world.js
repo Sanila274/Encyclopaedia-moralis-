@@ -257,7 +257,7 @@ EM.addScenarios([
     s: ['Anxious and resentful about an insult, a woman looks out of her window and suddenly sees a hovering kestrel. For a moment her brooding self vanishes; there is only the bird. When she returns to her thoughts, the insult seems much less important.',
       '一位女子正为一次侮辱而焦虑愤恨，她望向窗外，忽然看到一只悬停的红隼。一时间，她那郁结的自我消失了；只有那只鸟。当她回到自己的思绪时，那次侮辱似乎不那么重要了。'],
     q: ['Which philosopher used this example, and what did she call the experience?', '哪位哲学家用过这个例子，她把这种体验称为什么？'],
-    o: [['Iris Murdoch: “unselfing”', '艾丽丝·默多克：“去自我”'], ['Simone de Beauvoir: “the Other”', '西蒙娜·德·波伏瓦：“他者”'], ['Hannah Arendt: “the banality of evil”', '汉娜·阿伦特：“平庸之恶”'], ['Philippa Foot: “the trolley problem”', '菲利帕·福特：“电车难题”']],
+    o: [['Iris Murdoch: “unselfing”', '艾丽丝·默多克：“去自我”'], ['Simone de Beauvoir: “the Other”', '西蒙娜·德·波伏娃：“他者”'], ['Hannah Arendt: “the banality of evil”', '汉娜·阿伦特：“平庸之恶”'], ['Philippa Foot: “the trolley problem”', '菲利帕·富特：“电车难题”']],
     a: 0,
     x: ['In *The Sovereignty of Good* (1970), **Iris Murdoch** describes looking out of a window “in an anxious and resentful state of mind” and seeing a hovering kestrel: “In a moment everything is altered.” Attending to beauty in nature or art is the easiest way of **unselfing**, turning attention away from the “fat relentless ego” towards reality, which for Murdoch is the heart of moral change. She drew on **Simone Weil**’s idea of **attention**. Branch: aesthetics and ethics.',
         '在《善的至高性》（1970年）中，**艾丽丝·默多克**描述自己“怀着焦虑和愤恨的心情”望向窗外，看到一只悬停的红隼：“刹那间一切都改变了。”关注自然或艺术中的美是**去自我**最容易的方式，即把注意力从“肥胖而无情的自我”转向实在，在默多克看来这正是道德转变的核心。她借鉴了**西蒙娜·薇依**关于**专注**的思想。分支：美学与伦理学。'] },

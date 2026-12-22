@@ -27,7 +27,7 @@ EM.addScenarios([
         ['Only the intentions of the tram driver matter', '只有电车司机的意图才重要']],
     a: 0,
     x: ['Pulling the lever is what **utilitarianism** (Bentham, Mill) recommends: five lives outweigh one. This case was introduced by **Philippa Foot** (1967) and named the **trolley problem** by **Judith Jarvis Thomson**. The puzzle is that most people who would pull the lever refuse to push a man off a bridge to stop the same tram, which suggests our intuitions track something besides numbers, such as the difference between doing and allowing or between using someone as a means and redirecting a threat.',
-        '扳动道岔正是**功利主义**（边沁、密尔）所推荐的：五条生命胜过一条。这个案例由**菲利帕·福特**（1967年）提出，并由**朱迪斯·贾维斯·汤姆森**命名为**电车难题**。难题在于：大多数愿意扳动道岔的人却拒绝把一个人从桥上推下去挡住同一辆电车，这表明我们的直觉还在追踪数字之外的东西，例如“做”与“允许”的区别，或者“把人当作手段”与“改变威胁方向”的区别。'] },
+        '扳动道岔正是**功利主义**（边沁、密尔）所推荐的：五条生命胜过一条。这个案例由**菲利帕·富特**（1967年）提出，并由**朱迪斯·贾维斯·汤姆森**命名为**电车难题**。难题在于：大多数愿意扳动道岔的人却拒绝把一个人从桥上推下去挡住同一辆电车，这表明我们的直觉还在追踪数字之外的东西，例如“做”与“允许”的区别，或者“把人当作手段”与“改变威胁方向”的区别。'] },
 
   { id: 'trolley-footbridge', k: ['formula-of-humanity', 'trolley-problem', 'double-effect'], c: 'ethics', l: 2, p: ['kant', 'thomson', 'aquinas'],
     s: ['The same runaway tram is heading for five people. This time you are on a footbridge next to a very large stranger. The only way to stop the tram is to push him off the bridge onto the track. He will die; the five will live. Most people say this is wrong, even though the numbers are the same as in the lever case.',

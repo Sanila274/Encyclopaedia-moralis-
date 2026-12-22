@@ -113,8 +113,8 @@ EM.addScenarios([
         '**卡尔·波普尔**提出**可证伪性**作为**划界问题**（区分科学与非科学）的解决方案（《科学发现的逻辑》，1934/1959年；《猜想与反驳》，1963年）。爱因斯坦的理论经受了爱丁顿1919年日食观测的检验，而占星术、精神分析和某些马克思主义理论却能解释任何事情，这一对比给他留下了深刻印象。证实是廉价的；重要的是冒险的预言。分支：科学哲学。'] },
 
   { id: 'kuhn-revolution', k: ['paradigm-shift', 'incommensurability'], c: 'science', l: 2, p: ['kuhn'],
-    s: ['For centuries astronomers patched the Earth-centred model with more and more epicycles to fit odd observations. Eventually a new Sun-centred framework took over; it changed not only the answers but what counted as a good question and a good explanation.',
-      '几个世纪以来，天文学家不断用越来越多的本轮来修补地心模型，以适应古怪的观测结果。最终，一个新的日心框架取而代之；它不仅改变了答案，还改变了什么才算是好问题和好解释。'],
+    s: ['For centuries astronomers used epicycles and other devices to make the Earth-centred model fit what they observed. Eventually a new Sun-centred framework took over; it changed not only the answers but what counted as a good question and a good explanation.',
+      '几个世纪以来，天文学家用本轮等手段使地心模型符合他们的观测结果。最终，一个新的日心框架取而代之；它不仅改变了答案，还改变了什么才算是好问题和好解释。'],
     q: ['What did Thomas Kuhn call such a change?', '托马斯·库恩把这样的转变称为什么？'],
     o: [['A paradigm shift (scientific revolution)', '范式转换（科学革命）'], ['Falsification', '证伪'], ['A category mistake', '范畴错误'], ['Abduction', '溯因推理']],
     a: 0,
@@ -235,8 +235,8 @@ EM.addScenarios([
     q: ['Which argument is this, and who made it famous?', '这是哪个论证，是谁使它闻名的？'],
     o: [['The teleological (design) argument, William Paley', '目的论（设计）论证，威廉·佩利'], ['The ontological argument, Anselm', '本体论论证，安瑟伦'], ['The cosmological argument, al-Ghazali', '宇宙论论证，安萨里'], ['The moral argument, Kant', '道德论证，康德']],
     a: 0,
-    x: ['**William Paley**’s *Natural Theology* (1802) opens with the watch on the heath: “There cannot be design without a designer.” It is a classic of **natural theology** and the **teleological argument**. **David Hume**’s *Dialogues Concerning Natural Religion* (published 1779, before Paley) had already attacked such analogies: the universe is not much like a machine, and even if designed, the designer might be a committee or an infant god. Darwin later offered natural selection as an explanation of apparent design. Branch: philosophy of religion.',
-        '**威廉·佩利**的《自然神学》（1802年）以荒野上的表开篇：“没有设计者就不可能有设计。”它是**自然神学**和**目的论论证**的经典。**大卫·休谟**的《自然宗教对话录》（1779年出版，早于佩利）已经抨击过这类类比：宇宙并不太像一台机器，即使它是被设计的，设计者也可能是一个委员会或一位婴儿神。达尔文后来用自然选择来解释表面上的设计。分支：宗教哲学。'] },
+    x: ['**William Paley**’s *Natural Theology* (1802) opens with the watch on the heath and argues that “there cannot be design without a designer”. It is a classic of **natural theology** and the **teleological argument**. **David Hume**’s *Dialogues Concerning Natural Religion* (published 1779, before Paley) had already attacked such analogies: the universe is not much like a machine, and even if designed, the designer might be a committee or an infant god. Darwin later offered natural selection as an explanation of apparent design. Branch: philosophy of religion.',
+        '**威廉·佩利**的《自然神学》（1802年）以荒野上的表开篇，并论证说“没有设计者就不可能有设计”。它是**自然神学**和**目的论论证**的经典。**大卫·休谟**的《自然宗教对话录》（1779年出版，早于佩利）已经抨击过这类类比：宇宙并不太像一台机器，即使它是被设计的，设计者也可能是一个委员会或一位婴儿神。达尔文后来用自然选择来解释表面上的设计。分支：宗教哲学。'] },
 
   { id: 'earthquake-evil', k: ['problem-of-evil', 'theodicy', 'best-possible-world'], c: 'religion', l: 1, p: ['epicurus', 'hume', 'leibniz', 'voltaire'],
     s: ['After the 1755 Lisbon earthquake killed tens of thousands on a religious holiday, many people asked how an all-powerful, all-loving God could allow it. A famous philosopher had already argued that this is the best of all possible worlds; a satirist now mocked that idea mercilessly.',

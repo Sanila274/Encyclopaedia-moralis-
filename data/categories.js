@@ -61,7 +61,7 @@ EM.setEras([
   { id: 'ancient', from: -10000, n: ['Ancient world & the Axial Age', '古代世界与轴心时代'] },
   { id: 'medieval', from: 450, n: ['Medieval', '中世纪'] },
   { id: 'early-modern', from: 1400, n: ['Renaissance & early modern', '文艺复兴与近代早期'] },
-  { id: 'enlightenment', from: 1690, n: ['Enlightenment', '启蒙时代'] },
+  { id: 'enlightenment', from: 1689, n: ['Enlightenment', '启蒙时代'] },
   { id: 'c19', from: 1765, n: ['Nineteenth century', '十九世纪'] },
   { id: 'c20', from: 1855, n: ['Twentieth century', '二十世纪'] },
   { id: 'contemporary', from: 1930, n: ['Contemporary', '当代'] }
