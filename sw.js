@@ -2,7 +2,7 @@
    On install it reads index.html and caches every stylesheet and script it lists, so new data
    files are picked up automatically. Pages are served from the cache at once and refreshed
    in the background (stale-while-revalidate), so a new version appears on the next visit. */
-var CACHE = 'em-v7';
+var CACHE = 'em-v8';
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (cache) {
