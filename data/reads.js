@@ -12,7 +12,7 @@ var PG = 'Project Gutenberg', SEP = 'Stanford Encyclopedia of Philosophy';
 EM.addReads([
   /* ---------- Ancient ---------- */
   { id: 'plato-republic', t: ['The Republic', '理想国'], by: 'plato', y: -375, k: 'dialogue', c: 'ancient', src: PG, url: 'https://www.gutenberg.org/ebooks/1497', tr: 'Benjamin Jowett',
-    d: ['What is justice, and why be just? Includes the ring of Gyges, the cave and the philosopher-kings.', '什么是正义，人为什么要正义？包括古格斯之戒、洞穴寓言和哲人王。'] },
+    d: ['What is justice, and why be just? Includes the ring of Gyges, the cave and the philosopher-kings.', '什么是正义，人为什么要正义？包括古格斯之戒、洞穴寓言和哲学王。'] },
   { id: 'plato-apology', t: ['Apology', '申辩篇'], by: 'plato', y: -399, k: 'dialogue', c: 'ancient', src: PG, url: 'https://www.gutenberg.org/ebooks/1656', tr: 'Benjamin Jowett',
     d: ['Socrates’s defence at his trial: the oracle, Socratic ignorance and “the unexamined life is not worth living”.', '苏格拉底在审判中的辩护：神谕、苏格拉底式无知以及“未经审视的人生不值得过”。'] },
   { id: 'plato-crito', t: ['Crito', '克力同篇'], by: 'plato', y: -399, k: 'dialogue', c: 'ancient', src: PG, url: 'https://www.gutenberg.org/ebooks/1657', tr: 'Benjamin Jowett',

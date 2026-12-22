@@ -66,7 +66,7 @@ EM.debates = [
       quote: { t: ['Justice is the first virtue of social institutions, as truth is of systems of thought.', '正义是社会制度的首要德性，正如真理是思想体系的首要德性。'], w: ['A Theory of Justice (1971), section 1', '《正义论》（1971年）第一节'] } },
     b: { p: 'nozick', stance: ['No. Taxing earnings to redistribute them violates people’s rights.', '不。为再分配而对收入征税侵犯了人们的权利。'],
       points: [
-        ['A distribution is just if it arose from just acquisition and voluntary transfers, whatever pattern results (the entitlement theory).', '只要一种分配源于正当的获取和自愿的转让，无论结果呈现何种模式，它都是正义的（持有正义理论）。'],
+        ['A distribution is just if it arose from just acquisition and voluntary transfers, whatever pattern results (the entitlement theory).', '只要一种分配源于正当的获取和自愿的转让，无论结果呈现何种模式，它都是正义的（资格理论）。'],
         ['The Wilt Chamberlain example: if fans freely pay to watch a great player and he becomes rich, no one has been wronged. Keeping any pattern would require constantly interfering with free choices.', '张伯伦的例子：如果球迷自愿付钱观看一位伟大的球员，他因此变得富有，没有人受到不公。要维持任何一种模式，就需要不断干涉自由选择。'],
         ['Taxation of earnings from labour is on a par with forced labour, because it takes the fruits of some of a person’s hours of work.', '对劳动所得征税等同于强迫劳动，因为它拿走了一个人若干小时劳动的成果。']],
       quote: { t: ['Individuals have rights, and there are things no person or group may do to them (without violating their rights).', '个人拥有权利，有些事情是任何人或任何群体都不能对他们做的（否则就会侵犯他们的权利）。'], w: ['Anarchy, State, and Utopia (1974), preface', '《无政府、国家与乌托邦》（1974年）序言'] } } },
@@ -105,8 +105,8 @@ EM.debates = [
 
   { id: 'problem-of-evil-debate', c: 'religion', k: ['problem-of-evil', 'theodicy', 'best-possible-world'],
     q: ['Can a good God allow so much suffering?', '一位善良的上帝能允许如此多的苦难吗？'],
-    intro: ['Leibniz coined the word “theodicy” for his defence of God in 1710. Hume put the problem in its sharpest form in his Dialogues, published after his death in 1779.',
-      '莱布尼茨在1710年为他对上帝的辩护创造了“神义论”一词。休谟在他死后于1779年出版的《自然宗教对话录》中把这个问题表述得最为尖锐。'],
+    intro: ['Leibniz coined the word “theodicy” for his defence of God in 1710. Hume put the problem in its sharpest form in his Dialogues, published in 1779, three years after his death.',
+      '莱布尼茨在1710年为他对上帝的辩护创造了“神义论”一词。休谟在1779年（他去世三年后）出版的《自然宗教对话录》中把这个问题表述得最为尖锐。'],
     a: { p: 'leibniz', stance: ['Yes. This is the best of all possible worlds, evils included.', '能。这是所有可能世界中最好的一个，恶也包括在内。'],
       points: [
         ['God, being perfectly wise, good and powerful, must have chosen the best possible world from among all the worlds he could create.', '上帝是全智、全善、全能的，必定从他能创造的一切世界中选择了最好的那个。'],
@@ -121,8 +121,8 @@ EM.debates = [
 
   { id: 'pushpin-poetry', c: 'ethics', k: ['higher-pleasures', 'hedonic-calculus', 'utilitarianism'],
     q: ['Are some pleasures better than others?', '有些快乐比另一些更好吗？'],
-    intro: ['Both founders of utilitarianism said we should maximise happiness. They disagreed about whether the kind of pleasure matters or only the amount.',
-      '功利主义的两位创始人都说我们应当使幸福最大化。他们的分歧在于快乐的种类是否重要，还是只有数量重要。'],
+    intro: ['The two great classical utilitarians, Bentham the founder and Mill his successor, both said we should maximise happiness. They disagreed about whether the kind of pleasure matters or only the amount.',
+      '古典功利主义的两位代表人物，创始人边沁和继承者密尔，都说我们应当使幸福最大化。他们的分歧在于快乐的种类是否重要，还是只有数量重要。'],
     a: { p: 'bentham', stance: ['No. Only the quantity of pleasure counts.', '不。只有快乐的数量才重要。'],
       points: [
         ['Pleasures differ only in intensity, duration, certainty, nearness, fruitfulness, purity and extent, which can in principle be added up.', '快乐的差别只在于强度、持续时间、确定性、远近、丰度、纯度和范围，这些原则上都可以加总。'],
@@ -153,7 +153,7 @@ EM.debates = [
         ['Death is bad because of what it takes away: all the further life the person would otherwise have had.', '死亡之所以坏，在于它所夺走的东西：这个人本来还能拥有的全部生命。']] } },
 
   { id: 'faith-or-revolt', c: 'existentialism', k: ['leap-of-faith', 'absurdism', 'philosophical-suicide', 'myth-of-sisyphus'],
-    q: ['Facing a world without clear meaning, should we take a leap of faith?', '面对一个没有明确意义的世界，我们应当作出信仰之跃吗？'],
+    q: ['Facing a world without clear meaning, should we take a leap of faith?', '面对一个没有明确意义的世界，我们应当作出信仰的跳跃吗？'],
     intro: ['Both thinkers start from the gap between our longing for meaning and what reason can show. Camus wrote The Myth of Sisyphus (1942) partly against Kierkegaard’s answer.',
       '两位思想家都从我们对意义的渴望与理性所能证明的东西之间的鸿沟出发。加缪写《西西弗神话》（1942年），部分是为了反对克尔凯郭尔的答案。'],
     a: { p: 'kierkegaard', stance: ['Yes. Truth that matters is found in a passionate commitment of faith.', '是的。重要的真理存在于充满激情的信仰委身之中。'],
@@ -180,7 +180,7 @@ EM.debates = [
     b: { p: 'singer', stance: ['Yes. Animal suffering counts equally with similar human suffering.', '是的。动物的痛苦与人类相似的痛苦同样重要。'],
       points: [
         ['The principle of equal consideration of interests: similar suffering counts equally, whoever suffers.', '利益平等考虑原则：相似的痛苦，无论是谁承受，都同等重要。'],
-        ['Favouring our own species just because it is ours is “speciesism”, a prejudice like racism or sexism.', '仅仅因为是我们自己的物种就偏袒它，这是“物种主义”，一种类似种族主义或性别歧视的偏见。'],
+        ['Favouring our own species just because it is ours is “speciesism”, a prejudice like racism or sexism.', '仅仅因为是我们自己的物种就偏袒它，这是“物种歧视”，一种类似种族主义或性别歧视的偏见。'],
         ['This means we should end most factory farming and much animal experimentation.', '这意味着我们应当终止大部分工厂化养殖和许多动物实验。']],
       quote: { t: ['The question is not, Can they reason? nor, Can they talk? but, Can they suffer?', '问题不在于它们能推理吗？也不在于它们能说话吗？而在于它们能感受痛苦吗？'], w: ['Jeremy Bentham, Introduction to the Principles of Morals and Legislation (1789), quoted by Singer in Animal Liberation', '杰里米·边沁《道德与立法原理导论》（1789年），辛格在《动物解放》中引用'] } } },
 

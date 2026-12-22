@@ -56,7 +56,7 @@ EM.whichQuiz = {
       o: [
         { t: ['…not given; we have to create it ourselves', '……不是给定的；我们必须自己创造它'], w: { beauvoir: 2, camus: 2, nietzsche: 1 } },
         { t: ['…to live well and flourish as a human being', '……活得好，作为人而繁荣'], w: { aristotle: 3, confucius: 1 } },
-        { t: ['…found in a personal leap of faith and passion', '……存在于个人的信仰之跃与激情之中'], w: { kierkegaard: 3 } },
+        { t: ['…found in a personal leap of faith and passion', '……存在于个人的信仰的跳跃与激情之中'], w: { kierkegaard: 3 } },
         { t: ['…to be free from suffering, for myself and others', '……让自己和他人摆脱痛苦'], w: { buddha: 3, epicurus: 1 } }
       ] },
     { q: ['You find out a famous expert disagrees with you. You…', '你发现一位著名专家与你意见相左。你……'],
