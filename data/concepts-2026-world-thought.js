@@ -83,7 +83,7 @@ EM.addConcepts('existentialism', [
     p: ['camus'], r: ['absurdism', 'myth-of-sisyphus', 'revolt-camus'] },
   { id: 'situation-sartre', l: 3, n: ['Situation (Sartre)', '处境（萨特）'],
     d: ['For Sartre, freedom always operates within a situation: the facts of one’s body, place, past and the presence of others. The situation does not determine what we do, but freedom only has meaning in relation to it. Beauvoir stressed more than Sartre that some situations severely limit freedom.',
-      '在萨特看来，自由总是在处境中运作：一个人的身体、所处之地、过去以及他人在场的事实。处境并不决定我们做什么，但自由只有相对于处境才有意义。波伏瓦比萨特更强调，有些处境会严重限制自由。'],
+      '在萨特看来，自由总是在处境中运作：一个人的身体、所处之地、过去以及他人在场的事实。处境并不决定我们做什么，但自由只有相对于处境才有意义。波伏娃比萨特更强调，有些处境会严重限制自由。'],
     ex: ['A prisoner cannot choose to walk out of the cell, but he can still choose whether to give up, plan an escape or write a book.',
       '一个囚犯无法选择走出牢房，但他仍可以选择是放弃、谋划越狱，还是写一本书。'],
     p: ['sartre', 'beauvoir'], r: ['facticity', 'radical-freedom', 'ethics-of-ambiguity'] },

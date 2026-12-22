@@ -149,7 +149,7 @@ EM.addConcepts('logic', [
     p: [], r: ['disjunctive-syllogism', 'false-dilemma', 'modus-ponens'] },
   { id: 'counterexample', l: 1, n: ['Counterexample', '反例'],
     d: ['A single case that shows a general claim or an argument form to be false: one black swan refutes “all swans are white”. In philosophy, counterexamples are the main way of testing definitions, as Gettier did with “knowledge is justified true belief”.',
-      '一个足以证明某个普遍主张或论证形式为假的个例：一只黑天鹅就能驳倒“所有天鹅都是白的”。在哲学中，反例是检验定义的主要方式，盖梯尔对“知识是得到辩护的真信念”的检验就是如此。'],
+      '一个足以证明某个普遍主张或论证形式为假的个例：一只黑天鹅就能驳倒“所有天鹅都是白的”。在哲学中，反例是检验定义的主要方式，盖蒂尔对“知识是得到辩护的真信念”的检验就是如此。'],
     ex: ['Someone claims every prime number is odd. You reply with one word: “Two.”',
       '有人声称所有质数都是奇数。你只用一个词回答：“二。”'],
     p: ['socrates', 'gettier'], r: ['gettier-problem', 'socratic-method', 'falsifiability'] },
