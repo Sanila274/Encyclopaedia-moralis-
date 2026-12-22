@@ -178,7 +178,7 @@ EM.addPhilosophers({
       '英国哲学家，她在讨论堕胎与双重效果原则时提出了电车难题（1967年），并推动了德性伦理学的复兴。'], w: [['The Problem of Abortion and the Doctrine of the Double Effect', '堕胎问题与双重效果原则', 1967], ['Natural Goodness', '自然的善', 2001]], inf: ['aristotle', 'anscombe'] },
   rawls: { n: ['John Rawls', '约翰·罗尔斯'], y: [1921, 2002], s: ['Liberal egalitarianism', '平等主义自由主义'],
     b: ['American philosopher whose A Theory of Justice asked what principles we would choose behind a “veil of ignorance” and defended “justice as fairness”, including the difference principle.',
-      '美国哲学家，其《正义论》追问我们在“无知之幕”后会选择什么原则，并捍卫“作为公平的正义”，包括差异原则。'], w: [['A Theory of Justice', '正义论', 1971], ['Political Liberalism', '政治自由主义', 1993]], inf: ['kant', 'locke', 'rousseau', 'sidgwick'] },
+      '美国哲学家，其《正义论》追问我们在“无知之幕”后会选择什么原则，并捍卫“作为公平的正义”，包括差别原则。'], w: [['A Theory of Justice', '正义论', 1971], ['Political Liberalism', '政治自由主义', 1993]], inf: ['kant', 'locke', 'rousseau', 'sidgwick'] },
   kuhn: { n: ['Thomas Kuhn', '托马斯·库恩'], y: [1922, 1996], s: ['Philosophy and history of science', '科学哲学与科学史'],
     b: ['American historian and philosopher of science who argued that science alternates between “normal science” within a paradigm and revolutionary paradigm shifts.',
       '美国科学史家和科学哲学家，他主张科学在某一范式下的“常规科学”与革命性的范式转换之间交替进行。'], w: [['The Structure of Scientific Revolutions', '科学革命的结构', 1962]], inf: ['wittgenstein', 'quine'] },

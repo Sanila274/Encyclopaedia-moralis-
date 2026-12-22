@@ -175,7 +175,7 @@ EM.addPhilosophers({
     w: [['Discourse on the Method', '谈谈方法', 1637], ['Meditations on First Philosophy', '第一哲学沉思集', 1641], ['Principles of Philosophy', '哲学原理', 1644]], inf: ['augustine', 'montaigne'] },
   pascal: { n: ['Blaise Pascal', '布莱兹·帕斯卡'], y: [1623, 1662], s: ['Christian philosophy', '基督教哲学'],
     b: ['French mathematician, physicist and religious thinker. His unfinished Pensées contains the Wager and the line “The heart has its reasons which reason does not know”.',
-      '法国数学家、物理学家和宗教思想家。他未完成的《思想录》包含“帕斯卡赌注”以及“心有其理，非理性所能知”这句话。'], w: [['Pensées', '思想录', 1670]], inf: ['montaigne', 'augustine', 'descartes'] },
+      '法国数学家、物理学家和宗教思想家。他未完成的《思想录》包含“帕斯卡的赌注”以及“心有其理，非理性所能知”这句话。'], w: [['Pensées', '思想录', 1670]], inf: ['montaigne', 'augustine', 'descartes'] },
   spinoza: { n: ['Baruch Spinoza', '巴鲁赫·斯宾诺莎'], y: [1632, 1677], s: ['Rationalism', '理性主义'],
     b: ['Dutch philosopher of Portuguese-Jewish origin who argued, in geometric form, that there is only one substance, God or Nature, and that freedom lies in understanding necessity.',
       '葡萄牙裔犹太血统的荷兰哲学家，以几何学的形式论证只有一个实体，即“神或自然”，自由在于理解必然性。'], w: [['Ethics', '伦理学', 1677], ['Theological-Political Treatise', '神学政治论', 1670]], inf: ['descartes', 'hobbes', 'maimonides'] },

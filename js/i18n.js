@@ -79,7 +79,7 @@
       whichShareText: 'My philosopher is {name}. Which one are you?',
       whichRunnerUp: 'Runner-up: {name}',
       debatesTitle: 'Great debates',
-      debatesBlurb: '{n} big questions, two great thinkers on each side. Read both cases, then decide who convinces you.',
+      debatesBlurb: '{n} big questions, with a great thinker on each side. Read both cases, then decide who convinces you.',
       debatesIntro: 'Two thinkers, one question. Each side gives its answer, its best reasons and, where there is one, a famous line with its source. Read both, then choose.',
       versus: 'vs',
       debateWho: 'Who convinces you more?',

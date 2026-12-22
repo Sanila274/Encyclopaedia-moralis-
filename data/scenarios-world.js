@@ -122,10 +122,10 @@ EM.addScenarios([
     s: ['To protest an unjust tax on salt, a leader walks with followers for more than three weeks to the sea, where they make salt illegally. In the protests that follow, police beat marchers who do not strike back. The world’s press reports it, and public opinion turns against the colonial government.',
       '为了抗议不公正的盐税，一位领袖带领追随者步行三个多星期走到海边，在那里非法制盐。在随后的抗议中，警察殴打游行者，而他们没有还手。世界各地的媒体报道了此事，公众舆论转而反对殖民政府。'],
     q: ['Which method of struggle is this?', '这是哪种斗争方式？'],
-    o: [['Satyagraha: non-violent resistance grounded in truth and ahimsa', '萨蒂亚格拉哈：建立在真理与不害之上的非暴力抵抗'], ['Armed revolution', '武装革命'], ['Legalism', '法家思想'], ['Political realism', '政治现实主义']],
+    o: [['Satyagraha: non-violent resistance grounded in truth and ahimsa', '萨提亚格拉哈：建立在真理与不害之上的非暴力抵抗'], ['Armed revolution', '武装革命'], ['Legalism', '法家思想'], ['Political realism', '政治现实主义']],
     a: 0,
     x: ['The Salt March of 1930, led by **Mohandas Gandhi**, is a classic act of **satyagraha** (“truth-force” or “holding firmly to truth”). It combines **ahimsa** (non-harming, from Jain, Hindu and Buddhist traditions) with mass civil disobedience, aiming to convert the opponent rather than defeat them. Gandhi drew on **Thoreau**’s essay and **Tolstoy**’s Christian non-resistance, and in turn inspired Martin Luther King Jr. Branch: political philosophy and Eastern philosophy.',
-        '1930年由**莫罕达斯·甘地**领导的食盐进军是**萨蒂亚格拉哈**（“真理的力量”或“坚持真理”）的经典行动。它把**不害**（源自耆那教、印度教和佛教传统）与大规模的公民不服从结合起来，目的是转化对手而不是打败对手。甘地借鉴了**梭罗**的文章和**托尔斯泰**的基督教不抵抗主义，并反过来启发了马丁·路德·金。分支：政治哲学与东方哲学。'] },
+        '1930年由**莫罕达斯·甘地**领导的食盐进军是**萨提亚格拉哈**（“真理的力量”或“坚持真理”）的经典行动。它把**不害**（源自耆那教、印度教和佛教传统）与大规模的公民不服从结合起来，目的是转化对手而不是打败对手。甘地借鉴了**梭罗**的文章和**托尔斯泰**的基督教不抵抗主义，并反过来启发了马丁·路德·金。分支：政治哲学与东方哲学。'] },
 
   { id: 'stoic-traffic', k: ['dichotomy-of-control', 'stoicism'], c: 'ancient', l: 1, p: ['epictetus', 'marcus-aurelius', 'seneca'],
     s: ['Stuck in a traffic jam before an important meeting, Daniel starts to rage. Then he reminds himself: the traffic is not up to me; my judgement about it and how I respond are. He calls ahead, apologises calmly and uses the time to prepare.',

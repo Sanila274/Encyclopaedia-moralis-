@@ -23,7 +23,7 @@ EM.addScenarios([
         ['Bad faith: pretending to be a thing', '自欺：假装自己是一件物']],
     a: 0,
     x: ['In *The Myth of Sisyphus*, **Camus** accuses existential thinkers such as **Kierkegaard**, **Jaspers** and Shestov of **philosophical suicide**: they recognise the absurd and then leap beyond it to God or transcendence, abandoning the lucidity the absurd demands. What Camus criticises is usually known as the **leap of faith** (a phrase readers have drawn from Kierkegaard rather than his exact words); for Kierkegaard, faith is the highest act of the self. Camus’s alternative is revolt, freedom and passion within the absurd. Branch: existentialism.',
-        '在《西西弗神话》中，**加缪**指责**克尔凯郭尔**、**雅斯贝尔斯**和舍斯托夫等存在主义思想家犯了**哲学性自杀**：他们认识到荒诞，随后又跃过它投向上帝或超越者，抛弃了荒诞所要求的清醒。加缪所批评的通常被称为**信仰之跃**（这是读者从克尔凯郭尔那里概括出来的说法，并非他的原话）；在克尔凯郭尔看来，信仰是自我的最高行动。加缪的替代方案是在荒诞之中的反抗、自由与激情。分支：存在主义。'] },
+        '在《西西弗神话》中，**加缪**指责**克尔凯郭尔**、**雅斯贝尔斯**和舍斯托夫等存在主义思想家犯了**哲学性自杀**：他们认识到荒诞，随后又跃过它投向上帝或超越者，抛弃了荒诞所要求的清醒。加缪所批评的通常被称为**信仰的跳跃**（这是读者从克尔凯郭尔那里概括出来的说法，并非他的原话）；在克尔凯郭尔看来，信仰是自我的最高行动。加缪的替代方案是在荒诞之中的反抗、自由与激情。分支：存在主义。'] },
 
   { id: 'waiter-bad-faith', k: ['bad-faith', 'facticity'], c: 'existentialism', l: 2, p: ['sartre'],
     s: ['A café waiter moves a little too precisely, bends a little too eagerly and balances his tray with exaggerated skill, as if he were nothing but a waiter. When a friend suggests he quit and travel, he says: “I can’t. I’m a waiter, that’s just what I am.”',
@@ -152,7 +152,7 @@ EM.addScenarios([
     s: ['A society has eliminated all risk and struggle. Everyone has a little pleasure for the day and a little pleasure for the night, no one wants to rule or obey because both are too much trouble, and people blink and say: “We have invented happiness.”',
       '一个社会消除了所有风险和奋斗。每个人白天有一点小快乐，夜晚有一点小快乐，没有人想统治也没有人想服从，因为两者都太麻烦，人们眨着眼说：“我们发明了幸福。”'],
     q: ['Which figure from Thus Spoke Zarathustra does this describe?', '这描述的是《查拉图斯特拉如是说》中的哪个形象？'],
-    o: [['The last man', '末人'], ['The Übermensch (overman)', '超人'], ['The knight of faith', '信仰骑士'], ['The philosopher-king', '哲人王']],
+    o: [['The last man', '末人'], ['The Übermensch (overman)', '超人'], ['The knight of faith', '信仰骑士'], ['The philosopher-king', '哲学王']],
     a: 0,
     x: ['In the prologue of *Thus Spoke Zarathustra* (1883), **Nietzsche** presents the **last man** as the most contemptible: comfortable, cautious, conformist, without great longing. “‘We have invented happiness,’ say the last men, and they blink.” He is the opposite of the **Übermensch**, who creates new values and overcomes himself. Nietzsche feared that modern culture was heading towards the last man. Branch: existentialism.',
         '在《查拉图斯特拉如是说》（1883年）的序言中，**尼采**把**末人**描绘为最可鄙的人：安逸、谨慎、随大流、没有伟大的渴望。“‘我们发明了幸福，’末人说，并眨着眼。”他是**超人**的对立面，超人创造新的价值并超越自己。尼采担心现代文化正走向末人。分支：存在主义。'] },

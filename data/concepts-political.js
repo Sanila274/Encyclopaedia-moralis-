@@ -74,7 +74,7 @@ EM.addConcepts('political', [
     ex: ['Before being told whether they will be born rich or poor, healthy or disabled, a group must design the tax and healthcare system they will all live under.',
       '在被告知自己将出生在富裕还是贫困、健康还是残障的家庭之前，一群人必须设计出他们将来都要生活于其中的税收和医疗制度。'],
     p: ['rawls'], r: ['difference-principle', 'social-contract'], o: ['entitlement-theory'] },
-  { id: 'difference-principle', l: 2, n: ['Difference principle', '差异原则'],
+  { id: 'difference-principle', l: 2, n: ['Difference principle', '差别原则'],
     d: ['Rawls’s principle that social and economic inequalities are just only if they work to the greatest benefit of the least-advantaged members of society.',
       '罗尔斯的原则：社会和经济的不平等只有在最有利于社会中最不利成员时才是正义的。'],
     ex: ['A government allows surgeons to earn far more than others, but only because the higher pay attracts enough surgeons to improve healthcare for the poorest citizens.',
