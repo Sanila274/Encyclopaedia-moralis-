@@ -12,7 +12,7 @@ EM.treeLanes = [
   { id: 'medieval', n: ['Medieval: Christian, Islamic, Jewish', '中世纪：基督教、伊斯兰、犹太'], color: '#c27ba0',
     m: ['augustine', 'boethius', 'avicenna', 'anselm', 'al-ghazali', 'averroes', 'maimonides', 'aquinas', 'ockham', 'buridan', 'ibn-khaldun'] },
   { id: 'rational', n: ['Renaissance & rationalists', '文艺复兴与理性主义'], color: '#8e7cc3',
-    m: ['montaigne', 'descartes', 'pascal', 'spinoza', 'malebranche', 'leibniz', 'laplace'] },
+    m: ['montaigne', 'descartes', 'pascal', 'spinoza', 'malebranche', 'leibniz'] },
   { id: 'empirical', n: ['Empiricists & Enlightenment', '经验主义与启蒙'], color: '#7fb3d5',
     m: ['bacon', 'locke', 'berkeley', 'voltaire', 'reid', 'hume', 'smith'] },
   { id: 'political', n: ['Politics & society', '政治与社会'], color: '#5e9ad6',
@@ -28,9 +28,9 @@ EM.treeLanes = [
   { id: 'pragmatism', n: ['Pragmatism & process', '实用主义与过程哲学'], color: '#88b04b',
     m: ['peirce', 'james', 'dewey', 'bergson', 'whitehead', 'rorty'] },
   { id: 'analytic', n: ['Analytic: logic, language, mind', '分析哲学：逻辑、语言、心灵'], color: '#a17fd1',
-    m: ['frege', 'russell', 'wittgenstein', 'ryle', 'quine', 'ayer', 'austin', 'turing', 'grice', 'putnam', 'gettier', 'searle', 'nagel', 'kripke', 'lewis', 'dennett', 'jackson', 'chalmers', 'bostrom', 'tarski', 'godel', 'davidson', 'smart', 'kim', 'fodor', 'churchland'] },
+    m: ['frege', 'russell', 'wittgenstein', 'ryle', 'quine', 'ayer', 'austin', 'turing', 'grice', 'putnam', 'gettier', 'searle', 'nagel', 'kripke', 'lewis', 'dennett', 'jackson', 'chalmers', 'bostrom', 'tarski', 'godel', 'davidson', 'smart', 'kim', 'fodor', 'churchland', 'goldman'] },
   { id: 'science', n: ['Philosophy of science', '科学哲学'], color: '#4fb3bf',
-    m: ['popper', 'hempel', 'goodman', 'kuhn', 'feyerabend', 'carnap', 'lakatos', 'goldman'] },
+    m: ['laplace', 'popper', 'hempel', 'goodman', 'kuhn', 'feyerabend', 'carnap', 'lakatos'] },
   { id: 'religion-art', n: ['Religion & art', '宗教与艺术'], color: '#e6a0c4',
     m: ['paley', 'clifford', 'tolstoy', 'bell', 'collingwood', 'hick', 'flew', 'danto', 'plantinga'] }
 ];

@@ -269,7 +269,7 @@ EM.addConcepts('metaethics', [
     ex: ['A philosopher says that we condemn cruelty not because reason proves it wrong, but because, when we picture the victim, we naturally feel disapproval, and morality is built on such shared feelings.',
       '一位哲学家说，我们谴责残忍，不是因为理性证明它是错的，而是因为当我们设想受害者时，自然会感到不赞成，道德正是建立在这种共有的情感之上。'],
     p: ['hume', 'smith'], r: ['impartial-spectator', 'emotivism'],
-    q: { en: 'Reason is, and ought only to be the slave of the passions, and can never pretend to any other office than to serve and obey them.', zh: '理性是、并且也应该是激情的奴隶，除了服务和服从激情之外，再不能有任何其他的职务。', by: 'hume', w: ['A Treatise of Human Nature, 2.3.3', '《人性论》第二卷第三章第三节'] } },
+    q: { en: 'Reason is, and ought only to be the slave of the passions, and can never pretend to any other office than to serve and obey them.', zh: '理性是、并且也只应该是激情的奴隶，除了服务和服从激情之外，再不能有任何其他的职务。', by: 'hume', w: ['A Treatise of Human Nature, 2.3.3', '《人性论》第二卷第三章第三节'] } },
   { id: 'reflective-equilibrium', l: 3, n: ['Reflective equilibrium', '反思平衡'],
     d: ['John Rawls’s method of adjusting general principles and particular judgements against each other until they fit together coherently, rather than deriving everything from first principles.',
       '约翰·罗尔斯的方法：在一般原则与具体判断之间相互调整，直到二者融贯一致，而不是从第一原则推出一切。'],
@@ -281,7 +281,7 @@ EM.addConcepts('metaethics', [
       '这条原则主张：如果一个行为对某人是正确的，那么对处于相关相似情况中的任何相关相似的人也必然是正确的。康德以及后来的R·M·黑尔把它作为伦理学的核心。'],
     ex: ['A manager says it is fine for him to read employees’ private messages. An employee asks whether it would then be fine for the employees to read his. He cannot point to any relevant difference.',
       '一位经理说他读员工的私人信息没关系。一名员工问：那么员工读他的信息是不是也没关系？他指不出任何相关的差别。'],
-    p: ['kant'], r: ['categorical-imperative', 'special-pleading'] }
+    p: ['kant', 'hare'], r: ['categorical-imperative', 'special-pleading'] }
 ]);
 
 EM.addConcepts('applied', [

@@ -14,11 +14,11 @@ EM.addConcepts('epistemology', [
     p: ['goldman', 'descartes'], r: ['reliabilism', 'foundationalism', 'justified-true-belief'] },
   { id: 'barn-facade', l: 2, n: ['Fake barn country', '假谷仓县'],
     d: ['A Gettier-style case published by Goldman (1976), who credits Carl Ginet: Henry drives through a district full of convincing barn façades and, by luck, looks at the one real barn. His belief “that’s a barn” is true and based on good perception, but it seems he does not know it.',
-      '戈德曼发表的一个盖梯尔式案例（1976年），他将其归功于卡尔·吉内特：亨利开车穿过一个遍布逼真谷仓假门面的地区，碰巧看到了唯一一座真谷仓。他的信念“那是一座谷仓”为真，并且基于良好的知觉，但他似乎并不知道这一点。'],
+      '戈德曼发表的一个盖蒂尔式案例（1976年），他将其归功于卡尔·吉内特：亨利开车穿过一个遍布逼真谷仓假门面的地区，碰巧看到了唯一一座真谷仓。他的信念“那是一座谷仓”为真，并且基于良好的知觉，但他似乎并不知道这一点。'],
     ex: ['A tourist in a town full of shop dummies dressed as police officers happens to ask directions from the only real officer and correctly believes she is talking to the police.',
       '在一个到处是打扮成警察的人体模型的小镇上，一位游客碰巧向唯一的真警察问路，并正确地相信自己在和警察说话。'],
     p: ['goldman'], r: ['gettier-problem', 'reliabilism', 'justified-true-belief'] },
-  { id: 'knowing-how', l: 2, n: ['Knowing how and knowing that', '知道如何与知道that'],
+  { id: 'knowing-how', l: 2, n: ['Knowing how and knowing that', '知道如何与知道如此'],
     d: ['Gilbert Ryle’s distinction in The Concept of Mind (1949) between practical knowledge, such as knowing how to ride a bicycle, and propositional knowledge of facts. He argued that knowing how cannot be reduced to knowing a list of facts.',
       '吉尔伯特·赖尔在《心的概念》（1949年）中的区分：实践性的知识，例如知道如何骑自行车；与关于事实的命题性知识。他认为，知道如何不能被还原为知道一串事实。'],
     ex: ['A physics professor can write down every equation of balance but falls off the bike; her six-year-old rides perfectly without knowing a single equation.',
@@ -318,8 +318,8 @@ EM.addConcepts('science', [
 
 EM.addConcepts('logic', [
   { id: 'incompleteness', l: 3, n: ['Gödel’s incompleteness theorems', '哥德尔不完全性定理'],
-    d: ['Kurt Gödel’s results (1931): any consistent formal system able to express basic arithmetic contains true statements it cannot prove (first theorem), and cannot prove its own consistency (second theorem). They ended the hope of a complete, self-certifying foundation for mathematics.',
-      '库尔特·哥德尔的结果（1931年）：任何能表达基本算术的一致形式系统都包含它无法证明的真命题（第一定理），并且无法证明自身的一致性（第二定理）。它们终结了为数学建立一个完备、自我证明的基础的希望。'],
+    d: ['Kurt Gödel’s results (1931): any consistent formal system that has mechanically checkable proofs and can express basic arithmetic contains true statements it cannot prove (first theorem), and cannot prove its own consistency (second theorem). They ended the hope of a complete, self-certifying foundation for mathematics.',
+      '库尔特·哥德尔的结果（1931年）：任何能表达基本算术、且证明可以机械检验的一致形式系统都包含它无法证明的真命题（第一定理），并且无法证明自身的一致性（第二定理）。它们终结了为数学建立一个完备、自我证明的基础的希望。'],
     ex: ['A mathematician builds a sentence that, in effect, says “this sentence cannot be proved in this system”, and shows that if the system is consistent, the sentence is true but unprovable.',
       '一位数学家构造出一个句子，它实际上在说“这个句子在本系统中无法被证明”，并表明如果系统是一致的，这个句子就为真却无法被证明。'],
     p: ['godel'], r: ['liar-paradox', 'russells-paradox', 'validity'] },
@@ -350,7 +350,7 @@ EM.addConcepts('logic', [
   { id: 'bivalence', l: 2, n: ['Principle of bivalence', '二值原则'],
     d: ['The principle that every statement is either true or false. Aristotle questioned it for statements about the future, such as “there will be a sea battle tomorrow”; some modern logics drop it for vague or paradoxical sentences.',
       '一条原则：每个陈述要么为真，要么为假。亚里士多德对关于未来的陈述提出质疑，例如“明天将有一场海战”；一些现代逻辑对模糊或悖论性的句子放弃了这一原则。'],
-    ex: ['Is “Bald men are happy” true or false of a man with exactly 400 hairs? Some philosophers say it may be neither.',
-      '对一个恰好有400根头发的人来说，“秃头的人很快乐”是真还是假？一些哲学家说它可能既不真也不假。'],
+    ex: ['Is “This man is bald” true or false of someone with exactly 400 hairs left? Some philosophers say it may be neither.',
+      '对一个恰好只剩400根头发的人来说，“这个人是秃头”是真还是假？一些哲学家说它可能既不真也不假。'],
     p: ['aristotle'], r: ['law-of-excluded-middle', 'sorites-paradox', 'fatalism'] }
 ]);
