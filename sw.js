@@ -8,7 +8,7 @@ self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (cache) {
     return fetch('./index.html', { cache: 'no-cache' }).then(function (res) {
       return res.clone().text().then(function (html) {
-        var urls = ['./', './index.html', './manifest.webmanifest', './assets/logo.svg', './assets/icons/icon-192.png'];
+        var urls = ['./', './index.html', './manifest.webmanifest', './assets/logo.svg', './assets/logo-manuscript.svg', './assets/logo-small-manuscript.svg', './assets/icons/icon-192.png'];
         html.replace(/(?:src|href)="((?:css|js|data|assets)\/[^"]+)"/g, function (m, u) { urls.push('./' + u); });
         urls = urls.filter(function (u, i) { return urls.indexOf(u) === i; }); // addAll rejects duplicates
         return cache.put('./index.html', res).then(function () { return cache.addAll(urls); });
