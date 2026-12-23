@@ -1,5 +1,6 @@
 /* "Which philosopher are you?": the philosophical compass.
    Each answer places you on one of 22 real philosophical questions ("axes"), from -2 to +2.
+   Religious leaders, clergy, monks, saints and theologians are not among the possible matches.
    Each thinker has a position on the axes where their documented views are clear; where a thinker
    has no clear view, the axis is left out for them, so they are never matched on a guess.
    Your match with a thinker is how close you are on the axes you both have, averaged.
@@ -48,12 +49,7 @@ EM.compass = {
     laozi: 'D-1 H1 I-2 K1 L-1 M-2 N-1 O1',
     zhuangzi: 'D-2 E-1 F-1 I-2 L-1 M-2 N-2 O2 Q-1',
     'wang-yangming': 'B2 C1 H2 K1 M1 N2',
-    nagarjuna: 'D-2 F-2 G-1 Q-2 T2',
-    shankara: 'D2 F2 G2 K2 N-2 T2 V2',
-    augustine: 'C1 D1 E0 F2 G2 H-2 K2 L0 M1 N-1 O-1 T-2 V2',
-    aquinas: 'B2 C-1 D2 E2 F2 G2 H1 I1 K2 L2 M2 N1 Q2 R2 U-1 V2 W-1',
     avicenna: 'C2 D2 F2 G2 L2 Q2 V2',
-    'al-ghazali': 'D-1 E-1 G2 L-1 M1 V2',
     montaigne: 'D-1 F-1 L-1 M1 N-1 O1 Q-1 W1',
     machiavelli: 'A2 H-2 I1 N2 R2 T-1',
     hobbes: 'C-1 E-2 F-1 H-2 I2 K-2 L-1 R2 T-1',
@@ -400,12 +396,7 @@ EM.compass = {
     'han-fei': ['You take people as they are: moved by reward and punishment more than by fine words. Like Han Fei, you trust clear laws, firmly applied, more than the virtue of rulers.', '你按人们的本来面目看待他们：他们更多受赏罚驱动，而不是受漂亮话驱动。和韩非一样，你相信明确而严格执行的法律，胜过相信统治者的德行。'],
     zhuangzi: ['You see the world with humour and wonder, and you doubt that any one point of view is the final word. Like Zhuangzi, you would rather wander freely than be useful and tied down.', '你以幽默和好奇看待世界，怀疑任何一种观点就是最终的定论。和庄子一样，你宁愿逍遥自在，也不愿有用却受束缚。'],
     'wang-yangming': ['You believe everyone has an inborn knowledge of the good, and that really knowing something means acting on it. Like Wang Yangming, you look for the truth in your own heart-mind, and then put it to work.', '你相信每个人都有天生的良知，而真正知道某事就意味着去践行它。和王阳明一样，你在自己的心中寻找真理，然后付诸行动。'],
-    nagarjuna: ['You see that nothing exists on its own: everything depends on other things, and even our concepts are empty of fixed essence. Like Nagarjuna, you use careful argument to free the mind from clinging to any view.', '你看到没有任何东西是独立存在的：一切都依赖于他物，甚至我们的概念也没有固定的自性，是空的。和龙树一样，你用缜密的论证让心灵摆脱对任何见解的执着。'],
-    shankara: ['You think the deepest self and the ultimate reality are one, and that the world of many separate things is a kind of appearance. Like Shankara, you seek freedom through knowledge, not through more doing.', '你认为最深的自我与终极实在是同一的，而由许多分离事物构成的世界只是一种表象。和商羯罗一样，你通过知识而不是更多的作为来寻求解脱。'],
-    augustine: ['You know how divided the human will can be, and you look for rest in God beyond this restless world. Like Augustine, you think our hearts are restless until they rest in something greater than ourselves.', '你知道人的意志可以多么分裂，你在这个不安的世界之外，在神那里寻求安息。和奥古斯丁一样，你认为我们的心不得安宁，直到它安息于比我们更伟大的事物之中。'],
-    aquinas: ['You think faith and reason work together, and that a natural law, built into the kind of beings we are, shows us how to live. Like Thomas Aquinas, you love clear arguments and a well-ordered whole.', '你认为信仰与理性相辅相成，而一种内在于我们本性中的自然法告诉我们如何生活。和托马斯·阿奎那一样，你热爱清晰的论证和秩序井然的整体。'],
     avicenna: ['You trust reason to reach the deepest truths, about the soul and about a necessary being on which everything depends. Like Avicenna, you are sure that you would know you exist even if you could sense nothing at all.', '你相信理性能抵达最深的真理：关于灵魂，以及关于一切所依赖的必然存在者。和阿维森纳一样，你确信即使什么都感觉不到，你也会知道自己存在。'],
-    'al-ghazali': ['You have tested what reason can and cannot prove, and you think the deepest certainty comes from faith and inner experience. Like al-Ghazali, you see God at work behind every cause.', '你检验过理性能证明什么、不能证明什么，你认为最深的确信来自信仰和内在的体验。和安萨里一样，你在每一个原因背后都看到神的作为。'],
     montaigne: ['You are curious about everything, especially yourself, and you are wary of anyone who is too sure. Like Montaigne, you ask “What do I know?” and prefer a quiet life of reading and reflection.', '你对一切都充满好奇，尤其是对你自己，你对任何过于确信的人都保持警惕。和蒙田一样，你会问“我知道什么？”，并且喜欢阅读与沉思的安静生活。'],
     machiavelli: ['You look at politics as it is, not as it should be: people are often fickle and self-seeking, and leaders must judge actions by their effects. Like Machiavelli, you value a leader’s skill and nerve (virtù) in facing fortune.', '你按政治的本来面目而不是应然面目来看待它：人往往善变而自私，领导者必须根据行为的效果来判断。和马基雅维利一样，你看重领导者面对命运时的才干与魄力（virtù）。'],
     hobbes: ['You take a hard-headed view of human beings: without a strong common power, life would be “solitary, poor, nasty, brutish, and short”. Like Hobbes, you value peace and order above almost everything.', '你对人性持冷静务实的看法：没有一个强大的共同权力，生活将是“孤独、贫困、卑污、残忍而短寿的”。和霍布斯一样，你把和平与秩序看得几乎高于一切。'],
