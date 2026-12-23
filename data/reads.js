@@ -49,6 +49,8 @@ EM.addReads([
     d: ['Eighty-one short chapters on the Dao, non-action and the strength of softness.', '八十一章短文，论道、无为与柔弱之力。'] },
 
   /* ---------- Medieval ---------- */
+  { id: 'augustine-confessions', t: ['Confessions', '忏悔录'], by: 'augustine', y: 400, k: 'book', c: 'religion', src: PG, url: 'https://www.gutenberg.org/ebooks/3296', tr: 'E. B. Pusey',
+    d: ['The first great autobiography: sin, conversion, memory and the nature of time.', '第一部伟大的自传：罪、皈依、记忆与时间的本性。'] },
   { id: 'boethius-consolation', t: ['The Consolation of Philosophy', '哲学的慰藉'], by: 'boethius', y: 524, k: 'book', c: 'religion', src: PG, url: 'https://www.gutenberg.org/ebooks/14328', tr: 'H. R. James',
     d: ['Written awaiting execution: fortune, happiness, evil and God’s foreknowledge.', '在等待处决时写成：命运、幸福、恶与上帝的预知。'] },
 
@@ -135,6 +137,8 @@ EM.addReads([
     d: ['Four ways of settling belief: tenacity, authority, a priori and the method of science.', '确定信念的四种方法：固执、权威、先验与科学的方法。'] },
   { id: 'james-will', t: ['The Will to Believe, and Other Essays', '信仰的意志及其他论文'], by: 'james', y: 1897, k: 'essay', c: 'religion', src: PG, url: 'https://www.gutenberg.org/ebooks/26659',
     d: ['James’s reply to Clifford: when evidence cannot decide, we may believe.', '詹姆斯对克利福德的回应：当证据无法决定时，我们可以选择相信。'] },
+  { id: 'tolstoy-kingdom', t: ['The Kingdom of God Is Within You', '天国在你们心中'], by: 'tolstoy', y: 1894, k: 'book', c: 'political', src: PG, url: 'https://www.gutenberg.org/ebooks/4602', tr: 'Constance Garnett',
+    d: ['Christian non-violent resistance; it deeply influenced Gandhi.', '基督教的非暴力抵抗；它深刻影响了甘地。'] },
 
   /* ---------- Twentieth century ---------- */
   { id: 'russell-on-denoting', t: ['On Denoting', '论指称'], by: 'russell', y: 1905, k: 'essay', c: 'language', src: 'Wikisource', url: 'https://en.wikisource.org/wiki/On_Denoting',

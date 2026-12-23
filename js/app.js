@@ -126,6 +126,41 @@
     document.body.appendChild(back);
     $('[data-a="no"]', back).focus();
   }
+  // Welcome tour: three short screens shown once, on the first visit to the home page.
+  function showTour() {
+    if ($('.tour-back')) return;
+    var steps = [
+      { icon: '⚖️', h: 'tour1Title', p: 'tour1Text', links: [['#/quiz', 'navQuiz'], ['#/dictionary', 'navDictionary']] },
+      { icon: '🧭', h: 'tour2Title', p: 'tour2Text', links: [['#/which', 'whichTitle'], ['#/debates', 'debatesTitle'], ['#/paths', 'pathsTitle'], ['#/reads', 'readsTitle']] },
+      { icon: '✒️', h: 'tour3Title', p: 'tour3Text', links: [['#/mine', 'navMine'], ['#/settings', 'navSettings']] }
+    ];
+    var i = 0, back = document.createElement('div');
+    back.className = 'modal-back tour-back';
+    function close() { back.remove(); document.removeEventListener('keydown', key); Store.setSetting('tourDone', true); }
+    function key(e) { if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight' && i < 2) { i++; draw(); } else if (e.key === 'ArrowLeft' && i > 0) { i--; draw(); } }
+    function draw() {
+      var st = steps[i];
+      back.innerHTML = '<div class="card modal tour" role="dialog" aria-modal="true" aria-labelledby="tour-h">' +
+        '<div class="tour-icon" aria-hidden="true">' + st.icon + '</div>' +
+        '<div class="eyebrow">' + esc(t('tourStep', { i: i + 1, n: steps.length })) + '</div>' +
+        '<h2 id="tour-h">' + esc(t(st.h)) + '</h2><p>' + esc(t(st.p)) + '</p>' +
+        '<div class="chips tour-links">' + st.links.map(function (l) { return '<a class="chip" href="' + l[0] + '" data-a="go">' + esc(t(l[1])) + '</a>'; }).join('') + '</div>' +
+        '<div class="tour-dots" aria-hidden="true">' + steps.map(function (_, k) { return '<i class="' + (k === i ? 'on' : '') + '"></i>'; }).join('') + '</div>' +
+        '<div class="btn-row tour-btns"><button class="btn btn-ghost" data-a="skip">' + esc(t('tourSkip')) + '</button>' +
+        (i ? '<button class="btn btn-ghost" data-a="prev">← ' + esc(t('tourBack')) + '</button>' : '') +
+        '<button class="btn btn-primary" data-a="next">' + esc(t(i < steps.length - 1 ? 'tourNext' : 'tourDone')) + '</button></div></div>';
+      $('[data-a="next"]', back).focus();
+    }
+    back.addEventListener('click', function (e) {
+      var el = e.target.closest ? e.target.closest('[data-a]') : null, a = el && el.dataset.a;
+      if (e.target === back || a === 'skip' || a === 'go') close();
+      else if (a === 'prev') { i--; draw(); }
+      else if (a === 'next') { if (i < steps.length - 1) { i++; draw(); } else close(); }
+    });
+    document.addEventListener('keydown', key);
+    document.body.appendChild(back);
+    draw();
+  }
   function ornament() { return '<div class="ornament" aria-hidden="true"><span>❦</span></div>'; }
   function toast(msg) {
     var el = document.createElement('div');
@@ -305,6 +340,7 @@
 
     applyChrome(name);
     view.className = 'view view-' + name;
+    stopSpeaking();
     routes[name](arg);
     document.title = (view.dataset.title ? view.dataset.title + ' · ' : '') + 'Encyclopaedia Moralis';
     if (goingBack && scrollMemory[h] != null) window.scrollTo(0, scrollMemory[h]);
@@ -536,6 +572,7 @@
       '<a class="card cta cta-wide" href="#/reads"><span class="cta-icon">📜</span><h2>' + esc(t('readsTitle')) + '</h2><p>' + esc(t('readsBlurb', { n: EM.reads.length })) + '</p></a>' +
       '</div></section>';
     bindThemeLang();
+    if (!Store.settings().tourDone) setTimeout(showTour, 400);
     var ld = $('#look-dismiss');
     if (ld) ld.addEventListener('click', function () { Store.setSetting('triedBoth', true); $('.look-banner').remove(); applyChrome('home'); });
   }
@@ -921,6 +958,56 @@
     draw();
   }
 
+  /* ---------- listen, share and sources (dictionary entries, thinkers, debates) ---------- */
+  var canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  function toolButtons() {
+    return (canSpeak ? '<button class="btn btn-ghost" id="listen" aria-pressed="false">🔊 ' + esc(t('listen')) + '</button>' : '') +
+      '<button class="btn btn-ghost" id="share-link">' + esc(t('shareLink')) + '</button>';
+  }
+  function plain(s) { return String(s || '').replace(/\*\*?|_/g, '').replace(/\s+/g, ' ').trim(); }
+  function stopSpeaking() { if (canSpeak) window.speechSynthesis.cancel(); }
+  function speak(parts, btn) {
+    var synth = window.speechSynthesis, zh = lang() === 'zh';
+    if (synth.speaking) { synth.cancel(); return; }
+    var voices = synth.getVoices(), want = zh ? /^zh(-|_)?(CN|Hans)?/i : /^en(-|_)?(GB)?/i;
+    var voice = voices.filter(function (v) { return want.test(v.lang); }).sort(function (a, b) { return (b.lang.indexOf(zh ? 'CN' : 'GB') >= 0) - (a.lang.indexOf(zh ? 'CN' : 'GB') >= 0); })[0];
+    var left = parts.filter(Boolean).length;
+    function setOn(on) { if (!btn) return; btn.setAttribute('aria-pressed', on); btn.innerHTML = (on ? '■ ' + esc(t('stopListening')) : '🔊 ' + esc(t('listen'))); }
+    parts.filter(Boolean).forEach(function (txt) {
+      var u = new SpeechSynthesisUtterance(plain(txt));
+      u.lang = zh ? 'zh-CN' : 'en-GB'; if (voice) u.voice = voice; u.rate = zh ? 0.95 : 1;
+      u.onend = u.onerror = function () { if (--left <= 0) setOn(false); };
+      synth.speak(u);
+    });
+    setOn(true);
+  }
+  function bindTools(title, parts) {
+    var lb = $('#listen');
+    if (lb) lb.addEventListener('click', function () { speak(parts(), lb); });
+    $('#share-link').addEventListener('click', function () {
+      var url = location.href;
+      if (navigator.share) { navigator.share({ title: title + ' · Encyclopaedia Moralis', url: url }).catch(function () {}); return; }
+      var done = function () { toast(t('linkCopied')); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { window.prompt(t('copyThisLink'), url); });
+      else window.prompt(t('copyThisLink'), url);
+    });
+  }
+  // "Where this comes from": free original texts by the thinkers behind an idea, and trusted references to check it in.
+  function sourcesCard(nameEn, nameZh, thinkers, withReads, cat) {
+    var q = encodeURIComponent(nameEn.replace(/\s*\(.*?\)\s*/g, ' ').trim());
+    var texts = withReads ? EM.reads.filter(function (r) { return r.k !== 'guide' && readAuthors(r).some(function (a) { return thinkers.indexOf(a) >= 0; }); })
+      .map(function (r, i) { return [r, (r.c === cat ? 0 : 1), i]; }).sort(function (x, y) { return (x[1] - y[1]) || (x[2] - y[2]); }).map(function (x) { return x[0]; }).slice(0, 3) : [];
+    var refs = [
+      ['https://plato.stanford.edu/search/searcher.py?query=' + q, t('srcSep')],
+      ['https://iep.utm.edu/?s=' + q, t('srcIep')],
+      lang() === 'zh' && nameZh ? ['https://zh.wikipedia.org/w/index.php?search=' + encodeURIComponent(nameZh.replace(/（.*?）/g, '').trim()), t('srcWikiZh')] : ['https://en.wikipedia.org/w/index.php?search=' + q, t('srcWiki')]
+    ];
+    return '<section class="card sources"><h2>' + esc(t('whereFrom')) + '</h2>' +
+      (texts.length ? '<p class="small muted">' + esc(t('srcOriginals')) + '</p><ul class="plain">' + texts.map(function (r) {
+        return '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(L(r.t)) + '</a> <span class="muted small">' + esc(readAuthors(r).map(function (a) { return phil(a) ? L(phil(a).n) : ''; }).filter(Boolean).join(', ')) + '</span></li>';
+      }).join('') + '</ul>' : '') +
+      '<p class="small muted">' + esc(t('srcCheck')) + '</p><div class="chips">' + refs.map(function (r) { return '<a class="chip" href="' + r[0] + '" target="_blank" rel="noopener">' + esc(r[1]) + ' ↗</a>'; }).join('') + '</div></section>';
+  }
   function viewConcept(id) {
     var c = concept(id);
     if (!c) { view.innerHTML = '<p class="empty">' + esc(t('notFound')) + '</p>'; return; }
@@ -940,6 +1027,7 @@
       '<div class="btn-row">' +
       '<button class="btn btn-ghost" id="bm">' + (bm ? '★ ' + esc(t('bookmarked')) : '☆ ' + esc(t('bookmark'))) + '</button>' +
       (c.ex || scen.length ? '<button class="btn btn-primary" id="practice">' + esc(t('practiceThis')) + '</button>' : '') +
+      toolButtons() +
       (m ? '<span class="muted small">' + esc(t('masteryLine', { r: m.r, w: m.w })) + (Store.isMastered(id) ? ' · ✓ ' + esc(t('mastered')) : '') + '</span>' : '') +
       '</div></div>' +
       '<div class="entry-body">' +
@@ -955,12 +1043,14 @@
       (related.length ? '<section class="card"><h2>' + esc(t('relatedIdeas')) + '</h2><div class="chips">' + related.map(function (x) { return conceptLink(x); }).join('') + '</div></section>' : '') +
       (opposed.length ? '<section class="card"><h2>' + esc(t('opposingIdeas')) + '</h2><div class="chips">' + opposed.map(function (x) { return conceptLink(x, 'chip-opp'); }).join('') + '</div></section>' : '') +
       (c.src ? '<section class="card"><h2>' + esc(t('furtherReading')) + '</h2><ul class="reading">' + c.src.map(function (s) { return '<li>' + inline(L(s)) + '</li>'; }).join('') + '</ul></section>' : '') +
+      sourcesCard(c.n[0], c.n[1], c.p || [], true, c.c) +
       '</div>' + pagerFor(id) + '</article>';
     $('#bm').addEventListener('click', function () {
       var on = Store.toggleBookmark(id);
       this.innerHTML = on ? '★ ' + esc(t('bookmarked')) : '☆ ' + esc(t('bookmark'));
       toast(t(on ? 'bookmarkAdded' : 'bookmarkRemoved'));
     });
+    bindTools(L(c.n), function () { return [L(c.n), L(c.d), c.ex ? t('example') + '. ' + L(c.ex) : '']; });
     var pr = $('#practice');
     if (pr) pr.addEventListener('click', function () {
       var ids = scen.map(function (s) { return 'sc:' + s; });
@@ -1635,7 +1725,7 @@
     view.innerHTML = '<article class="entry phil-page">' +
       '<div class="card entry-head"><div class="entry-meta"><span class="cat-tag">' + esc(L((EM.eraById[p.era] || {}).n)) + '</span></div>' +
       '<h1 class="entry-title">' + esc(L(p.n)) + '</h1><div class="sub big">' + esc(other(p.n)) + '</div>' +
-      '<div class="muted">' + esc(lifespan(p)) + ' · ' + esc(L(p.s)) + '</div></div>' +
+      '<div class="muted">' + esc(lifespan(p)) + ' · ' + esc(L(p.s)) + '</div><div class="btn-row">' + toolButtons() + '</div></div>' +
       '<div class="entry-body">' +
       '<section class="card dropcap"><h2>' + esc(t('aboutThinker')) + '</h2>' + prose(L(p.b)) + '</section>' +
       (p.w && p.w.length ? '<section class="card"><h2>' + esc(t('keyWorks')) + '</h2><ul class="works">' + p.w.map(function (w) {
@@ -1646,7 +1736,9 @@
       (guides.length ? '<section class="card"><h2>' + esc(t('readsAbout')) + '</h2><div class="read-grid">' + guides.map(function (r) { return readCard(r, true); }).join('') + '</div></section>' : '') +
       (infBy.length ? '<section class="card"><h2>' + esc(t('influencedBy')) + '</h2><div class="chips">' + infBy.map(philLink).join('') + '</div></section>' : '') +
       (infTo.length ? '<section class="card"><h2>' + esc(t('influenced')) + '</h2><div class="chips">' + infTo.map(philLink).join('') + '</div></section>' : '') +
+      sourcesCard(p.n[0], p.n[1], [id], false) +
       '</div></article>';
+    bindTools(L(p.n), function () { return [L(p.n), lifespan(p), L(p.b)]; });
   }
 
   /* --- timeline --- */
@@ -2017,7 +2109,7 @@
     view.innerHTML = '<section class="settings"><h1>' + esc(t('navSettings')) + '</h1>' +
       '<div class="card"><h3>' + esc(t('chooseLook')) + '</h3><div class="theme-pick">' + themeCard('modern') + themeCard('manuscript') + '</div>' +
       '<h3>' + esc(t('language')) + '</h3><div class="seg"><button class="seg-btn ' + (lang() === 'en' ? 'on' : '') + '" data-lang="en">English</button><button class="seg-btn ' + (lang() === 'zh' ? 'on' : '') + '" data-lang="zh">中文</button></div>' +
-      '<h3>' + esc(t('animations')) + '</h3><label class="check"><input type="checkbox" id="anim"' + (animOn() ? ' checked' : '') + '> ' + esc(t('animationsDesc')) + '</label></div>' +
+      '<h3>' + esc(t('animations')) + '</h3><label class="check"><input type="checkbox" id="anim"' + (animOn() ? ' checked' : '') + '> ' + esc(t('animationsDesc')) + '</label><div class="btn-row"><button class="btn btn-ghost" id="tour-again">' + esc(t('tourAgain')) + '</button></div></div>' +
       '<div class="card"><h3>' + esc(t('profile')) + '</h3>' +
       '<form id="rename" class="row"><input id="newname" maxlength="40" value="' + esc(p.name) + '"><button class="btn btn-ghost" type="submit">' + esc(t('rename')) + '</button></form>' +
       '<div class="btn-row"><button class="btn btn-ghost" id="logout">' + esc(t('switchUser')) + '</button></div>' +
@@ -2026,6 +2118,7 @@
       '<button class="btn btn-bad" id="delete">' + esc(t('deleteProfile')) + '</button></div></div>' +
       backupCard() + '</section>';
     bindThemeLang();
+    $('#tour-again').addEventListener('click', showTour);
     $('#anim').addEventListener('change', function (e) { Store.setSetting('animations', e.target.checked); applyTheme(); });
     $('#rename').addEventListener('submit', function (e) {
       e.preventDefault();
@@ -2056,84 +2149,149 @@
     $('#ex-search').addEventListener('submit', function (e) { e.preventDefault(); go('#/search?q=' + encodeURIComponent($('#ex-q').value.trim())); });
   }
 
-  /* ---------- Which philosopher are you? ---------- */
-  var whichState = null;
-  function whichMax() {
-    var max = {};
-    EM.whichQuiz.questions.forEach(function (q) {
-      var m = {};
-      q.o.forEach(function (o) { Object.keys(o.w).forEach(function (k) { m[k] = Math.max(m[k] || 0, o.w[k]); }); });
-      Object.keys(m).forEach(function (k) { max[k] = (max[k] || 0) + m[k]; });
-    });
-    return max;
-  }
+  /* ---------- Which philosopher are you? (the philosophical compass) ---------- */
+  var whichState = null;   // { answers: [{q, o}], cur: question index, sel: chosen option or null }
+  function whichPortrait(id) { return (EM.whichQuiz.results || {})[id] || EM.compass.blurbs[id]; }
+  function whichPct(score) { return Math.round(score * 100); }
   function viewWhich(arg) {
-    var W = EM.whichQuiz, p = Store.current();
-    if (arg === 'result') return p.which && phil(p.which.id) ? whichResult(p.which) : location.replace('#/which');
-    if (arg === 'go' && whichState) return drawWhichQ();
+    var C = EM.compass, E = EM.compassEngine, p = Store.current();
+    var saved = p.which && p.which.answers && phil(p.which.id) ? p.which : null;
+    if (arg === 'result') return saved ? whichResult(saved) : location.replace('#/which');
+    if (arg === 'go') {
+      if (!whichState) {
+        var run = p.whichRun && p.whichRun.answers ? p.whichRun : null;
+        if (!run) return location.replace('#/which');
+        whichState = { answers: run.answers.slice(), cur: -1, sel: null };
+      }
+      return drawWhichQ();
+    }
     setTitle(t('whichTitle'));
-    view.innerHTML = '<section class="which"><div class="card which-intro"><div class="eyebrow">' + esc(t('navExplore')) + '</div>' +
-      '<h1>' + esc(t('whichTitle')) + '</h1><p>' + esc(t('whichIntro', { n: W.questions.length, p: Object.keys(W.results).length })) + '</p>' +
-      '<div class="btn-row"><button class="btn btn-primary" id="which-start">' + esc(t('whichStart')) + '</button>' +
-      (p.which && phil(p.which.id) ? '<a class="btn btn-ghost" href="#/which/result">' + esc(t('whichLast', { name: L(phil(p.which.id).n) })) + '</a>' : '') + '</div>' +
-      '<p class="small muted">' + esc(t('whichNote')) + '</p></div></section>';
-    $('#which-start').addEventListener('click', function () { whichState = { i: 0, picks: [] }; go('#/which/go'); });
+    var ids = Object.keys(C.thinkers).sort(function (a, b) { return (phil(a).y[0] || 0) - (phil(b).y[0] || 0); });
+    var run = p.whichRun && p.whichRun.answers && p.whichRun.answers.length ? p.whichRun : null;
+    view.innerHTML = '<section class="which"><div class="card which-intro"><div class="eyebrow"><a href="#/explore">' + esc(t('navExplore')) + '</a></div>' +
+      '<h1>' + esc(t('whichTitle')) + '</h1><p>' + esc(t('whichIntro2', { q: C.questions.length, a: Object.keys(C.axes).length, p: ids.length })) + '</p>' +
+      '<ul class="which-how"><li>' + esc(t('whichHow1')) + '</li><li>' + esc(t('whichHow2', { n: E.MIN, q: C.questions.length })) + '</li><li>' + esc(t('whichHow3')) + '</li></ul>' +
+      '<div class="btn-row"><button class="btn btn-primary" id="which-start">' + esc(t(run ? 'whichRestart' : 'whichStart')) + '</button>' +
+      (run ? '<button class="btn btn-ghost" id="which-resume">' + esc(t('whichResume', { n: run.answers.length })) + '</button>' : '') +
+      (saved ? '<a class="btn btn-ghost" href="#/which/result">' + esc(t('whichLast', { name: L(phil(saved.id).n) })) + '</a>' : '') + '</div>' +
+      '<details class="which-all"><summary>' + esc(t('whichAll', { n: ids.length })) + '</summary><div class="which-all-list">' +
+      ids.map(function (id) { return '<a class="chip" href="#/philosopher/' + id + '">' + esc(L(phil(id).n)) + '</a>'; }).join('') + '</div>' +
+      '<p class="small muted">' + esc(t('whichAllNote')) + '</p></details>' +
+      '<p class="small muted">' + esc(t('whichNote2')) + '</p></div></section>';
+    $('#which-start').addEventListener('click', function () { whichState = { answers: [], cur: -1, sel: null }; Store.setField('whichRun', { answers: [] }); go('#/which/go'); });
+    if ($('#which-resume')) $('#which-resume').addEventListener('click', function () { whichState = { answers: run.answers.slice(), cur: -1, sel: null }; go('#/which/go'); });
+  }
+  function whichSave() { Store.setField('whichRun', { answers: whichState.answers.slice(), ts: Date.now() }); }
+  function whichFinish() {
+    var E = EM.compassEngine, st = whichState, r = E.rank(st.answers);
+    var res = { v: 2, id: r[0].id, top: r.slice(0, 5).map(function (x) { return [x.id, whichPct(x.score)]; }), answers: st.answers.slice(), ts: Date.now() };
+    Store.setField('which', res);
+    whichSave();
+    location.replace('#/which/result');
   }
   function drawWhichQ() {
-    var W = EM.whichQuiz, st = whichState, q = W.questions[st.i];
+    var C = EM.compass, E = EM.compassEngine, st = whichState;
+    if (st.cur < 0) st.cur = E.next(st.answers);
+    if (st.cur < 0) return whichFinish();
+    var q = C.questions[st.cur], n = st.answers.length, total = C.questions.length;
     setTitle(t('whichTitle'));
-    // answer order is shuffled, but stays the same for each question so going back shows the same order
-    var order = shuffle(q.o.map(function (_, i) { return i; }), seeded('which' + st.i));
+    // answers are shuffled, but always in the same order for the same question
+    var order = shuffle(q.o.map(function (_, i) { return i; }), seeded('compass' + st.cur));
+    var ready = n >= E.MIN;
     view.innerHTML = '<section class="which"><div class="card which-q">' +
-      '<div class="which-top"><span class="small muted">' + esc(t('whichProgress', { i: st.i + 1, n: W.questions.length })) + '</span>' +
-      (st.i ? '<button class="btn btn-ghost btn-sm" id="which-prev">← ' + esc(t('whichPrev')) + '</button>' : '') + '</div>' +
-      '<div class="which-bar"><i style="width:' + Math.round(100 * st.i / W.questions.length) + '%"></i></div>' +
-      '<h2>' + esc(L(q.q)) + '</h2><div class="which-opts">' + order.map(function (i) {
-        return '<button class="which-opt' + (st.picks[st.i] === i ? ' on' : '') + '" data-i="' + i + '">' + esc(L(q.o[i].t)) + '</button>';
-      }).join('') + '</div></div></section>';
+      '<div class="which-top"><span class="small muted">' + esc(t('whichCount', { i: n + 1, n: total })) + '</span>' +
+      (n ? '<button type="button" class="btn btn-ghost btn-sm" id="which-prev">← ' + esc(t('whichPrev')) + '</button>' : '') + '</div>' +
+      '<div class="which-bar"><i style="width:' + Math.round(100 * n / total) + '%"></i></div>' +
+      '<div class="small muted which-topic">' + esc(L(C.axes[q.a].n)) + '</div>' +
+      '<h2>' + esc(L(q.q)) + '</h2><div class="which-opts" role="radiogroup">' + order.map(function (i) {
+        return '<button type="button" role="radio" aria-checked="false" class="which-opt" data-i="' + i + '">' + esc(L(q.o[i].t)) + '</button>';
+      }).join('') + '</div>' +
+      '<div class="btn-row which-actions"><button type="button" class="btn btn-primary" id="which-ok" disabled>' + esc(t('whichConfirm')) + '</button>' +
+      '<button type="button" class="btn btn-ghost" id="which-skip">' + esc(t('whichNotSure')) + '</button></div>' +
+      '<p class="small muted which-status">' + esc(ready ? t('whichReady') : t('whichUntil', { n: E.MIN - n })) + '</p>' +
+      (ready ? '<div class="btn-row"><button type="button" class="btn btn-ghost" id="which-done">' + esc(t('whichSeeNow')) + '</button></div>' : '') +
+      '</div></section>';
+    // a fresh screen: nothing is chosen, and nothing keeps focus from the last tap
+    st.sel = null;
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    var ok = $('#which-ok');
     $all('.which-opt').forEach(function (b) {
       b.addEventListener('click', function () {
-        st.picks[st.i] = +b.dataset.i;
-        if (st.i + 1 < W.questions.length) { st.i++; drawWhichQ(); window.scrollTo(0, 0); return; }
-        var res = whichScore(st.picks);
-        Store.setField('which', res);
-        whichState = null;
-        location.replace('#/which/result');
+        st.sel = +b.dataset.i;
+        $all('.which-opt').forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); });
+        ok.disabled = false;
       });
     });
-    if ($('#which-prev')) $('#which-prev').addEventListener('click', function () { st.i--; drawWhichQ(); });
-  }
-  // Scores are added up; ties go to whoever reached a larger share of their best possible score.
-  function whichScore(picks) {
-    var W = EM.whichQuiz, s = {}, max = whichMax();
-    picks.forEach(function (oi, qi) { var w = W.questions[qi].o[oi].w; Object.keys(w).forEach(function (k) { s[k] = (s[k] || 0) + w[k]; }); });
-    var ranked = Object.keys(s).sort(function (a, b) { return (s[b] - s[a]) || (s[b] / max[b] - s[a] / max[a]); });
-    return { id: ranked[0], top: ranked.slice(0, 3).map(function (k) { return [k, s[k]]; }), ts: Date.now() };
+    function answer(o) {
+      st.answers.push({ q: st.cur, o: o });
+      whichSave();
+      st.cur = -1;
+      if (st.answers.length >= C.questions.length) return whichFinish();
+      drawWhichQ(); window.scrollTo(0, 0);
+    }
+    ok.addEventListener('click', function () { if (st.sel !== null) answer(st.sel); });
+    $('#which-skip').addEventListener('click', function () { answer(null); });
+    if ($('#which-prev')) $('#which-prev').addEventListener('click', function () {
+      var last = st.answers.pop(); whichSave();
+      st.cur = last.q; drawWhichQ(); window.scrollTo(0, 0);
+    });
+    if ($('#which-done')) $('#which-done').addEventListener('click', whichFinish);
   }
   function whichResult(res) {
-    var ph = phil(res.id), W = EM.whichQuiz;
+    var C = EM.compass, E = EM.compassEngine;
+    var ranked = E.rank(res.answers), top = ranked.slice(0, 5), ph = phil(top[0].id);
+    var me = E.where(res.answers), cmp = E.compare(top[0].id, res.answers), ideas = E.ideas(res.answers);
+    var answered = res.answers.filter(function (a) { return a.o !== null && a.o !== undefined; }).length;
+    var nameOf = function (id) { return L(phil(id).n); };
+    var poleText = function (a, v) { return L(v > 0 ? C.axes[a].hi : C.axes[a].lo); };
+    var axisRow = function (a) {
+      var u = me[a].v, tv = E.pos[top[0].id][a];
+      var pos = function (v) { return (50 + v * 25).toFixed(1) + '%'; };
+      return '<div class="cx-row"><div class="cx-name">' + esc(L(C.axes[a].n)) + '</div>' +
+        '<div class="cx-line"><span class="cx-lo">' + esc(L(C.axes[a].lo)) + '</span><span class="cx-hi">' + esc(L(C.axes[a].hi)) + '</span>' +
+        '<span class="cx-track">' + (tv !== undefined ? '<i class="cx-them" style="left:' + pos(tv) + '" title="' + esc(L(ph.n)) + '"></i>' : '') +
+        '<i class="cx-me" style="left:' + pos(u) + '"></i></span></div></div>';
+    };
+    var axesShown = E.axes.filter(function (a) { return me[a]; });
+    var chip = function (id, strong) { var c = concept(id); return c ? '<a class="chip' + (strong ? ' chip-strong' : '') + '" href="#/concept/' + id + '">' + esc(L(c.n)) + '</a>' : ''; };
+    var maxW = ideas.like.length ? ideas.like[0].w : 1;
+    var readsBy = (EM.reads || []).filter(function (r) { return top.slice(0, 3).some(function (x) { return x.id === r.by; }); }).slice(0, 6);
+    var debates = EM.debates.filter(function (d) { return top.slice(0, 3).some(function (x) { return d.a.p === x.id || d.b.p === x.id; }); });
     setTitle(t('whichTitle'));
-    var best = res.top[0][1] || 1;
-    var debates = EM.debates.filter(function (d) { return d.a.p === res.id || d.b.p === res.id; });
     view.innerHTML = '<section class="which"><div class="which-result">' +
       '<div class="card which-card-wrap"><canvas id="which-cv" width="1080" height="1350"></canvas>' +
       '<div class="btn-row"><button class="btn btn-primary" id="which-dl">⇩ ' + esc(t('whichDownload')) + '</button>' +
       '<button class="btn btn-ghost" id="which-share" hidden>' + esc(t('whichShare')) + '</button></div></div>' +
-      '<div class="card which-text"><div class="eyebrow">' + esc(t('whichYouAre')) + '</div>' +
-      '<h1><a href="#/philosopher/' + res.id + '">' + esc(L(ph.n)) + '</a></h1><div class="sub">' + esc([other(ph.n), lifespan(ph)].filter(Boolean).join(' · ')) + '</div>' +
-      prose(L(W.results[res.id])) +
-      '<h3>' + esc(t('whichTop')) + '</h3><div class="which-bars">' + res.top.map(function (x) {
-        var q = phil(x[0]);
-        return '<div class="which-row"><a href="#/philosopher/' + x[0] + '">' + esc(L(q.n)) + '</a><span class="which-bar"><i style="width:' + Math.round(100 * x[1] / best) + '%"></i></span></div>';
-      }).join('') + '</div>' +
-      (debates.length ? '<h3>' + esc(t('whichDebates')) + '</h3><ul class="plain">' + debates.map(function (d) { return '<li><a href="#/debate/' + d.id + '">' + esc(L(d.q)) + '</a></li>'; }).join('') + '</ul>' : '') +
-      '<div class="btn-row"><a class="btn btn-ghost" href="#/philosopher/' + res.id + '">' + esc(t('whichMeet', { name: L(ph.n) })) + '</a>' +
+      '<div class="which-text">' +
+      '<div class="card"><div class="eyebrow">' + esc(t('whichYouAre')) + '</div>' +
+      '<h1><a href="#/philosopher/' + top[0].id + '">' + esc(L(ph.n)) + '</a> <span class="which-pct">' + whichPct(top[0].score) + '%</span></h1>' +
+      '<div class="sub">' + esc([other(ph.n), lifespan(ph)].filter(Boolean).join(' · ')) + '</div>' +
+      prose(L(whichPortrait(top[0].id))) +
+      '<p class="small muted">' + esc(t('whichBasis', { n: answered, a: axesShown.length })) + '</p></div>' +
+      '<div class="card"><h3>' + esc(t('whichTop5')) + '</h3><div class="which-bars">' + top.map(function (x, i) {
+        return '<div class="which-row"><a href="#/philosopher/' + x.id + '">' + (i + 1) + '. ' + esc(nameOf(x.id)) + '</a><span class="which-bar"><i style="width:' + whichPct(x.score) + '%"></i></span><b>' + whichPct(x.score) + '%</b></div>';
+      }).join('') + '</div><p class="small muted">' + esc(t('whichPctNote')) + '</p></div>' +
+      '<div class="card"><h3>' + esc(t('whichWhy', { name: L(ph.n) })) + '</h3>' +
+      (cmp.agree.length ? '<ul class="which-why">' + cmp.agree.slice(0, 6).map(function (x) { return '<li><b>' + esc(L(C.axes[x.a].n)) + '</b> ' + esc(poleText(x.a, E.pos[top[0].id][x.a] || me[x.a].v)) + '</li>'; }).join('') + '</ul>' : '') +
+      (cmp.differ.length ? '<h4>' + esc(t('whichDiffer', { name: L(ph.n) })) + '</h4><ul class="which-why which-diff">' + cmp.differ.slice(0, 4).map(function (x) {
+        return '<li><b>' + esc(L(C.axes[x.a].n)) + '</b> ' + esc(t('whichYouThey', { you: poleText(x.a, me[x.a].v), they: poleText(x.a, E.pos[top[0].id][x.a]) })) + '</li>';
+      }).join('') + '</ul>' : '') + '</div>' +
+      '<div class="card"><h3>' + esc(t('whichStand')) + '</h3><p class="small muted"><i class="cx-me cx-key"></i> ' + esc(t('whichYou')) + ' &nbsp; <i class="cx-them cx-key"></i> ' + esc(L(ph.n)) + '</p>' +
+      '<div class="cx">' + axesShown.map(axisRow).join('') + '</div></div>' +
+      '<div class="card"><h3>' + esc(t('whichIdeas')) + '</h3><p class="small muted">' + esc(t('whichIdeasNote')) + '</p><div class="chips">' +
+      ideas.like.map(function (x) { return chip(x.id, x.w >= maxW * 0.6); }).join('') + '</div>' +
+      (ideas.challenge.length ? '<h4>' + esc(t('whichChallenge')) + '</h4><div class="chips">' + ideas.challenge.map(function (id) { return chip(id); }).join('') + '</div>' : '') + '</div>' +
+      (readsBy.length || debates.length ? '<div class="card">' +
+        (readsBy.length ? '<h3>' + esc(t('whichRead')) + '</h3><ul class="plain">' + readsBy.map(function (r) { return '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(L(r.t)) + '</a> <span class="muted small">' + esc(nameOf(r.by)) + '</span></li>'; }).join('') + '</ul>' : '') +
+        (debates.length ? '<h3>' + esc(t('whichDebates')) + '</h3><ul class="plain">' + debates.map(function (d) { return '<li><a href="#/debate/' + d.id + '">' + esc(L(d.q)) + '</a></li>'; }).join('') + '</ul>' : '') + '</div>' : '') +
+      '<div class="btn-row">' + (res.answers.length < C.questions.length ? '<button class="btn btn-primary" id="which-more">' + esc(t('whichMore', { n: C.questions.length - res.answers.length })) + '</button>' : '') +
       '<button class="btn btn-ghost" id="which-again">' + esc(t('whichAgain')) + '</button></div>' +
-      '<p class="small muted">' + esc(t('whichNote')) + '</p></div></div></section>';
+      '<p class="small muted">' + esc(t('whichNote2')) + '</p></div></div></section>';
     var cv = $('#which-cv');
-    function draw() { drawWhichCard(cv, res); }
+    var top5 = top.map(function (x) { return [x.id, whichPct(x.score)]; });
+    function draw() { drawWhichCard(cv, top5); }
     draw(); quoteFontsReady().then(draw);
-    var fname = 'my-philosopher-' + res.id + '.png';
+    var fname = 'my-philosopher-' + top[0].id + '.png';
     $('#which-dl').addEventListener('click', function () { cv.toBlob(function (b) { download(fname, b); }); });
     var sh = $('#which-share');
     try {
@@ -2145,12 +2303,13 @@
         navigator.share({ files: [new File([b], fname, { type: 'image/png' })], title: t('whichTitle'), text: t('whichShareText', { name: L(ph.n) }) }).catch(function () {});
       });
     });
-    $('#which-again').addEventListener('click', function () { whichState = { i: 0, picks: [] }; go('#/which/go'); });
+    if ($('#which-more')) $('#which-more').addEventListener('click', function () { whichState = { answers: res.answers.slice(), cur: -1, sel: null }; go('#/which/go'); });
+    $('#which-again').addEventListener('click', function () { whichState = { answers: [], cur: -1, sel: null }; Store.setField('whichRun', { answers: [] }); go('#/which/go'); });
   }
-  function drawWhichCard(cv, res) {
-    var g = cv.getContext('2d'), W = 1080, H = 1350, ms = isManuscript(), zh = lang() === 'zh', ph = phil(res.id);
-    var P = ms ? { bg1: '#f7e9c6', bg2: '#dfc48c', ink: '#3b2413', accent: '#8b2a14', gold: '#a8812c', speck: 'rgba(120,80,30,.07)' }
-      : { bg1: '#1d2030', bg2: '#0c0d14', ink: '#efe8d8', accent: '#c9a45a', gold: '#e0c27a', speck: 'rgba(255,255,255,.03)' };
+  function drawWhichCard(cv, top5) {
+    var g = cv.getContext('2d'), W = 1080, H = 1350, ms = isManuscript(), zh = lang() === 'zh', ph = phil(top5[0][0]);
+    var P = ms ? { bg1: '#f7e9c6', bg2: '#dfc48c', ink: '#3b2413', accent: '#8b2a14', gold: '#a8812c', speck: 'rgba(120,80,30,.07)', bar: 'rgba(59,36,19,.12)' }
+      : { bg1: '#1d2030', bg2: '#0c0d14', ink: '#efe8d8', accent: '#c9a45a', gold: '#e0c27a', speck: 'rgba(255,255,255,.03)', bar: 'rgba(255,255,255,.1)' };
     g.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
     var grd = g.createRadialGradient(W / 2, H / 2, 100, W / 2, H / 2, 900);
     grd.addColorStop(0, P.bg1); grd.addColorStop(1, P.bg2);
@@ -2161,29 +2320,30 @@
     drawBorder(g, ms ? 'illuminated' : 'vine', W, H, P);
     var serif = zh ? '"Noto Serif SC"' : (ms ? '"IM Fell English"' : 'Inter');
     g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-    // measure first, then centre the whole block between the top ornament and the footer line
-    var name = L(ph.n), size = 112, nameFont;
+    var name = L(ph.n), size = 104, nameFont;
     for (; size > 50; size -= 4) { nameFont = (ms ? (zh ? '700 ' : '') : '700 ') + size + 'px ' + (ms && !zh ? '"UnifrakturMaguntia"' : serif); g.font = nameFont; if (g.measureText(name).width <= 780) break; }
-    var text = L(EM.whichQuiz.results[res.id]), lines, lh, fs = 42;
-    for (; fs >= 26; fs -= 2) { g.font = fs + 'px ' + serif; lines = wrapText(g, text, 760); lh = fs * 1.45; if (lines.length * lh <= 460) break; }
-    var second = res.top[1] && phil(res.top[1][0]);
-    var blockH = 50 + size + 70 + 60 + lines.length * lh + (second ? 90 : 0);
-    var y = 190 + (1100 - 190 - blockH) / 2;
+    var y = 250;
     g.fillStyle = P.accent; g.font = (ms || zh ? '' : '600 ') + '40px ' + serif;
-    g.fillText(t('whichYouAre'), W / 2, y + 40);
-    y += 50 + size;
+    g.fillText(t('whichYouAre'), W / 2, y);
+    y += 30 + size;
     g.fillStyle = P.ink; g.font = nameFont; g.fillText(name, W / 2, y);
-    g.globalAlpha = .75; g.font = (ms && !zh ? 'italic ' : '') + '34px ' + serif; g.fillText(lifespan(ph), W / 2, y + 58); g.globalAlpha = 1;
-    y += 100;
+    g.globalAlpha = .75; g.font = (ms && !zh ? 'italic ' : '') + '34px ' + serif; g.fillText(lifespan(ph) + ' · ' + top5[0][1] + '%', W / 2, y + 58); g.globalAlpha = 1;
+    y += 110;
     g.strokeStyle = P.gold; g.lineWidth = 2; g.beginPath(); g.moveTo(W / 2 - 120, y); g.lineTo(W / 2 + 120, y); g.stroke();
-    y += 30;
-    g.fillStyle = P.ink; g.font = fs + 'px ' + serif;
-    lines.forEach(function (ln, k) { g.fillText(ln, W / 2, y + k * lh + fs); });
-    y += lines.length * lh;
-    if (second) {
-      g.fillStyle = P.accent; g.font = (ms && !zh ? 'italic ' : '') + '32px ' + serif;
-      g.fillText(t('whichRunnerUp', { name: L(second.n) }), W / 2, y + 80);
-    }
+    y += 70;
+    g.fillStyle = P.accent; g.font = (ms && !zh ? 'italic ' : '') + '34px ' + serif; g.fillText(t('whichTop5'), W / 2, y);
+    y += 40;
+    // five rows: name on the left, bar, percentage on the right
+    top5.forEach(function (x, k) {
+      var ry = y + k * 92, nm = (k + 1) + '. ' + L(phil(x[0]).n);
+      g.textAlign = 'left'; g.fillStyle = P.ink; g.font = (k === 0 && !ms ? '600 ' : '') + '36px ' + serif;
+      var fs = 36; while (g.measureText(nm).width > 760 && fs > 24) { fs -= 2; g.font = fs + 'px ' + serif; }
+      g.fillText(nm, 160, ry + 40);
+      g.textAlign = 'right'; g.font = '34px ' + serif; g.fillText(x[1] + '%', 920, ry + 40);
+      g.fillStyle = P.bar; g.fillRect(160, ry + 56, 760, 10);
+      g.fillStyle = k === 0 ? P.accent : P.gold; g.fillRect(160, ry + 56, 760 * x[1] / 100, 10);
+    });
+    g.textAlign = 'center';
     g.fillStyle = P.ink; g.globalAlpha = .7; g.font = (ms ? '' : '500 ') + '28px ' + (zh ? '"Noto Serif SC"' : (ms ? '"IM Fell English SC", "IM Fell English"' : 'Inter'));
     g.fillText('Encyclopaedia Moralis · ' + t('whichTitle'), W / 2, 1140); g.globalAlpha = 1;
     g.textAlign = 'left';
@@ -2216,7 +2376,7 @@
         (s.quote ? '<blockquote class="quote"><p>“' + esc(L(s.quote.t)) + '”</p><cite>' + esc(L(s.quote.w)) + '</cite></blockquote>' : '') + '</div>';
     }
     view.innerHTML = '<article class="debate"><div class="eyebrow"><a href="#/debates">' + esc(t('debatesTitle')) + '</a> · ' + catTag(d.c) + '</div>' +
-      '<h1>' + esc(L(d.q)) + '</h1>' + prose(L(d.intro)) +
+      '<h1>' + esc(L(d.q)) + '</h1><div class="btn-row">' + toolButtons() + '</div>' + prose(L(d.intro)) +
       '<div class="debate-sides">' + side(d.a, 'a') + '<div class="debate-vs" aria-hidden="true">' + esc(t('versus')) + '</div>' + side(d.b, 'b') + '</div>' +
       '<div class="card debate-vote"><h3>' + esc(t('debateWho')) + '</h3><div class="seg wrap">' +
       [['a', L(phil(d.a.p).n)], ['b', L(phil(d.b.p).n)], ['n', t('debateUnsure')]].map(function (o) {
@@ -2233,6 +2393,10 @@
         $('.side-a').classList.toggle('chosen', b.dataset.vote === 'a');
         $('.side-b').classList.toggle('chosen', b.dataset.vote === 'b');
       });
+    });
+    bindTools(L(d.q), function () {
+      var sideText = function (x) { return L(phil(x.p).n) + '. ' + L(x.stance) + ' ' + x.points.map(function (pt) { return L(pt); }).join(' '); };
+      return [L(d.q), L(d.intro), sideText(d.a), sideText(d.b)];
     });
   }
 

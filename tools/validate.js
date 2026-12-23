@@ -75,19 +75,33 @@ Object.entries(EM.optionLinks || {}).forEach(([sid, links]) => {
 });
 EM.scenarios.forEach(s => { if (EM.optionLinks && !EM.optionLinks[s.id]) problems.push(`option links: scenario ${s.id} has none (add it to data/option-links.js)`); });
 Object.keys(EM.philosophers).forEach(id => { if (!onTree[id]) problems.push(`tree: ${id} is on no branch (add it to data/tree.js)`); });
-// "Which philosopher are you?": every answer scores known thinkers, and every thinker who can win has a result text
+// "Which philosopher are you?": positions, questions, ideas and portraits all line up
 const pair = (x) => Array.isArray(x) && x[0] && x[1];
-if (EM.whichQuiz) {
-  const scored = new Set();
-  EM.whichQuiz.questions.forEach((q, i) => {
+if (EM.compass) {
+  const C = EM.compass, axes = Object.keys(C.axes), port = Object.assign({}, (EM.whichQuiz || {}).results, C.blurbs);
+  axes.forEach(a => {
+    const x = C.axes[a];
+    ['n', 'lo', 'hi'].forEach(f => { if (!pair(x[f])) problems.push(`which quiz: axis ${a} missing ${f}`); });
+    [...x.kLo, ...x.kHi].forEach(k => { if (!EM.byId[k]) problems.push(`which quiz: axis ${a} idea ${k} unknown`); });
+    if (!C.questions.some(q => q.a === a)) problems.push(`which quiz: no question for axis ${a}`);
+  });
+  Object.entries(C.thinkers).forEach(([id, s]) => {
+    if (!EM.philosophers[id]) problems.push(`which quiz: unknown thinker ${id}`);
+    if (!pair(port[id])) problems.push(`which quiz: no portrait for ${id}`);
+    s.trim().split(/\s+/).forEach(t => { const v = Number(t.slice(1)); if (!axes.includes(t[0]) || !(v >= -2 && v <= 2)) problems.push(`which quiz: ${id} bad position ${t}`); });
+    if (s.trim().split(/\s+/).length < 4) problems.push(`which quiz: ${id} has too few positions to match on`);
+  });
+  Object.keys(port).forEach(id => { if (!C.thinkers[id]) problems.push(`which quiz: portrait for ${id}, who is not in the quiz`); });
+  C.questions.forEach((q, i) => {
+    if (!axes.includes(q.a)) problems.push(`which quiz: question ${i} unknown axis ${q.a}`);
     if (!pair(q.q)) problems.push(`which quiz: question ${i} missing a language`);
+    if (q.o.length !== 4) problems.push(`which quiz: question ${i} should have 4 answers`);
     q.o.forEach((o, j) => {
-      if (!pair(o.t)) problems.push(`which quiz: question ${i} option ${j} missing a language`);
-      Object.keys(o.w).forEach(p => { scored.add(p); if (!EM.philosophers[p]) problems.push(`which quiz: unknown thinker ${p}`); });
+      if (!pair(o.t)) problems.push(`which quiz: question ${i} answer ${j} missing a language`);
+      if (!(o.v >= -2 && o.v <= 2)) problems.push(`which quiz: question ${i} answer ${j} bad value`);
+      (o.k || []).forEach(k => { if (!EM.byId[k]) problems.push(`which quiz: question ${i} idea ${k} unknown`); });
     });
   });
-  scored.forEach(p => { if (!pair(EM.whichQuiz.results[p])) problems.push(`which quiz: no result text for ${p}`); });
-  Object.keys(EM.whichQuiz.results).forEach(p => { if (!scored.has(p)) problems.push(`which quiz: result for ${p} can never win`); });
 }
 // great debates
 const debateIds = new Set();
@@ -119,6 +133,6 @@ const unused = Object.keys(EM.philosophers).filter(p => !usedThinkers.has(p));
 console.log('Concepts:', EM.concepts.length, byCat);
 console.log('Thinkers:', Object.keys(EM.philosophers).length, '| not linked to any concept:', unused.join(', ') || 'none');
 console.log('Scenarios:', EM.scenarios.length);
-console.log('Reads:', (EM.reads || []).length, '| Debates:', (EM.debates || []).length, '| Paths:', (EM.paths || []).length, '| Which-philosopher questions:', EM.whichQuiz ? EM.whichQuiz.questions.length : 0);
+console.log('Reads:', (EM.reads || []).length, '| Debates:', (EM.debates || []).length, '| Paths:', (EM.paths || []).length, '| Which-philosopher questions:', EM.compass ? EM.compass.questions.length : 0, '| thinkers:', EM.compass ? Object.keys(EM.compass.thinkers).length : 0);
 console.log(problems.length ? problems.join('\n') : 'No problems found.');
 process.exitCode = problems.length ? 1 : 0;

@@ -586,14 +586,19 @@ body.logged-out #btn-search { display: none; }
 .which-bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .3s; }
 .which-opts { display: grid; gap: .6rem; }
 .which-opt { text-align: left; font: inherit; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: .85rem 1rem; cursor: pointer; line-height: 1.4; }
-.which-opt:hover, .which-opt.on { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.which-opt.on { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface-2)); color: var(--heading); }
+.which-opt { -webkit-tap-highlight-color: transparent; }
+.which-opt:focus { outline: none; }
+.which-opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (hover: hover) { .which-opt:hover { border-color: var(--accent); } }
 .which-result { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.2rem; align-items: start; }
 .which-card-wrap { padding: .6rem; position: sticky; top: 80px; }
 .which-card-wrap canvas { width: 100%; height: auto; display: block; border-radius: 6px; }
 .which-card-wrap .btn-row { justify-content: center; margin-top: .6rem; }
 .which-text h1 { margin: .2rem 0 0; }
 .which-text h1 a { color: inherit; text-decoration: none; }
-.which-row { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: .8rem; align-items: center; }
+.which-row { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) 3rem; gap: .8rem; align-items: center; }
+.which-row b { text-align: right; font-variant-numeric: tabular-nums; }
 .which-row .which-bar { margin: .3rem 0; }
 .btn-sm { padding: .3rem .7rem; font-size: .85rem; }
 ul.plain { padding-left: 1.1rem; }
@@ -649,6 +654,45 @@ ul.plain { padding-left: 1.1rem; }
   .debate-vs { justify-self: center; }
 }
 @media (max-width: 600px) {
-  .which-row { grid-template-columns: minmax(0, 8rem) minmax(0, 1fr); }
+  .which-row { grid-template-columns: minmax(0, 8rem) minmax(0, 1fr) 2.6rem; }
   .search-box .btn { padding-left: .8rem; padding-right: .8rem; }
 }
+
+/* Which philosopher are you? (compass) */
+.which-how { margin: .4rem 0 1rem; padding-left: 1.2rem; }
+.which-how li { margin: .25rem 0; }
+.which-all { margin-top: 1rem; }
+.which-all summary { cursor: pointer; color: var(--accent); }
+.which-all-list { display: flex; flex-wrap: wrap; gap: .4rem; margin: .7rem 0 .4rem; }
+.which-topic { text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; margin-bottom: .2rem; }
+.which-q h2 { margin-top: .2rem; }
+.which-actions { margin-top: 1rem; }
+.which-actions .btn[disabled] { opacity: .45; cursor: default; }
+.which-status { margin: .7rem 0 0; }
+.which-text { display: grid; gap: 1rem; min-width: 0; }
+.which-text .card { margin: 0; }
+.which-pct { font-size: .6em; color: var(--accent); font-weight: 600; white-space: nowrap; }
+.which-why { padding-left: 1.1rem; margin: .4rem 0; }
+.which-why li { margin: .3rem 0; }
+.which-diff li b, .which-why li b { margin-right: .25rem; }
+.chip-strong { border-color: var(--accent); font-weight: 600; }
+.cx { display: grid; gap: .9rem; }
+.cx-row { min-width: 0; }
+.cx-name { font-weight: 600; font-size: .92rem; margin-bottom: .15rem; }
+.cx-line { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: .6rem; font-size: .78rem; color: var(--muted); }
+.cx-hi { text-align: right; }
+.cx-track { grid-column: 1 / -1; position: relative; height: 6px; border-radius: 99px; background: var(--surface-2); margin: .45rem .5rem .2rem; }
+.cx-track i, .cx-key { position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; transform: translate(-50%, -50%); }
+.cx-key { position: relative; display: inline-block; top: 2px; transform: none; vertical-align: baseline; }
+.cx-me { background: var(--accent); box-shadow: 0 0 0 2px var(--surface); z-index: 2; }
+.cx-them { background: transparent; border: 2px solid var(--text); z-index: 1; }
+
+/* Welcome tour */
+.tour { max-width: 460px; text-align: center; }
+.tour-icon { font-size: 2.6rem; line-height: 1; margin: .2rem 0 .6rem; }
+.tour h2 { margin: .3rem 0 .5rem; }
+.tour-links { justify-content: center; margin: .8rem 0; }
+.tour-dots { display: flex; justify-content: center; gap: .4rem; margin: .6rem 0 .2rem; }
+.tour-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--border); }
+.tour-dots i.on { background: var(--accent); }
+.tour-btns { justify-content: center; flex-wrap: wrap; }
