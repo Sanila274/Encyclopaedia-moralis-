@@ -82,7 +82,7 @@ EM.compass = {
     leibniz: 'C2 D2 F2 G2 K2 O2 Q2 X2 Y1',
     peirce: 'D-1 G1 L1 Q1 X2 Y1',
     moore: 'A1 D1 G-1 Q-1 X-1 Y2',
-    russell: 'D-1 G-1 I-1 J1 L2 M-1 N2 U2 V-2 X-1 Y-1',
+    russell: 'D-1 G-1 I-1 J1 L2 M-1 N2 U2 V-2 Y-1',
     plotinus: 'F2 G2 K2 L2 N-2 V2 X2',
     rawls: 'A-1 I-1 J2 L1 M0 N1 P1 Q1',
     singer: 'A2 B-1 G-2 J2 L1 M-1 N1 P2 W2'
