@@ -674,6 +674,10 @@ ul.plain { padding-left: 1.1rem; }
 .which-pct { font-size: .6em; color: var(--accent); font-weight: 600; white-space: nowrap; }
 .which-why { padding-left: 1.1rem; margin: .4rem 0; }
 .which-why li { margin: .3rem 0; }
+.which-tile { padding: .7rem 0; border-top: 1px solid var(--line, rgba(127,127,127,.25)); min-width: 0; overflow-wrap: anywhere; }
+.which-tile:first-of-type { border-top: 0; }
+.which-tile-name { font-weight: 600; font-size: 1.05rem; }
+.which-tile .which-why { margin: .3rem 0 .4rem; }
 .which-diff li b, .which-why li b { margin-right: .25rem; }
 .chip-strong { border-color: var(--accent); font-weight: 600; }
 .cx { display: grid; gap: .9rem; }

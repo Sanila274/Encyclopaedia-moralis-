@@ -2243,7 +2243,7 @@
     var me = E.where(res.answers), cmp = E.compare(top[0].id, res.answers), ideas = E.ideas(res.answers);
     var answered = res.answers.filter(function (a) { return a.o !== null && a.o !== undefined; }).length;
     var nameOf = function (id) { return L(phil(id).n); };
-    var poleText = function (a, v) { return L(v > 0 ? C.axes[a].hi : C.axes[a].lo); };
+    var poleText = function (a, v) { return Math.abs(v) < 0.5 ? t('whichMiddle', { axis: L(C.axes[a].n) }) : L(v > 0 ? C.axes[a].hi : C.axes[a].lo); };
     var axisRow = function (a) {
       var u = me[a].v, tv = E.pos[top[0].id][a];
       var pos = function (v) { return (50 + v * 25).toFixed(1) + '%'; };
@@ -2257,6 +2257,23 @@
     var maxW = ideas.like.length ? ideas.like[0].w : 1;
     var readsBy = (EM.reads || []).filter(function (r) { return top.slice(0, 3).some(function (x) { return x.id === r.by; }); }).slice(0, 6);
     var debates = EM.debates.filter(function (d) { return top.slice(0, 3).some(function (x) { return d.a.p === x.id || d.b.p === x.id; }); });
+    // Two linked groups: thinkers close to you (after the top match) and thinkers far from you.
+    var kin = ranked.slice(1, 5);
+    var opp = E.opposites(res.answers, 4, 4).filter(function (x) { return !kin.some(function (k) { return k.id === x.id; }) && x.id !== top[0].id; });
+    var readOf = function (id) {
+      var rs = (EM.reads || []).filter(function (r) { return readAuthors(r).length === 1 && readAuthors(r)[0] === id; });
+      return rs.filter(function (r) { return r.k !== 'guide'; })[0] || rs[0] || null;
+    };
+    var thinkerTile = function (id, near) {
+      var c = E.compare(id, res.answers), p = phil(id), r = readOf(id);
+      var lines = near
+        ? c.agree.slice(0, 2).map(function (x) { return '<li>' + esc(poleText(x.a, E.pos[id][x.a])) + '</li>'; })
+        : c.differ.slice(0, 2).map(function (x) { return '<li>' + esc(t('whichYouThey', { you: poleText(x.a, me[x.a].v), they: poleText(x.a, E.pos[id][x.a]) })) + '</li>'; });
+      return '<div class="which-tile"><a class="which-tile-name" href="#/philosopher/' + id + '">' + esc(L(p.n)) + '</a> <span class="small muted">' + esc(lifespan(p)) + '</span>' +
+        (lines.length ? '<ul class="which-why' + (near ? '' : ' which-diff') + '">' + lines.join('') + '</ul>' : '') +
+        '<div class="small">' + (r ? esc(t(r.k === 'guide' ? 'whichGuideRead' : (near ? 'whichKinRead' : 'whichOppRead'))) + ' <a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.k === 'guide' ? (r.src || L(r.t)) : L(r.t)) + '</a> · ' : '') +
+        '<a href="#/philosopher/' + id + '">' + esc(t('whichSeeThinker')) + '</a></div></div>';
+    };
     setTitle(t('whichTitle'));
     view.innerHTML = '<section class="which"><div class="which-result">' +
       '<div class="card which-card-wrap"><canvas id="which-cv" width="1080" height="1350"></canvas>' +
@@ -2281,6 +2298,10 @@
       '<div class="card"><h3>' + esc(t('whichIdeas')) + '</h3><p class="small muted">' + esc(t('whichIdeasNote')) + '</p><div class="chips">' +
       ideas.like.map(function (x) { return chip(x.id, x.w >= maxW * 0.6); }).join('') + '</div>' +
       (ideas.challenge.length ? '<h4>' + esc(t('whichChallenge')) + '</h4><div class="chips">' + ideas.challenge.map(function (id) { return chip(id); }).join('') + '</div>' : '') + '</div>' +
+      '<div class="card which-kin"><h3>' + esc(t('whichKin')) + '</h3><p class="small muted">' + esc(t('whichKinNote')) + '</p>' +
+        kin.map(function (x) { return thinkerTile(x.id, true); }).join('') + '</div>' +
+      (opp.length ? '<div class="card which-opp"><h3>' + esc(t('whichOpp')) + '</h3><p class="small muted">' + esc(t('whichOppNote')) + '</p>' +
+        opp.map(function (x) { return thinkerTile(x.id, false); }).join('') + '</div>' : '') +
       (readsBy.length || debates.length ? '<div class="card">' +
         (readsBy.length ? '<h3>' + esc(t('whichRead')) + '</h3><ul class="plain">' + readsBy.map(function (r) { return '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(L(r.t)) + '</a> <span class="muted small">' + esc(nameOf(r.by)) + '</span></li>'; }).join('') + '</ul>' : '') +
         (debates.length ? '<h3>' + esc(t('whichDebates')) + '</h3><ul class="plain">' + debates.map(function (d) { return '<li><a href="#/debate/' + d.id + '">' + esc(L(d.q)) + '</a></li>'; }).join('') + '</ul>' : '') + '</div>' : '') +

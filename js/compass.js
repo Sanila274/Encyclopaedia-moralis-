@@ -98,5 +98,16 @@
     differ.sort(function (x, y) { return y.d - x.d; });
     return { agree: agree, differ: differ };
   }
-  EM.compassEngine = { axes: AXES, pos: POS, where: where, rank: rank, next: next, ideas: ideas, compare: compare, MIN: 10 };
+  // Thinkers whose documented views are furthest from the user's, on at least `min` shared issues.
+  function opposites(answers, n, min) {
+    var me = where(answers), out = [];
+    Object.keys(POS).forEach(function (id) {
+      var p = POS[id], sh = 0, d = 0;
+      Object.keys(me).forEach(function (a) { if (p[a] !== undefined) { sh++; d += Math.abs(me[a].v - p[a]); } });
+      if (sh >= (min || 4)) out.push({ id: id, d: d / sh, n: sh });
+    });
+    out.sort(function (x, y) { return (y.d - x.d) || (y.n - x.n); });
+    return out.slice(0, n || 4);
+  }
+  EM.compassEngine = { axes: AXES, pos: POS, where: where, rank: rank, next: next, ideas: ideas, compare: compare, opposites: opposites, MIN: 10 };
 })(window.EM);

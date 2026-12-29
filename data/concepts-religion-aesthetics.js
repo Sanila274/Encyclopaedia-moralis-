@@ -33,7 +33,7 @@ EM.addPhilosophers({
     b: ['English philosopher of religion who developed the “soul-making” (Irenaean) theodicy, on which the world is a place where free beings grow morally through struggle, and who argued for religious pluralism.',
       '英国宗教哲学家，发展了“灵魂塑造”（爱任纽式）神义论，认为世界是自由存在者通过磨难在道德上成长的场所；他还为宗教多元论辩护。'],
     w: [['Evil and the God of Love', '恶与爱的上帝', 1966], ['An Interpretation of Religion', '宗教之解释', 1989]], inf: ['kant'] },
-  plantinga: { n: ['Alvin Plantinga', '阿尔文·普兰丁格'], y: [1932, null], s: ['Analytic philosophy of religion; reformed epistemology', '分析宗教哲学；改革宗认识论'],
+  plantinga: { n: ['Alvin Plantinga', '阿尔文·普兰丁格'], y: [1932, 2026], s: ['Analytic philosophy of religion; reformed epistemology', '分析宗教哲学；改革宗认识论'],
     b: ['American philosopher who gave the best-known modern reply to the logical problem of evil, the free will defence, and argued that belief in God can be “properly basic”, rational without being inferred from evidence.',
       '美国哲学家，对“恶的逻辑问题”提出了现代最著名的回应：自由意志辩护；他还主张对上帝的信念可以是“恰当基本的”，即不必从证据推出也是理性的。'],
     w: [['God, Freedom, and Evil', '上帝、自由与恶', 1974], ['Warranted Christian Belief', '有保证的基督教信念', 2000]], inf: ['reid', 'aquinas'] },

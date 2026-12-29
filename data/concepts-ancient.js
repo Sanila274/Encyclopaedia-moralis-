@@ -186,7 +186,7 @@ EM.addConcepts('ancient', [
     ex: ['A man terrified of dying is asked whether he was troubled by the millions of years before he was born. He admits he wasn’t, and wonders why the years after his death should be any different.',
       '一个极度恐惧死亡的人被问到，他是否为自己出生前的数百万年感到困扰。他承认没有，于是开始思考：为什么自己死后的岁月会有什么不同？'],
     p: ['epicurus', 'lucretius'], r: ['epicureanism', 'memento-mori'],
-    q: { en: 'Death is nothing to us; for that which has been dissolved into its elements experiences no sensations, and that which has no sensation is nothing to us.', zh: '死亡对我们来说什么也不是；因为已经分解为元素的东西没有感觉，而没有感觉的东西对我们来说什么也不是。', by: 'epicurus', w: ['Principal Doctrines 2', '《主要学说》第二条'] } },
+    q: { en: 'Death is nothing to us; for the body, when it has been resolved into its elements, has no feeling, and that which has no feeling is nothing to us.', zh: '死亡对我们来说什么也不是；因为身体一旦分解为元素，就没有感觉，而没有感觉的东西对我们来说什么也不是。', by: 'epicurus', w: ['Principal Doctrines 2 (trans. R. D. Hicks)', '《主要学说》第二条（希克斯英译）'] } },
   { id: 'epoche', l: 2, n: ['Epoché (suspension of judgement)', '悬置判断'],
     d: ['The Pyrrhonian sceptics’ practice: for every argument there is an equally strong counter-argument (isostheneia), so they suspend judgement about how things really are, and live by appearances, custom and nature, which brings tranquillity.',
       '皮浪派怀疑论者的修习：每一个论证都有一个同样有力的反论证（等效性），因此他们对事物的真实本性悬置判断，依照现象、习俗和自然生活，由此获得宁静。'],
