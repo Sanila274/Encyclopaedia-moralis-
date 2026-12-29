@@ -240,8 +240,10 @@
   function hintFor(conceptIds, philIds, catId, answerName, noLetter) {
     var parts = [];
     var c = cat(catId);
-    parts.push([t('hintCategory', { x: c.n[0] }), EM.strings.zh.hintCategory.replace('{x}', c.n[1])]);
     var ps = (philIds || []).map(phil).filter(Boolean);
+    // The category can be named after the answer itself (Existentialism, for example). Then only the thinkers are shown.
+    var tells = answerName && ps.length && [0, 1].some(function (i) { return c.n[i].toLowerCase().indexOf(answerName[i].toLowerCase()) >= 0; });
+    if (!tells) parts.push([t('hintCategory', { x: c.n[0] }), EM.strings.zh.hintCategory.replace('{x}', c.n[1])]);
     var nameEn = (answerName && answerName[0] || '').toLowerCase();
     var shown = ps.filter(function (p) {
       var last = p.n[0].split(' ').pop().toLowerCase().replace(/[’']s$/, '');
