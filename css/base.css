@@ -654,7 +654,8 @@ ul.plain { padding-left: 1.1rem; }
   .debate-vs { justify-self: center; }
 }
 @media (max-width: 600px) {
-  .which-row { grid-template-columns: minmax(0, 8rem) minmax(0, 1fr) 2.6rem; }
+  .which-row { grid-template-columns: minmax(0, 1fr) auto; gap: 0 .8rem; }
+  .which-row .which-bar { grid-row: 2; grid-column: 1 / -1; margin: .15rem 0 .55rem; }
   .search-box .btn { padding-left: .8rem; padding-right: .8rem; }
 }
 
@@ -684,6 +685,8 @@ ul.plain { padding-left: 1.1rem; }
 .wq { color: var(--muted); font-size: .88rem; }
 .wa b { font-weight: 600; }
 .which-close { font-weight: 600; }
+.which-text h4 { margin: 1.1rem 0 .5rem; }
+.which-bars + p { margin-top: .7rem; }
 .which-text details .cx { margin-top: .7rem; }
 .chip-strong { border-color: var(--accent); font-weight: 600; }
 .cx { display: grid; gap: .9rem; }

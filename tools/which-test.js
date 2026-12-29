@@ -4,7 +4,8 @@
 //    and otherwise answer like an ordinary visitor. Their thinker should come first, or at least in the top five.
 // 3. Realistic people, described by the kind of person they are and not by any thinker's answers.
 // 4. Ordinary visitors and people who click at random: nobody comes up far too often, and nobody is out of reach.
-// Run: node tools/which-test.js   (about half a minute; add a thinker's id to see only that thinker)
+// Run: node tools/which-test.js          everything (about a minute)
+//      node tools/which-test.js peirce   only this thinker (a few seconds)
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const { Worker, isMainThread, workerData, parentPort } = require('worker_threads');
 const root = path.join(__dirname, '..');
@@ -46,12 +47,12 @@ function take(answers, n, answer) {   // go on with the questionnaire until n qu
   return answers;
 }
 const place = (answers, id) => E.rank(answers).findIndex(r => r.id === id) + 1;
-const STOPS = [10, 20, 30, 99];
+const STOPS = [10, 20, 30, 99], RUNS = 100;
 
 // Realistic people. "J1bc" = question J1, answer b or c. Everything not listed gets "Not sure".
 const PEOPLE = [
   ['committed utilitarian', 'A1ab A2ab B1d B2d C1c D1bc E1c E2cd G1cd G2d H1be I2cd J1ab J2a K1c L1a L2ab M1c M2c N1ab N2ab P1a P2ab Q1b R2ab U1ab U2a V1c V2cd W1a W2ab Z1ab Z2a S1b PU1b', 'singer bentham mill'],
-  ['believer who trusts reason', 'A1cd B1ab C1a C2a D1a D2a E1ab F1a F2a G1a G2ab I3b K1a K2a L1a L2a M1b O1b Q1a Q2a R1a T1abd V1a V2ab X3c X4ab Y1b Y2d Y3a Z1d Z2cd S1cd PU1ac', 'descartes leibniz avicenna'],
+  ['believer who trusts reason', 'A1cd B1ab C1a C2a D1a D2a E1ab F1a F2a G1a G2ab I3b K1a K2a L1a L2a M1b O1b Q1a Q2a R1a T1abd V1a V2ab X3c X4ab Y1b Y2d Y3a Z1d Z2cd S1cd PU1ac', 'descartes leibniz avicenna plato'],
   ['idealist who builds systems', 'C1ab C2a D1a G1b K1a K2a L1ab M1b N1a O1b Q1a Q2a R1c R2c X1ab X2a X3ab X4ab Y1b Y2d Y3ab CO1ab AR1c S1cd I3b', 'hegel leibniz plato'],
   ['pessimist', 'C1b D1c E1d E2d G1cd G2d H1cd H2cd K1d K2d L1cd N1de N2d O1d O2d R2a T1c V1c W1a W2ab X1ab X3ab Y1d Z2b CO1d AR1b S1cd PU1bd', 'schopenhauer'],
   ['existentialist', 'D1c E1a E2a F1cd G1cd G2d I1d J1ab K1c K2c L2d M1cd M2cd N1a N2a O1bc R1d R2d T2c U1a U2a V1c V2d Z1c Z2c CO1bc S1cd AR1c FO1ab', 'sartre beauvoir'],
@@ -103,11 +104,11 @@ if (!isMainThread) {
     parentPort.postMessage(PEOPLE.filter((_, i) => i % of === share).map(([name, views, expect]) => {
       const want = {}; views.split(' ').forEach(t => { const m = /^([A-Z]+\d+)([a-e]+)$/.exec(t); if (!m || at[m[1]] === undefined || [...m[2]].some(l => !Q[at[m[1]]].o['abcde'.indexOf(l)])) throw new Error(`${name}: ${t}`); want[at[m[1]]] = m[2]; });
       const good = expect.split(' '), seen = {}; let f1 = 0, f3 = 0;
-      for (let r = 0; r < 40; r++) {
+      for (let r = 0; r < RUNS; r++) {
         const top = E.rank(take([], 30, q => want[q] ? 'abcde'.indexOf(want[q][Math.floor(rnd() * want[q].length)]) : null)).slice(0, 3).map(x => x.id);
         if (good.includes(top[0])) f1++; if (top.some(x => good.includes(x))) f3++; top.forEach(x => { seen[x] = (seen[x] || 0) + 1; });
       }
-      return [name, good.join(', '), f1 / 40, f3 / 40, Object.entries(seen).sort((a, b) => b[1] - a[1]).slice(0, 4).map(x => x[0]).join(', ')];
+      return [name, good.join(', '), f1 / RUNS, f3 / RUNS, Object.entries(seen).sort((a, b) => b[1] - a[1]).slice(0, 4).map(x => x[0]).join(', ')];
     }));
   } else {
     const N = 500, first = {}, five = {}, click = {}, byKind = {}, pct = [];

@@ -83,7 +83,7 @@ EM.compass = {
     nietzsche: 'C1c D1c E1d E2d F1d F2c G1d* G2d I1c J1c K1c K2d L1c L2c M1d* M2c N1d O1a* O2a* P2b Q1c R1c R2c U1d U2d V1d V2d Y1d Y2a* FO1a I3b X4d Y3d* Z1c Z2e* S1c AR1b PU1d CO1d', // The Gay Science, Zarathustra, Beyond Good and Evil, On the Genealogy of Morality, Twilight of the Idols
     kropotkin: 'C1c E2d G1d G2d H1a* H2a* I1d* I2d J1a J2a* M1c M2c N1a N2a O1b P2a T1e U1a U2a X2d FO1b I3d* Z1c Z2c S1a PU1d CO1b', // Mutual Aid, The Conquest of Bread, Modern Science and Anarchism
     james: 'A1b B2a C1c D1c E1b* F1d F2c G1b K1c L1c L2d* N2b O1b Q1c* V1b V2b X2b Y2b Y3c* Z1c Z2c S1c CO1c', // Principles of Psychology, The Will to Believe, Varieties, Pragmatism
-    dewey: 'A1b B1b C1c D1c D2b F2c G1d G2d H1e I1d I2c J1a J2b K1c L1b L2b M1c M2b N1a N2b O1b Q1c R1b R2c* T1e U1a U2a V1c V2d X2c I3e* X4c Y3c* Z1c Z2c S1b* AR1b* PU1c CO1a', // Human Nature and Conduct, The Public and Its Problems, A Common Faith, Art as Experience
+    dewey: 'A1b B1b C1c D1c D2b F2c G1d G2d H1e I1d I2c J1a J2b K1c L1b L2b M1c M2b N1a N2b O1b Q1c R1b R2c* T1e U1a U2a V1c V2d X2c I3e* X4c Y3c* Z1c Z2c S1b* AR1b* PU1c CO1a FO1b', // Human Nature and Conduct, The Public and Its Problems, Liberalism and Social Action, A Common Faith, Art as Experience
     gandhi: 'A1d* A2d B1a B2b D1c F1a F2a G1a H1a H2b I1d I2c J1b J2a* K1a K2a L1a M1b M2b N1a N2a* O1b P1c P2b U1b U2c V1a W1a Y2b W2a* FO1d* I3d X4b Z1d Z2d AR1d PU1c CO1b', // Hind Swaraj, Autobiography, articles in Young India and Harijan
     wittgenstein: 'D1b D2b* F1d G1b K2b L2d M1b N1e Q1d* Q2d* R2b V1d V2c S1d* AR1c', // Tractatus, Philosophical Investigations, On Certainty, Culture and Value
     sartre: 'A2c B1c D2a E1a* E2a* F1d G1d G2d H1e I1d J1a K1c* L2d M1c M2c N1a N2a O1c R1d* R2d* T2c* U1a V1c V2d FO1a I3e Z1c Z2c AR1c CO1b', // Being and Nothingness, Existentialism Is a Humanism, What Is Literature?
@@ -92,7 +92,7 @@ EM.compass = {
     arendt: 'E1b I1d I2c L1b L2a N1a* N2b O1b P2c Q1c R1c R2d T1b* T2a* Y2b FO1c* I3e* Y3a Z1c Z2e S1d AR1a CO1b', // The Human Condition, Eichmann in Jerusalem, On Violence, Between Past and Future
     leibniz: 'C1a* C2a* D1a E1c F1a F2a G1a G2a K1a K2b L1a L2a N1a O1a* O2b P2a Q1a Q2a* V1a X1a* X2a X3b Y1b Y2b I3b X4b Z2c S1b PU1a', // Discourse on Metaphysics, New Essays, Theodicy, Monadology
     berkeley: 'A1d A2d B1c C1d C2d* D1b E1b F1a F2a G1a G2b* I1a I2b K1a K2a L1a P2b V1a V2a X1a* X2a X3a* Y1a* Y2d X4d', // Principles of Human Knowledge, Three Dialogues, Passive Obedience
-    peirce: 'C1c D1c* D2b* E1b G1b G2b L1c L2c M1b Q1a V1b X2a* Y1b Y2c X4b Y3e* PU1c CO1a', // The Fixation of Belief, How to Make Our Ideas Clear, The Law of Mind, later essays
+    peirce: 'C1c D1c* D2b* E1b G1b G2b K1a L1c L2c M1b N1e Q1a V1b X2a* Y1b Y2c X4b Y3e* PU1c CO1a', // The Fixation of Belief, How to Make Our Ideas Clear, The Law of Mind, Collected Papers 1.615-621, later essays
     moore: 'A1c B1c D1b D2b* E1c G1c G2d M1b N1c* Q1b Q2d X1c X3c Y1a* Y2c X4b Y3a Z1c S1c* AR1a* PU1a', // Principia Ethica, A Defence of Common Sense, Proof of an External World
     russell: 'A1b B2a C1c D1c D2c F1d F2c G1c* G2d H1e I1c I2d* J1a J2b K1d* K2c L1b L2b M1c M2c N1a N2a* O1b O2a P2a Q1b* U1b U2a V1d V2d W1b X2b Y1c Y2c FO1b I3c X4b Y3a Z1d Z2c S1c* PU1c CO1c', // The Problems of Philosophy, Roads to Freedom, What I Believe, On Education, Autobiography
     plotinus: 'B1a C1a C2a D1a F1a F2a G1a* G2a K1a K2a L1a L2a N1e* N2d V1a V2a X1a* X2a Y1e* Y2d W2a X4a* Z1d Z2d AR1c CO1d', // Enneads; Porphyry's Life of Plotinus
