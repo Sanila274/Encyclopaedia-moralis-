@@ -1,10 +1,8 @@
 /* Encyclopaedia Moralis service worker: lets the app open offline once it has been visited.
    On install it reads index.html and caches every stylesheet and script it lists, so new data
    files are picked up automatically. Pages are served from the cache at once and refreshed
-   in the background (stale-while-revalidate). When a new version (a new CACHE name) has been
-   stored, the open page offers a Refresh button (see updateBar in js/app.js). */
+   in the background (stale-while-revalidate), so a new version appears on the next visit. */
 var CACHE = 'em-v14';
-var FONTS = 'em-fonts';   // the web fonts do not change with the site, so they are kept from version to version
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (cache) {
@@ -19,6 +17,10 @@ self.addEventListener('install', function (e) {
   }).then(function () { return self.skipWaiting(); }));
 });
 
+// The web fonts do not change with the site, so they are kept from version to version.
+var FONTS = 'em-fonts';
+
+// Once a new CACHE name is active, pages that are open offer a Refresh button (see updateBar in js/app.js).
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
     return Promise.all(keys.filter(function (k) { return k !== CACHE && k !== FONTS; }).map(function (k) { return caches.delete(k); }));
