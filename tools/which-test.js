@@ -72,6 +72,7 @@ const personas = [
   ['Stoic', 'A-1 B2 C1 D1 E-1 G1 H1 I1 K2 L2 M1 N2 O1 P2 V-1 X-1', ['marcus-aurelius']],
   ['anarchist who trusts cooperation', 'G-2 H2 I-2 J2 M-1 N2 P1', ['kropotkin']],
   ['common-sense analyst', 'A1 D1 G-1 Q-1 X-1 Y2', ['moore', 'wittgenstein', 'russell']],
+  ['empiricist idealist', 'C-2 D1 F2 G2 V2 X2 Y2', ['berkeley']],
   ['contemplative idealist', 'F2 G2 K2 L2 N-2 O1 V2 X2', ['plotinus', 'plato', 'avicenna']],
   ['Nietzschean', 'E-1 F-2 G-2 J-2 K-2 L-1 M-2 O2 P-2 R-1 V-2 Y-2', ['nietzsche']],
   ['pragmatist', 'D-1 G0 L1 M-1 N2 O1 Q-1 X-1 Y1', ['dewey', 'james', 'peirce']],

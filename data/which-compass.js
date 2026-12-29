@@ -1,6 +1,6 @@
 /* "Which philosopher are you?": the philosophical compass.
-   Each answer places you on one of 22 real philosophical questions ("axes"), from -2 to +2.
-   Religious leaders, clergy, monks, saints and theologians are not among the possible matches.
+   Each answer places you on one of 24 real philosophical questions ("axes"), from -2 to +2.
+   Religious leaders, clergy, monks, saints and theologians are not among the possible matches, with one exception sanila approved: Berkeley (a bishop), as the classic idealist.
    Each thinker has a position on the axes where their documented views are clear; where a thinker
    has no clear view, the axis is left out for them, so they are never matched on a guess.
    Your match with a thinker is how close you are on the axes you both have, averaged.
@@ -80,6 +80,7 @@ EM.compass = {
     camus: 'A-1 D-1 G-2 I-1 K-2 M-1 N1 O-1 P1 Q-1 R1 V-2',
     arendt: 'E1 I-1 L1 N2 R-1 T2',
     leibniz: 'C2 D2 F2 G2 K2 O2 Q2 X2 Y1',
+    berkeley: 'C-2 D1 F2 G2 I2 V2 X2 Y2',
     peirce: 'D-1 G1 L1 Q1 X2 Y1',
     moore: 'A1 D1 G-1 Q-1 X-1 Y2',
     russell: 'D-1 G-1 I-1 J1 L2 M-1 N2 U2 V-2 Y-1',
@@ -457,6 +458,7 @@ EM.compass = {
     wollstonecraft: ['You believe reason belongs to everyone, and that women and men deserve the same education and the same rights. Like Mary Wollstonecraft, you want people to be judged by their minds and character.', '你相信理性属于每一个人，女性和男性应当享有同样的教育和同样的权利。和玛丽·沃斯通克拉夫特一样，你希望人们以心智和品格被评判。'],
     hegel: ['You see history as the story of freedom slowly coming to know itself, and you want to grasp how everything fits into one developing whole. Like Hegel, you think the truth is the whole.', '你把历史看作自由逐渐认识自身的故事，你想把握一切如何融入一个不断发展的整体。和黑格尔一样，你认为真理是整体。'],
     schopenhauer: ['You see how restless and endless our wanting is, and you find relief in art, music and compassion. Like Schopenhauer, you think compassion for all living things is the basis of morality.', '你看到我们的欲求是多么不安、无穷无尽，你在艺术、音乐和同情中找到解脱。和叔本华一样，你认为对一切生灵的同情是道德的基础。'],
+    berkeley: ['You think that to be is to be perceived: the things around you are real, but they are ideas, kept in being by minds and in the end by God. Like George Berkeley, you trust experience and common sense, and see no need for an unseen “matter” behind them.', '你认为存在就是被感知：你周围的事物是真实的，但它们是观念，由心灵、并最终由神维持其存在。和乔治·贝克莱一样，你相信经验和常识，认为在它们背后不需要一种看不见的“物质”。'],
     leibniz: ['You believe everything has a reason, that reality is made of countless simple, mind-like units, and that this is the best of all possible worlds. Like Leibniz, you want to bring logic, science and God into one harmonious picture.', '你相信凡事皆有理由，实在由无数单纯的、类似心灵的单元构成，而这个世界是一切可能世界中最好的。和莱布尼茨一样，你想把逻辑、科学和神融入一幅和谐的图景。'],
     peirce: ['You think we find the truth by inquiring together and correcting our mistakes, never by being certain. Like Charles Sanders Peirce, you suspect that matter itself may be a kind of mind that has settled into habits.', '你认为我们是通过共同探究、纠正错误来找到真理的，而不是靠确定无疑。和查尔斯·桑德斯·皮尔士一样，你猜想物质本身也许是一种已经固化为习惯的心灵。'],
     moore: ['You trust common sense: you know you have hands, and no clever argument will talk you out of it. Like G. E. Moore, you prefer careful, plain analysis, and you value friendship and beauty above all.', '你相信常识：你知道自己有手，没有任何巧妙的论证能让你放弃这一点。和G. E. 摩尔一样，你喜欢细致而朴实的分析，并把友谊和美看得高于一切。'],
