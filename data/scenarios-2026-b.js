@@ -196,7 +196,7 @@ EM.addScenarios([
     q: ['Which environmental ethic is the forester voicing?', '这位林务员表达的是哪种环境伦理？'],
     o: [['Aldo Leopold’s land ethic', '奥尔多·利奥波德的大地伦理'], ['Speciesism', '物种歧视'], ['The tragedy of the commons', '公地悲剧'], ['The precautionary principle', '预防原则']],
     a: 0,
-    x: ['**Aldo Leopold**, a forester and ecologist, set out the **land ethic** in *A Sand County Almanac* (1949): it “changes the role of Homo sapiens from conqueror of the land-community to plain member and citizen of it”, and “a thing is right when it tends to preserve the integrity, stability, and beauty of the biotic community. It is wrong when it tends otherwise.” It values whole ecosystems, not just individual creatures, and is often seen as a forerunner of Arne Naess’s **deep ecology**. Branch: applied ethics (environmental ethics).',
+    x: ['**Aldo Leopold**, a forester and ecologist, set out the **land ethic** in *A Sand County Almanac* (1949): it “changes the role of Homo sapiens from conqueror of the land-community to plain member and citizen of it”, and “a thing is right when it tends to preserve the integrity, stability, and beauty of the biotic community. It is wrong when it tends otherwise.” It values whole ecosystems, not just individual creatures, and is often seen as a forerunner of Arne Næss’s **deep ecology**. Branch: applied ethics (environmental ethics).',
         '林务员与生态学家**奥尔多·利奥波德**在《沙乡年鉴》（1949年）中提出了**大地伦理**：它“把智人从大地共同体的征服者变成其中普通的成员与公民”，并且“当一件事倾向于保持生物共同体的完整、稳定与美丽时，它就是正确的；反之就是错误的”。它珍视整个生态系统，而不只是个体生物，常被视为阿恩·奈斯的**深层生态学**的先声。分支：应用伦理学（环境伦理）。'] },
 
   { id: 'compare-charities', k: ['effective-altruism', 'drowning-child'], c: 'applied', l: 1, p: ['singer'],

@@ -76,7 +76,7 @@ EM.addConcepts('continental', [
 
 EM.addConcepts('existentialism', [
   { id: 'absurd-hero', l: 2, n: ['The absurd hero', '荒诞英雄'],
-    d: ['Camus’s figure of the person who faces the absurd with full awareness and lives on without hope of final meaning, but with revolt, freedom and passion. Sisyphus is the model: “The struggle itself towards the heights is enough to fill a man’s heart.”',
+    d: ['Camus’s figure of the person who faces the absurd with full awareness and lives on without hope of final meaning, but with revolt, freedom and passion. Sisyphus is the model: “The struggle itself toward the heights is enough to fill a man’s heart.”',
       '加缪笔下的形象：完全清醒地面对荒诞，不抱有终极意义的希望，却怀着反抗、自由和激情继续生活的人。西西弗是其典范：“向着高处的挣扎本身就足以充实人的心灵。”'],
     ex: ['A volunteer knows the beach will be covered in plastic again by next week, and keeps coming every Saturday to clean it, smiling.',
       '一名志愿者知道下周海滩又会被塑料覆盖，却每周六都来清理，脸上带着微笑。'],

@@ -163,7 +163,7 @@ EM.addConcepts('language', [
 
 EM.addConcepts('science', [
   { id: 'reductionism', l: 2, n: ['Reductionism', '还原论'],
-    d: ['The view that the things and laws of one science can be explained entirely in terms of a more basic one: biology in terms of chemistry, chemistry in terms of physics. Ernest Nagel gave a classic model (1961); critics point to multiple realizability and emergence.',
+    d: ['The view that the things and laws of one science can be explained entirely in terms of a more basic one: biology in terms of chemistry, chemistry in terms of physics. Ernest Nagel gave a classic model (1961); critics point to multiple realisability and emergence.',
       '一种观点：一门科学的对象和定律可以完全用一门更基础的科学来解释：生物学用化学解释，化学用物理学解释。欧内斯特·内格尔提出了经典模型（1961年）；批评者则指出多重可实现性和涌现现象。'],
     ex: ['Could a complete physics, in principle, explain why a stock market crashed?',
       '一门完备的物理学，原则上能解释股市为什么崩盘吗？'],

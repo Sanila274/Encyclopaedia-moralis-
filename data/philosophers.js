@@ -215,7 +215,7 @@ EM.addPhilosophers({
   kant: { n: ['Immanuel Kant', '伊曼努尔·康德'], y: [1724, 1804], s: ['German idealism (transcendental idealism)', '德国古典哲学（先验唯心论）'],
     b: ['Prussian philosopher from Königsberg who reconciled rationalism and empiricism by arguing that the mind structures experience. In ethics he grounded morality in the categorical imperative and the dignity of rational beings.',
       '来自柯尼斯堡的普鲁士哲学家。他主张心灵塑造了经验，从而调和了理性主义与经验主义。在伦理学中，他以定言命令和理性存在者的尊严为道德奠基。'],
-    w: [['Critique of Pure Reason', '纯粹理性批判', 1781], ['Groundwork of the Metaphysics of Morals', '道德形而上学奠基', 1785], ['Critique of Practical Reason', '实践理性批判', 1788], ['Critique of Judgment', '判断力批判', 1790], ['What Is Enlightenment?', '答复这个问题：什么是启蒙？', 1784], ['Perpetual Peace', '永久和平论', 1795]],
+    w: [['Critique of Pure Reason', '纯粹理性批判', 1781], ['Groundwork of the Metaphysics of Morals', '道德形而上学奠基', 1785], ['Critique of Practical Reason', '实践理性批判', 1788], ['Critique of Judgement', '判断力批判', 1790], ['What Is Enlightenment?', '答复这个问题：什么是启蒙？', 1784], ['Perpetual Peace', '永久和平论', 1795]],
     inf: ['hume', 'leibniz', 'rousseau'] },
   burke: { n: ['Edmund Burke', '埃德蒙·伯克'], y: [1729, 1797], s: ['Conservatism', '保守主义'],
     b: ['Irish-born statesman, often called the father of modern conservatism, who criticised the French Revolution and defended gradual reform and inherited institutions. He also wrote an early theory of the sublime.',

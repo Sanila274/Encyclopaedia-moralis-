@@ -20,7 +20,7 @@ EM.addPhilosophers({
     b: ['African American sociologist, historian and activist, the first Black American to earn a Harvard PhD and a founder of the NAACP. In The Souls of Black Folk he described the “double consciousness” of Black Americans.',
       '非裔美国社会学家、历史学家和社会活动家，第一位获得哈佛博士学位的美国黑人，也是全国有色人种协进会的创始人之一。他在《黑人的灵魂》中描述了美国黑人的“双重意识”。'],
     w: [['The Souls of Black Folk', '《黑人的灵魂》', 1903], ['Black Reconstruction in America', '《美国的黑人重建》', 1935]], inf: ['james', 'hegel'] },
-  nishida: { n: ['Kitarō Nishida', '西田几多郎'], y: [1870, 1945], s: ['Kyoto School', '京都学派'],
+  nishida: { n: ['Nishida Kitarō', '西田几多郎'], y: [1870, 1945], s: ['Kyoto School', '京都学派'],
     b: ['Japanese philosopher, founder of the Kyoto School, who joined Zen Buddhist insight with Western philosophy. He began from “pure experience”, before the split into subject and object, and later wrote of the “place of absolute nothingness”.',
       '日本哲学家，京都学派的创始人，将禅宗的洞见与西方哲学结合起来。他从主客未分之前的“纯粹经验”出发，后来提出了“绝对无的场所”。'],
     w: [['An Inquiry into the Good', '《善的研究》', 1911]], inf: ['james', 'huineng'] },
