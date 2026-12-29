@@ -403,6 +403,62 @@ check('dictionary: letters, filters, search', async (ok, problems) => {
   await ctx.close();
 });
 
+// "Which philosopher are you?", answered the way one thinker would: that thinker has to come out on top.
+const thinks = id => Object.fromEntries(EM.compass.thinkers[id].match(/[A-Z]+\d+[a-e]/g).map(x => [x.slice(0, -1), 'abcde'.indexOf(x.slice(-1))]));   // question id -> answer
+[['phone', PHONE, 'manuscript', 'en', 'hume'], ['computer', COMPUTER, 'modern', 'zh', 'mencius']].forEach(([device, size, theme, lang, who]) => {
+  check('philosopher quiz: ' + device, async (ok, problems) => {
+    const l = lang === 'zh' ? 1 : 0, says = thinks(who), Q = EM.compass.questions;
+    const ctx = await open(size, saved({ theme, lang }));
+    const page = await start(ctx, '#/which', problems);
+    await page.click('#which-start'); await page.waitForSelector('.which-q');
+    const answer = async () => {
+      const asked = await page.locator('.which-q h2').innerText(), q = Q.find(x => x.q[l] === asked.trim()), o = q ? says[q.id] : undefined;
+      ok(q, 'unknown question: ' + asked);
+      ok(await page.locator('.which-opt.on').count() === 0 && await page.locator('#which-ok').isDisabled(), 'an answer is already chosen when question ' + (q && q.id) + ' opens');
+      if (o === undefined) return page.click('#which-skip');
+      await page.click('.which-opt[data-i="' + o + '"]');
+      ok(await page.locator('.which-q h2').innerText() === asked, 'question ' + q.id + ' is gone before it is confirmed');
+      await page.click('#which-ok');
+    };
+    for (let i = 0; i < 24; i++) await answer();
+    await page.click('#which-done'); await page.waitForSelector('.which-result');
+    for (const more of await page.locator('.which-result details > summary').all()) await more.click();
+    const r = await page.evaluate(() => ({ name: document.querySelector('.which-text h1').innerText, text: document.getElementById('view').innerText, w: document.documentElement.scrollWidth, sw: innerWidth }));
+    ok(r.name.includes(EM.philosophers[who].n[l]), 'the answers of ' + who + ' lead to ' + r.name);
+    ok(r.w <= r.sw, 'the result is wider than the screen (' + r.w + ' > ' + r.sw + ')');
+    ok(!/undefined|NaN|\[object|\{[a-z]\}/.test(r.text), 'the result shows a programming word');
+    if (lang === 'en') ok(!/[\u3400-\u9fff]/.test(r.text), 'the result shows Chinese in English mode');
+    const first = await profile(page), pct = first.which.top.map(x => x[1]);
+    ok(pct.length === 5 && pct.every((x, i) => !i || x <= pct[i - 1]) && pct[0] <= 100, 'the five percentages are odd: ' + pct);
+    // answering more goes on from there, also after closing the site
+    await page.click('.which-more >> nth=0'); await page.waitForSelector('.which-q'); await answer();
+    await page.reload(); await page.waitForSelector('#view > *'); await visit(page, '#/which'); await page.click('#which-resume'); await page.waitForSelector('.which-q');
+    ok((await profile(page)).whichRun.answers.length === first.which.answers.length + 1, 'going on does not keep the earlier answers');
+    await ctx.close();
+  });
+});
+
+check('philosopher quiz: “Not sure” to everything', async (ok, problems) => {
+  const n = EM.compass.questions.length, ctx = await open(PHONE, saved({}, { whichRun: { answers: EM.compass.questions.slice(0, n - 1).map((q, i) => ({ q: i, o: null })), ts: now } }));
+  const page = await start(ctx, '#/which', problems);
+  await page.click('#which-resume'); await page.click('#which-skip'); await page.waitForSelector('#which-back');
+  await page.click('#which-back'); await page.waitForSelector('.which-opt');
+  ok((await profile(page)).whichRun.answers.length === 0, 'the skipped questions do not come back');
+  await ctx.close();
+});
+
+check('philosopher quiz: results saved by older versions', async (ok, problems) => {
+  const says = thinks('epicurus'), old = EM.compass.questions.slice(0, 49).map((q, i) => ({ q: i, o: says[q.id] === undefined || says[q.id] > 3 ? null : says[q.id] }));
+  for (const which of [{ v: 2, id: 'dewey', top: [['dewey', 88], ['mill', 87], ['hume', 80], ['kant', 70], ['marx', 66]], answers: old, ts: now }, { id: 'kant', score: 9, ts: now }]) {
+    const ctx = await open(PHONE, saved({}, { which })), page = await start(ctx, '#/which/result', problems);
+    const p = await profile(page);
+    if (which.v) ok(p.which.id === 'epicurus' && await page.locator('.which-text h1').innerText().then(x => x.includes('Epicurus')), 'an old result is not worked out again: ' + p.which.id);
+    else ok(await page.locator('.which-intro').count() === 1, 'a result without answers does not lead back to the start');
+    await visit(page, '#/home'); ok(!/undefined|NaN/.test(await page.locator('#view').innerText()), 'the home page shows a programming word');
+    await ctx.close();
+  }
+});
+
 check('update notice', async (ok, problems) => {
   const ctx = await open(PHONE, saved(), { serviceWorkers: 'allow' });
   const page = await start(ctx, '#/concept/golden-mean', problems);
