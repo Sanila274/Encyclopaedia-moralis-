@@ -7,7 +7,7 @@ EM.addScenarios([
     q: ['Which value does the teacher put first?', '这位老师把哪种价值放在首位？'],
     o: [['Confucian filial piety (xiao) and family loyalty', '儒家的孝与家庭忠诚'], ['Mohist impartial care for all', '墨家对所有人一视同仁的兼爱'], ['Legalist obedience to the law above all', '法家把服从法律置于一切之上'], ['Daoist non-action', '道家的无为']],
     a: 0,
-    x: ['This is *Analects* 13.18. The Duke of She praises a son who reported his father; **Confucius** answers that “the father conceals for the son, the son conceals for the father; uprightness is found in this” (父为子隐，子为父隐，直在其中矣). The *Analects* calls **filial piety** (*xiao*) the root of humaneness (1.2); on this view, a state built on destroying family bonds would not be a good one. Legalists such as Han Fei later attacked exactly this view, holding that the law must come first. The passage is still debated in China today. Branch: Chinese philosophy.',
+    x: ['This is *Analects* 13.18. The Duke of She praises a son who reported his father; **Confucius** answers that “the father conceals for the son, the son conceals for the father; uprightness is found in this”. The *Analects* calls **filial piety** (*xiao*) the root of humaneness (1.2); on this view, a state built on destroying family bonds would not be a good one. Legalists such as Han Fei later attacked exactly this view, holding that the law must come first. The passage is still debated in China today. Branch: Chinese philosophy.',
         '这是《论语·子路》第十八章。叶公称赞一个告发父亲的儿子；**孔子**回答说：“父为子隐，子为父隐，直在其中矣。”《论语》称**孝**为仁之本（《学而》第二章）；按照这种看法，一个建立在破坏家庭纽带之上的国家不会是好国家。后来的韩非等法家正是攻击这种观点，主张法律必须放在首位。这段话至今在中国仍有争论。分支：中国哲学。'] },
 
   { id: 'king-and-ox', k: ['four-sprouts', 'ren'], c: 'eastern', l: 2, p: ['mencius'],
@@ -16,7 +16,7 @@ EM.addScenarios([
     q: ['Which thinker is the philosopher, and what is his idea?', '这位哲学家是谁，他的观点是什么？'],
     o: [['Mencius: the innate sprout of compassion, to be extended', '孟子：天生的恻隐之端，需要推而广之'], ['Xunzi: human nature is bad and needs correction', '荀子：人性本恶，需要矫正'], ['Han Fei: rule by rewards and punishments', '韩非：以赏罚治国'], ['Zhuangzi: the usefulness of the useless', '庄子：无用之用']],
     a: 0,
-    x: ['This is *Mencius* 1A7, his conversation with King Xuan of Qi. **Mencius** uses the king’s pity for the ox to show that he already has the heart of compassion, one of the **four sprouts** of goodness. The task is to “extend” (推) it: “treat the aged of your own family as aged, and extend this to the aged of others”. Benevolent government, Mencius argues, is not beyond the king’s power; he simply has not done it. Branch: Chinese philosophy.',
+    x: ['This is *Mencius* 1A7, his conversation with King Xuan of Qi. **Mencius** uses the king’s pity for the ox to show that he already has the heart of compassion, one of the **four sprouts** of goodness. The task is to “extend” it: “treat the aged of your own family as aged, and extend this to the aged of others”. Benevolent government, Mencius argues, is not beyond the king’s power; he simply has not done it. Branch: Chinese philosophy.',
         '这是《孟子·梁惠王上》第七章，孟子与齐宣王的对话。**孟子**以国王对牛的怜悯，说明他本已具有恻隐之心，即善之**四端**之一。关键在于“推”：“老吾老，以及人之老”。孟子论证说，仁政并不在国王能力之外，他只是没有去做而已。分支：中国哲学。'] },
 
   { id: 'bodhi-verses', k: ['sudden-enlightenment', 'emptiness'], c: 'eastern', l: 3, p: ['huineng'],
@@ -25,7 +25,7 @@ EM.addScenarios([
     q: ['Which teacher and which teaching does the second verse represent?', '第二首偈子代表了哪位祖师和哪种教义？'],
     o: [['Huineng and sudden enlightenment', '慧能与顿悟'], ['Nagarjuna and the two truths', '龙树与二谛'], ['Mozi and universal love', '墨子与兼爱'], ['Shankara and Brahman as the only reality', '商羯罗与梵是唯一的实在']],
     a: 0,
-    x: ['The story is told in the *Platform Sutra*. The head monk Shenxiu’s verse suggests gradual cultivation; **Huineng**’s reply, which won him the robe of the Fifth Patriarch, expresses **sudden enlightenment**: our original nature is already pure, so awakening is seeing this directly, not polishing away dust step by step. The line “originally there is not a single thing” (本来无一物) reflects the teaching of **emptiness**. In the oldest surviving version, from Dunhuang, the verse says instead that “Buddha-nature is always pure”. Historians note that the sutra was shaped by Huineng’s followers, so the story may be partly legendary. Branch: Chinese Buddhism (Chan/Zen).',
+    x: ['The story is told in the *Platform Sutra*. The head monk Shenxiu’s verse suggests gradual cultivation; **Huineng**’s reply, which won him the robe of the Fifth Patriarch, expresses **sudden enlightenment**: our original nature is already pure, so awakening is seeing this directly, not polishing away dust step by step. The line “originally there is not a single thing” reflects the teaching of **emptiness**. In the oldest surviving version, from Dunhuang, the verse says instead that “Buddha-nature is always pure”. Historians note that the sutra was shaped by Huineng’s followers, so the story may be partly legendary. Branch: Chinese Buddhism (Chan/Zen).',
         '这个故事记载于《六祖坛经》。首座神秀的偈子主张渐修；**慧能**的回应使他得到了五祖的衣钵，它表达了**顿悟**：我们的本性本来清净，所以觉悟就是直接见到这一点，而不是一步步拂去尘埃。“本来无一物”一句体现了**空**的教义。现存最早的敦煌本中没有这一句，写的是“佛性常清净”。历史学家指出，《坛经》经过了慧能门人的加工，所以这个故事可能部分带有传说色彩。分支：中国佛教（禅宗）。'] },
 
   { id: 'rainbow-real', k: ['two-truths', 'emptiness', 'dependent-origination'], c: 'eastern', l: 3, p: ['nagarjuna'],
@@ -43,7 +43,7 @@ EM.addScenarios([
     q: ['Which Japanese philosopher made this kind of experience the starting point of philosophy?', '哪位日本哲学家把这种经验当作哲学的起点？'],
     o: [['Nishida Kitarō: pure experience', '西田几多郎：纯粹经验'], ['Huineng: sudden enlightenment', '慧能：顿悟'], ['Descartes: the cogito', '笛卡尔：我思'], ['Heidegger: being-towards-death', '海德格尔：向死而在']],
     a: 0,
-    x: ['In *An Inquiry into the Good* (1911), **Nishida Kitarō**, founder of the Kyoto School, began with **pure experience** (純粋経験): experience “just as it is”, before any split into subject and object. He gave the example of a musician absorbed in a well-practised piece. Thinking, which divides the world into knower and known, comes afterwards. Nishida drew on William James and on Zen practice, and later developed the idea of “absolute nothingness”. Branch: Japanese philosophy.',
+    x: ['In *An Inquiry into the Good* (1911), **Nishida Kitarō**, founder of the Kyoto School, began with **pure experience** (*junsui keiken*): experience “just as it is”, before any split into subject and object. He gave the example of a musician absorbed in a well-practised piece. Thinking, which divides the world into knower and known, comes afterwards. Nishida drew on William James and on Zen practice, and later developed the idea of “absolute nothingness”. Branch: Japanese philosophy.',
         '在《善的研究》（1911年）中，京都学派的创始人**西田几多郎**以**纯粹经验**为起点：即“如其所是”的经验，先于任何主客之分。他举了一位音乐家全神贯注于一首练熟的曲子的例子。把世界划分为认识者与被认识者的思维是后来才有的。西田借鉴了威廉·詹姆斯和禅修，后来又发展出“绝对无”的观念。分支：日本哲学。'] },
 
   { id: 'warrior-duty', k: ['nishkama-karma'], c: 'eastern', l: 2, p: [],

@@ -43,7 +43,7 @@ New files need a `<script>` line in `index.html`. Then check everything with:
 node tools/validate.js
 ```
 
-It reports unknown thinkers or cross-links, missing translations, wrong answer indexes, examples that give away their own answer, duplicate titles, pairs linked as both related and opposed, and Chinese names or terms in the quiz that differ from the dictionary.
+It reports unknown thinkers or cross-links, missing translations, wrong answer indexes, examples that give away their own answer, duplicate titles, pairs linked as both related and opposed, Chinese characters in English text, and Chinese names or terms in the quiz that differ from the dictionary.
 
 ## Logo
 

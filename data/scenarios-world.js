@@ -7,7 +7,7 @@ EM.addScenarios([
     q: ['Who is the teacher, and what is the principle called?', '这位老师是谁？这条原则叫什么？'],
     o: [['Confucius; shu (reciprocity), a negative form of the golden rule', '孔子；恕，黄金法则的否定形式'], ['Laozi; wu wei', '老子；无为'], ['Mozi; universal love', '墨子；兼爱'], ['Han Feizi; the two handles', '韩非子；二柄']],
     a: 0,
-    x: ['This is *Analects* 15.24, where Zigong asks **Confucius** for one word to practise all one’s life: “其恕乎！己所不欲，勿施于人。” **Shu** (reciprocity, empathetic consideration) works together with *zhong* (loyalty, doing one’s best) as the thread of Confucius’s way, and both express **ren** (humaneness). It is often compared with the **golden rule** found in many traditions. Branch: Eastern philosophy (Confucianism).',
+    x: ['This is *Analects* 15.24, where Zigong asks **Confucius** for one word to practise all one’s life, and he answers *shu*. **Shu** (reciprocity, empathetic consideration) works together with *zhong* (loyalty, doing one’s best) as the thread of Confucius’s way, and both express **ren** (humaneness). It is often compared with the **golden rule** found in many traditions. Branch: Eastern philosophy (Confucianism).',
         '这是《论语·卫灵公》（15.24）：子贡问孔子：“有一言而可以终身行之者乎？”子曰：“其恕乎！己所不欲，勿施于人。”**恕**与“忠”一起构成孔子之道的一以贯之，二者都体现了**仁**。它常与许多传统中都有的**黄金法则**相比较。分支：东方哲学（儒家）。'] },
 
   { id: 'rectify-names', k: ['rectification-of-names'], c: 'eastern', l: 2, p: ['confucius'],
@@ -25,7 +25,7 @@ EM.addScenarios([
     q: ['Which philosopher made this argument, and who disagreed?', '是哪位哲学家提出了这个论证？谁不同意？'],
     o: [['Mencius; Xunzi replied that human nature is bad and goodness is acquired', '孟子；荀子回应说人性是恶的，善是后天习得的'], ['Laozi; Confucius disagreed', '老子；孔子不同意'], ['Han Feizi; Mozi disagreed', '韩非子；墨子不同意'], ['Zhuangzi; Mencius disagreed', '庄子；孟子不同意']],
     a: 0,
-    x: ['In *Mencius* 2A6, **Mencius** argues that everyone has a heart of compassion, the first of the **four sprouts** (compassion, shame, deference, and approving/disapproving), which grow into the virtues of humaneness, righteousness, propriety and wisdom if cultivated. **Xunzi** countered: “Human nature is bad; its goodness is the result of deliberate effort” (人之性恶，其善者伪也), so ritual and teachers are needed. Branch: Eastern philosophy (Confucianism).',
+    x: ['In *Mencius* 2A6, **Mencius** argues that everyone has a heart of compassion, the first of the **four sprouts** (compassion, shame, deference, and approving/disapproving), which grow into the virtues of humaneness, righteousness, propriety and wisdom if cultivated. **Xunzi** countered: “Human nature is bad; its goodness is the result of deliberate effort”, so ritual and teachers are needed. Branch: Eastern philosophy (Confucianism).',
         '在《孟子·公孙丑上》中，**孟子**论证说，人皆有恻隐之心，它是**四端**（恻隐、羞恶、辞让、是非）之首，若加以扩充，就会成长为仁、义、礼、智四德。**荀子**反驳说：“人之性恶，其善者伪也”，因此需要礼义和师法。分支：东方哲学（儒家）。'] },
 
   { id: 'mozi-universal', k: ['jian-ai', 'fei-gong'], c: 'eastern', l: 2, p: ['mozi', 'mencius'],
@@ -43,7 +43,7 @@ EM.addScenarios([
     q: ['Which school of Chinese thought is this?', '这是中国哪个思想流派？'],
     o: [['Legalism (Fajia), as systematised by Han Feizi', '法家，由韩非子集大成'], ['Confucianism', '儒家'], ['Daoism', '道家'], ['Mohism', '墨家']],
     a: 0,
-    x: ['**Han Feizi** (d. 233 BCE), a student of **Xunzi**, systematised **Legalism**: since people are self-interested, order comes from clear laws (fa), administrative technique (shu) and the ruler’s position of power (shi), enforced by the “two handles” (二柄) of reward and punishment. The Qin state used Legalist policies to unify China in 221 BCE. Confucians condemned it for governing by fear rather than virtue. Branch: Eastern philosophy (Legalism), political philosophy.',
+    x: ['**Han Feizi** (d. 233 BCE), a student of **Xunzi**, systematised **Legalism**: since people are self-interested, order comes from clear laws (fa), administrative technique (shu) and the ruler’s position of power (shi), enforced by the “two handles” of reward and punishment. The Qin state used Legalist policies to unify China in 221 BCE. Confucians condemned it for governing by fear rather than virtue. Branch: Eastern philosophy (Legalism), political philosophy.',
         '**韩非子**（卒于公元前233年）是**荀子**的学生，他集**法家**之大成：既然人是自利的，秩序就来自明确的法令（法）、驾驭臣下的方法（术）和君主的权势（势），并以赏罚“二柄”来推行。秦国用法家政策于公元前221年统一了中国。儒家谴责它以恐惧而非德行治国。分支：东方哲学（法家）、政治哲学。'] },
 
   { id: 'cook-ding', k: ['wu-wei', 'dao'], c: 'eastern', l: 2, p: ['zhuangzi', 'laozi'],
@@ -52,7 +52,7 @@ EM.addScenarios([
     q: ['Which Daoist ideal does the cook embody?', '这位厨师体现了哪种道家理想？'],
     o: [['Wu wei: effortless action in harmony with the Dao', '无为：与道相合的自然而不费力的行动'], ['Li: ritual propriety', '礼：礼仪规范'], ['Ren: humaneness', '仁：仁爱'], ['Karma: the moral law of cause and effect', '业：因果道德法则']],
     a: 0,
-    x: ['The story of **Cook Ding** (庖丁解牛) is in the “Nourishing the Lord of Life” chapter of the **Zhuangzi**. His skill shows **wu wei**, acting without forcing, following the natural patterns of things, which for Daoists is how one accords with the **Dao**. The *Daodejing* (ch. 37) says: “The Dao never acts, yet nothing is left undone” (道常无为而无不为). The lord who hears the story says he has learned how to nourish life. Branch: Eastern philosophy (Daoism).',
+    x: ['The story of **Cook Ding** is in the “Nourishing the Lord of Life” chapter of the **Zhuangzi**. His skill shows **wu wei**, acting without forcing, following the natural patterns of things, which for Daoists is how one accords with the **Dao**. The *Daodejing* (ch. 37) says: “The Dao never acts, yet nothing is left undone.” The lord who hears the story says he has learned how to nourish life. Branch: Eastern philosophy (Daoism).',
         '**庖丁解牛**的故事出自**《庄子·养生主》**。他的技艺体现了**无为**：不强行，顺应事物的自然纹理，在道家看来这就是与**道**相合的方式。《道德经》第三十七章说：“道常无为而无不为。”听了这个故事的文惠君说：“吾闻庖丁之言，得养生焉。”分支：东方哲学（道家）。'] },
 
   { id: 'happy-fish-bridge', k: ['happy-fish', 'problem-of-other-minds'], c: 'eastern', l: 2, p: ['zhuangzi'],
@@ -61,7 +61,7 @@ EM.addScenarios([
     q: ['Which famous debate is this?', '这是哪场著名的辩论？'],
     o: [['Zhuangzi and Huizi on the bridge over the Hao River', '庄子与惠子的濠梁之辩'], ['Confucius and Laozi on ritual', '孔子与老子论礼'], ['Mencius and Gaozi on human nature', '孟子与告子论人性'], ['Socrates and Thrasymachus on justice', '苏格拉底与色拉叙马霍斯论正义']],
     a: 0,
-    x: ['This exchange from the “Autumn Floods” chapter of the **Zhuangzi** (子非鱼，安知鱼之乐？) raises what Western philosophy calls the **problem of other minds**: how can we know another being’s inner experience? Zhuangzi finally replies that Huizi’s very question showed he already accepted that Zhuangzi knew; “I knew it from here, above the Hao.” Readers still debate whether this is a joke, a sophism, or a point about knowledge as engaged perspective. Branch: Eastern philosophy (Daoism).',
+    x: ['This exchange from the “Autumn Floods” chapter of the **Zhuangzi** raises what Western philosophy calls the **problem of other minds**: how can we know another being’s inner experience? Zhuangzi finally replies that Huizi’s very question showed he already accepted that Zhuangzi knew; “I knew it from here, above the Hao.” Readers still debate whether this is a joke, a sophism, or a point about knowledge as engaged perspective. Branch: Eastern philosophy (Daoism).',
         '这段出自**《庄子·秋水》**的对话（“子非鱼，安知鱼之乐？”）提出了西方哲学所说的**他心问题**：我们如何能知道另一个存在者的内在体验？庄子最后回答说，惠子的提问本身表明他已经承认庄子知道了：“我知之濠上也。”读者们至今仍在争论，这是一个玩笑、一个诡辩，还是关于知识作为在场视角的观点。分支：东方哲学（道家）。'] },
 
   { id: 'useless-tree', k: ['useless-tree', 'dao'], c: 'eastern', l: 2, p: ['zhuangzi'],
@@ -70,7 +70,7 @@ EM.addScenarios([
     q: ['What is the point of this Daoist story?', '这个道家故事的要点是什么？'],
     o: [['What society calls useless may be the most valuable for living out one’s nature', '社会所说的无用，对于活出自己的本性来说可能最有价值'], ['Wood should always be put to practical use', '木材总是应当派上实际用场'], ['Dreams are a reliable source of knowledge', '梦是可靠的知识来源'], ['Carpenters are wiser than trees', '木匠比树更有智慧']],
     a: 0,
-    x: ['The **useless tree** appears in the “In the World of Men” chapter of the **Zhuangzi** (and a similar tree in “Free and Easy Wandering”). The tree says: “I have been seeking to be useless for a long time… if I had been of some use, would I have grown this large?” Zhuangzi calls this “the usefulness of the useless” (无用之用). It challenges values based on utility to others and praises living in accord with the **Dao**. Branch: Eastern philosophy (Daoism).',
+    x: ['The **useless tree** appears in the “In the World of Men” chapter of the **Zhuangzi** (and a similar tree in “Free and Easy Wandering”). The tree says: “I have been seeking to be useless for a long time… if I had been of some use, would I have grown this large?” Zhuangzi calls this “the usefulness of the useless”. It challenges values based on utility to others and praises living in accord with the **Dao**. Branch: Eastern philosophy (Daoism).',
         '**无用之树**出现在**《庄子·人间世》**中（《逍遥游》中也有类似的树）。栎社树说：“且予求无所可用久矣……使予也而有用，且得有此大也邪？”庄子称之为“无用之用”。它挑战了以对他人的用处为基础的价值观，并赞美与**道**相合的生活。分支：东方哲学（道家）。'] },
 
   { id: 'wang-yangming-filial', k: ['unity-knowledge-action', 'liangzhi'], c: 'eastern', l: 2, p: ['wang-yangming', 'zhu-xi'],
@@ -79,7 +79,7 @@ EM.addScenarios([
     q: ['Which doctrine is the philosopher defending?', '这位哲学家在为什么学说辩护？'],
     o: [['Wang Yangming’s unity of knowledge and action', '王阳明的知行合一'], ['Zhu Xi’s investigation of things', '朱熹的格物致知'], ['Xunzi’s human nature is bad', '荀子的性恶论'], ['Mozi’s impartial care', '墨子的兼爱']],
     a: 0,
-    x: ['**Wang Yangming** (1472–1529) taught the **unity of knowledge and action** (知行合一): “Knowledge is the beginning of action; action is the completion of knowledge,” and “to know and not act is simply not yet to know.” He uses the example that seeing a lovely colour and loving it happen together. Against **Zhu Xi**’s emphasis on investigating principles in external things, Wang held that moral knowledge, **liangzhi** (innate good knowing), is already in the mind. Branch: Eastern philosophy (Neo-Confucianism).',
+    x: ['**Wang Yangming** (1472–1529) taught the **unity of knowledge and action** (*zhixing heyi*): “Knowledge is the beginning of action; action is the completion of knowledge,” and “to know and not act is simply not yet to know.” He uses the example that seeing a lovely colour and loving it happen together. Against **Zhu Xi**’s emphasis on investigating principles in external things, Wang held that moral knowledge, **liangzhi** (innate good knowing), is already in the mind. Branch: Eastern philosophy (Neo-Confucianism).',
         '**王阳明**（1472—1529年）提倡**知行合一**：“知是行之始，行是知之成”，“知而不行，只是未知”。他举例说，“见好色属知，好好色属行”，二者同时发生。与**朱熹**强调在外物上格物穷理不同，王阳明认为道德知识，即**良知**，本来就在心中。分支：东方哲学（宋明理学/心学）。'] },
 
   { id: 'chariot-nagasena', k: ['anatta', 'bundle-theory'], c: 'eastern', l: 2, p: ['buddha', 'hume'],

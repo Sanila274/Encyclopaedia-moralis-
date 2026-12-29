@@ -70,7 +70,7 @@ EM.addScenarios([
     q: ['Which fallacy does this argument commit?', '这个论证犯了哪种谬误？'],
     o: [['Equivocation: “light” shifts meaning between the premises', '歧义谬误：“light”在前提之间改变了意思'], ['Affirming the consequent', '肯定后件'], ['Appeal to nature', '诉诸自然'], ['Composition', '合成谬误']],
     a: 0,
-    x: ['In English, “light” means “not heavy” in the first premise and “bright, not dark” in the second. An argument that slides between two meanings of a word only looks valid: this is **equivocation**. **Aristotle** lists fallacies due to ambiguity (homonymy) first among the verbal fallacies in *Sophistical Refutations*. (The Chinese translation marks the pun with the English word, because 轻 and 亮 are different words in Chinese.) Branch: logic.',
+    x: ['In English, “light” means “not heavy” in the first premise and “bright, not dark” in the second. An argument that slides between two meanings of a word only looks valid: this is **equivocation**. **Aristotle** lists fallacies due to ambiguity (homonymy) first among the verbal fallacies in *Sophistical Refutations*. Branch: logic.',
         '在英语中，“light”在第一个前提中意为“不重的”，在第二个前提中意为“明亮的、不暗的”。一个在词语的两种意思之间滑动的论证只是看起来有效：这就是**歧义谬误**。**亚里士多德**在《辩谬篇》的语言谬误中首先列出了由歧义（同名异义）引起的谬误。（中文译文用英文单词标出了这个双关，因为“轻”和“亮”在中文里是不同的词。）分支：逻辑。'] },
 
   { id: 'rooster-sunrise', k: ['post-hoc', 'correlation-causation'], c: 'fallacy', l: 1, p: ['hume'],
