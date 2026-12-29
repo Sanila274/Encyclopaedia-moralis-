@@ -22,6 +22,16 @@
   <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#0e1015">
+  <script>
+    // The look, language and text size chosen last time, set before anything is drawn (js/app.js takes over from here).
+    (function () {
+      var s = {}, d = document.documentElement;
+      try { s = (JSON.parse(localStorage.getItem('encyclopaedia-moralis.v1')) || {}).settings || {}; } catch (e) { /* nothing stored */ }
+      if (s.theme === 'manuscript') { d.setAttribute('data-theme', 'manuscript'); document.querySelector('meta[name="theme-color"]').content = '#e1c896'; }
+      d.setAttribute('data-size', s.size || 'm');
+      if ((s.lang || navigator.language || '').toLowerCase().indexOf('zh') === 0) d.lang = 'zh-CN';
+    })();
+  </script>
   <!-- Add to Home Screen on iPhone and iPad -->
   <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -30,7 +40,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=UnifrakturMaguntia&family=Homemade+Apple&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+  <!-- The web fonts load beside the page, not before it, so a slow connection still shows text at once. -->
+  <link id="web-fonts" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=UnifrakturMaguntia&family=Homemade+Apple&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=UnifrakturMaguntia&family=Homemade+Apple&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/theme-modern.css">
   <link rel="stylesheet" href="css/theme-manuscript.css">
@@ -38,7 +50,7 @@
 <body>
   <div id="app" class="app">
     <header class="topbar" id="topbar">
-      <button class="btn-back" id="btn-back" type="button" aria-label="Back">
+      <button class="btn-back off" id="btn-back" type="button" aria-label="Back">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span data-i18n="back">Back</span>
       </button>
@@ -54,8 +66,9 @@
         <a class="tool-btn user-chip" id="user-chip" href="#/settings"></a>
       </div>
     </header>
-    <main id="view" class="view" tabindex="-1"></main>
+    <main id="view" class="view" tabindex="-1"><div class="opening"><img src="assets/logo-small.svg" alt="" class="brand-logo"><span class="brand-name">Encyclopaedia Moralis</span></div></main>
     <footer class="footer" id="footer"></footer>
+    <nav class="tabbar" id="tabbar"></nav>
   </div>
   <div id="page-turn" class="page-turn" aria-hidden="true"><div class="page-turn-leaf"></div></div>
 
