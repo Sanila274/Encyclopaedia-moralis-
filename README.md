@@ -16,6 +16,8 @@
 - In-app Back button, keyboard shortcuts (1–4, H, Enter, N), and a layout for phones as well as laptop and desktop screens.
 - **Home-screen app.** On iPhone or iPad, open the site in Safari, tap Share, then “Add to Home Screen”. It gets its own icon, opens full screen on the **Idea of the day** page, and works offline once visited (`manifest.webmanifest`, `sw.js`). Android and desktop Chrome offer “Install app”.
 - Login is just a name, stored only on this device (localStorage). Progress can be exported and imported as a file in Settings.
+- **Easy to find your way.** Five menu buttons, at the bottom of a phone screen and at the top on a computer: Home, Quiz, Dictionary, Explore (thinkers, timeline, debates, paths, reads) and Yours (notes, bookmarks, past questions, progress, settings). The Back button returns to the exact place you left. Four text sizes in Settings. On a computer: 1–4, H, Enter and N in the quiz, / to search, ← and → between dictionary entries.
+- **Nothing gets lost.** An unfinished quiz, note, quote card, questionnaire or learning path waits under “Continue where you left off”, even after closing the app. The site can be open in two tabs without one overwriting the other.
 
 ## Running it
 
@@ -44,6 +46,18 @@ node tools/validate.js
 ```
 
 It reports unknown thinkers or cross-links, missing translations, wrong answer indexes, examples that give away their own answer, duplicate titles, pairs linked as both related and opposed, Chinese characters in English text, and Chinese names or terms in the quiz that differ from the dictionary.
+
+## Checking and publishing a change
+
+`node tools/validate.js` checks the content, `node tools/which-test.js` the philosopher quiz, and
+
+```
+node tools/ui-test.js
+```
+
+uses the site like a person would (about a minute): every page on a phone and a computer, in both looks and both languages, then the quiz, notes, Back, shared links, two tabs and text sizes. Add words to run only some of it, for example `node tools/ui-test.js quiz notes`. It needs Playwright; the first lines of the file say how to install it.
+
+When you publish, raise the number in `CACHE` at the top of `sw.js`. Phones and computers that have the site open then offer a Refresh button for the new version.
 
 ## Logo
 

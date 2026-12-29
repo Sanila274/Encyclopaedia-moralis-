@@ -8,7 +8,7 @@
   --border: #b8955c;
   --text: #3a2814;
   --heading: #4a1c0c;
-  --muted: #7a5c38;
+  --muted: #4a3314;      /* on the brown page; cards are lighter, so there it can be softer (below) */
   --link: #7a2410;
   --accent: #8b2a14;
   --accent-hover: #a33519;
@@ -35,6 +35,7 @@
   --leaf: linear-gradient(90deg, #e9d6a6 0%, #f4e6c2 55%, #d9bd85 100%);
   color-scheme: light;
 }
+[data-theme="manuscript"] :is(.card, .concept-card, .badge, .modal, .play-bar, .nav-sub, .phil-mini, .stat) { --muted: #6f5230; }
 /* Chinese text: calligraphic headings, serif body, brush-style ink */
 [data-theme="manuscript"]:lang(zh-CN) {
   --font-body: 'Noto Serif SC', 'IM Fell English', serif;
@@ -43,11 +44,14 @@
   --fs-ink: 1.25rem;
 }
 [data-theme="modern"]:lang(zh-CN) { --font-body: 'Noto Sans SC', 'Inter', system-ui, sans-serif; }
+/* the small English originals under Chinese names: Latin letters and apostrophes */
+[data-theme="manuscript"]:lang(zh-CN) .sub { font-family: 'IM Fell English', 'Noto Serif SC', Georgia, serif; }
+[data-theme="modern"]:lang(zh-CN) .sub { font-family: 'Inter', 'Noto Sans SC', system-ui, sans-serif; }
 
 [data-theme="manuscript"] body {
   background-color: var(--bg);
   background-image:
-    radial-gradient(ellipse at center, rgba(255, 240, 200, .35) 0%, rgba(120, 80, 30, .35) 100%),
+    radial-gradient(ellipse at center, rgba(255, 240, 200, .35) 0%, rgba(120, 80, 30, .2) 100%),
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .12  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   background-attachment: fixed;
 }
@@ -66,7 +70,7 @@
 }
 [data-theme="manuscript"] .topbar { border-bottom: 3px double var(--border); }
 [data-theme="manuscript"] .footer { border-top: 3px double var(--border); }
-[data-theme="manuscript"] .brand-name { font-size: 1.45rem; color: var(--heading); }
+[data-theme="manuscript"] .brand-name { font-size: 23px; color: var(--heading); }
 [data-theme="manuscript"] .title-display { color: var(--heading); text-shadow: 1px 1px 0 rgba(255, 240, 200, .6); font-weight: 400; }
 [data-theme="manuscript"] h1 { font-size: 2.3rem; }
 [data-theme="manuscript"]:lang(zh-CN) h1, [data-theme="manuscript"]:lang(zh-CN) h2, [data-theme="manuscript"]:lang(zh-CN) h3 { letter-spacing: .05em; }
@@ -76,7 +80,8 @@
 [data-theme="manuscript"] .btn, [data-theme="manuscript"] .seg-btn, [data-theme="manuscript"] .tool-btn { font-family: var(--font-head); letter-spacing: .03em; }
 [data-theme="manuscript"] .option { background: rgba(255, 248, 225, .45); }
 [data-theme="manuscript"] .opt-letter { font-family: var(--font-brand); font-size: 1.05rem; background: transparent; color: var(--accent); border-color: var(--accent); }
-[data-theme="manuscript"] .cat-tag { text-transform: none; letter-spacing: .02em; font-size: .82rem; font-family: var(--font-head); color: color-mix(in srgb, var(--cat, var(--accent)) 55%, #2a1608); background: color-mix(in srgb, var(--cat, var(--accent)) 12%, transparent); }
+[data-theme="manuscript"] .cat-tag { text-transform: none; letter-spacing: .02em; font-size: .82rem; font-family: var(--font-head); color: color-mix(in srgb, var(--cat, var(--accent)) 42%, #2a1608); }
+[data-theme="manuscript"] .tree-panel .tree-branch { color: color-mix(in srgb, var(--lane) 42%, #2a1608); }
 [data-theme="manuscript"] .quote { border-left: 0; background: transparent; text-align: center; padding: .6rem 1.5rem; }
 [data-theme="manuscript"] .quote p { font-size: 1.12em; }
 [data-theme="manuscript"] .quote::before { content: '❧'; display: block; color: var(--accent); font-size: 1.3rem; font-style: normal; }
@@ -147,3 +152,28 @@
 html[data-theme="manuscript"] { scrollbar-color: #8b6a3e #d9bf8a; }
 [data-theme="manuscript"] .modal { border-radius: 4px; font-family: var(--font-body); }
 [data-theme="manuscript"] input[type=checkbox] { background-repeat: no-repeat; background-position: center; }
+
+/* menu, quiz bar and tiles in parchment and ink */
+[data-theme="manuscript"] .mainnav a, [data-theme="manuscript"] .tabbar { font-family: var(--font-head); letter-spacing: .03em; }
+[data-theme="manuscript"] .mainnav a { font-size: 17px; }
+[data-theme="manuscript"] .mainnav a.active { background: rgba(255, 248, 225, .5); }
+[data-theme="manuscript"] .nav-sub { background: linear-gradient(#f7ebcb, #ecd9aa); border: 3px double var(--border); }
+[data-theme="manuscript"] .mainnav .nav-sub a { font-size: 16.5px; }
+[data-theme="manuscript"] .tabbar { background: linear-gradient(rgba(233, 212, 164, .97), rgba(221, 194, 140, .97)); border-top: 3px double #a07c45; font-size: 12.5px; }
+[data-theme="manuscript"] .tabbar a { color: #4a3314; }
+[data-theme="manuscript"] .tabbar a.active { color: var(--accent); font-weight: 400; }
+[data-theme="manuscript"] .tabbar a.active span { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+[data-theme="manuscript"]:lang(zh-CN) .tabbar { font-size: 14px; }
+[data-theme="manuscript"] .play-bar { background: linear-gradient(#f3e5c0, #e6d19c); border-top: 3px double var(--border); }
+[data-theme="manuscript"] .bar-verdict { font-family: var(--font-brand); font-size: 1.45rem; font-weight: 400; }
+[data-theme="manuscript"] .bar-verdict.pending { font-family: var(--font-head); font-size: 1.1rem; }
+[data-theme="manuscript"]:lang(zh-CN) .bar-verdict { font-family: var(--font-head); }
+[data-theme="manuscript"] .cta-icon { filter: sepia(.7) saturate(.95) hue-rotate(-10deg); }
+[data-theme="manuscript"] .cat-tag { background: color-mix(in srgb, var(--cat, var(--accent)) 12%, #f3e5c0); }
+[data-theme="manuscript"] .jump { background: rgba(228, 206, 158, .96); }
+[data-theme="manuscript"] .az button { font-family: 'IM Fell English SC', 'Noto Serif SC', serif; color: #4a3314; }
+@media (max-width: 900px) { [data-theme="manuscript"] .az button { background: rgba(243, 229, 192, .85); } }
+[data-theme="manuscript"] .az button.on { background: var(--accent); color: var(--accent-ink); }
+[data-theme="manuscript"] .to-top { background: var(--surface); border: 3px double var(--border); color: var(--accent); }
+[data-theme="manuscript"] .note-line { background: rgba(255, 250, 232, .6); }
+@media (hover: none) { [data-theme="manuscript"] textarea { font-size: max(16px, 1em); } }
