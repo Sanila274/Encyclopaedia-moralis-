@@ -61,6 +61,8 @@ async function start(ctx, hash, problems) {
 const look = page => page.evaluate(() => ({ h: location.hash, y: Math.round(scrollY), title: document.title, width: document.documentElement.scrollWidth, screen: innerWidth }));
 const profile = page => page.evaluate(k => { const s = JSON.parse(localStorage.getItem(k)); return s.profiles[s.current]; }, KEY);
 const visit = async (page, h) => { await page.evaluate(x => { location.hash = x; }, h); await page.waitForTimeout(60); };
+const topOf = link => link.evaluate(e => Math.round(e.getBoundingClientRect().top));     // how far down the screen something is
+const follow = link => link.evaluate(e => { e.scrollIntoView({ block: 'center' }); const top = e.getBoundingClientRect().top; e.click(); return Math.round(top); });   // clicks it and tells where it was
 const near = (a, b, by) => Math.abs(a - b) <= (by === undefined ? 3 : by);
 
 /* ---------- the checks ---------- */
@@ -130,12 +132,12 @@ check('texts in both languages', async ok => {
     ok(v.verdict >= v.bar - 1 && v.verdict < v.vh * .7, 'the verdict is hidden: ' + JSON.stringify(v));
     ok(await inside('#btn-next'), 'the button for the next question is not on the screen');
     // reading a definition and coming back
-    await page.locator('.concept-mini h3 a').first().scrollIntoViewIfNeeded();
-    const y = (await look(page)).y;
-    await page.locator('.concept-mini h3 a').first().click(); await page.waitForTimeout(80);
+    const name = page.locator('.concept-mini h3 a').first(), long = () => page.evaluate(() => document.documentElement.scrollHeight);
+    const length = await long(), spot = await follow(name); await page.waitForTimeout(80);
     ok((await look(page)).h.startsWith('#/concept/') && (await look(page)).y === 0, 'the definition does not open at its top');
     await page.click('#btn-back'); await page.waitForSelector('.verdict');
-    ok(near((await look(page)).y, y), 'Back does not return to the same place: ' + (await look(page)).y + ' instead of ' + y);
+    ok(near(await topOf(name), spot), 'Back does not return to the same place: the name is at ' + await topOf(name) + ' on the screen instead of ' + spot);
+    ok(near(await long(), length) && await page.isVisible('#hint-box'), 'the question looks different after Back: ' + await long() + ' long instead of ' + length);
     ok((await profile(page)).history.length === 1 && await page.locator('.option:disabled').count() === 4, 'Back asks the same question again');
     // skipping, then finishing
     await page.click('#btn-next'); await page.waitForTimeout(40);
@@ -212,6 +214,14 @@ check('quiz: the right answer moves around', async (ok, problems) => {
       const back = await look(page);
       ok(near(back.y, from), 'Back to ' + h + ' lands at ' + back.y + ' instead of ' + from);
     }
+    // also when the page has become longer meanwhile: the home page gets a "Continue" card once a learning path is begun
+    await visit(page, '#/home');
+    const tile = page.locator('#view a[href="#/paths"]').first();
+    const cards = await page.locator('.resume').count(), spot = await follow(tile); await page.waitForTimeout(60);
+    await page.locator('#view a[href^="#/path/"]').first().click(); await page.waitForSelector('[data-day]'); await page.locator('[data-day]').first().click();
+    await page.click('#btn-back'); await page.waitForTimeout(60); await page.click('#btn-back'); await page.waitForTimeout(80);
+    ok(cards === 0 && await page.locator('.resume').count() === 1, 'the home page has no new card after beginning a path');
+    ok(near(await topOf(tile), spot), 'Back to the home page puts the link at ' + await topOf(tile) + ' on the screen instead of ' + spot);
     // what was typed and chosen in the dictionary is still there after Back, and gone on a fresh visit
     await visit(page, '#/home'); await visit(page, '#/dictionary');
     await page.fill('#dq', 'virtue'); await page.waitForTimeout(200);

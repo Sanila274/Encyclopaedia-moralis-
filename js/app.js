@@ -355,10 +355,24 @@
   var note = {};                          // the current page's own memory (how much of a list was open, for example)
   var flush = null;                       // set by a page with unsaved typing: stores it before the page goes away
   function number(i, h) { try { history.replaceState({ em: i }, '', h); } catch (e) { /* called too often */ } }
+  // The link that was followed last and how far down the screen it was. Back puts it there again, even if the page has
+  // become longer or shorter meanwhile (the home page may have a new "Continue" card at the top, for example).
+  var followed = null;
+  function linksTo(h) { return $all('a[href^="#/"]', view).filter(function (a) { return a.getAttribute('href') === h; }); }
+  view.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#/"]'), p = a;
+    while (p && p !== view && !/fixed|sticky/.test(getComputedStyle(p).position)) p = p.parentElement;   // something that does not scroll along says nothing
+    var h = a && a.getAttribute('href');
+    followed = a && p === view ? { a: h, n: linksTo(h).indexOf(a), top: a.getBoundingClientRect().top, y: window.scrollY } : null;
+  });
   function keepPlace() {
     if (!here) return;
-    places[here.i] = { h: here.h, y: Math.round(window.scrollY), x: note };
+    places[here.i] = { h: here.h, y: Math.round(window.scrollY), x: note, f: followed && followed.y === window.scrollY ? followed : null };
     sset('em.places', places);
+  }
+  function findPlace(kept) {
+    var a = kept.f && linksTo(kept.f.a)[kept.f.n];
+    window.scrollTo(0, a && a.getClientRects().length ? window.scrollY + a.getBoundingClientRect().top - kept.f.top : kept.y);
   }
   function go(h) { if (location.hash === h) route(); else location.hash = h; }
   // Show another page instead of this one, so that Back does not stop here again.
@@ -407,6 +421,7 @@
     if (!how.stay && closeDialog) closeDialog();
     if (listWatch) { listWatch.disconnect(); listWatch = null; }
     keepPlace();
+    followed = null;
     if (!known) Object.keys(places).forEach(function (k) { if (+k >= i || +k < i - 80) delete places[k]; }); // a new page: later ones can no longer be reached
     var mine = here = { i: i, h: h };
     var kept = places[i] && places[i].h === h ? places[i] : null;   // we have been on this very page before
@@ -422,7 +437,7 @@
     if (here !== mine) return;     // that page sent us on to another one, which is already drawn
     document.title = (view.dataset.title ? view.dataset.title + ' · ' : '') + 'Encyclopaedia Moralis';
     if (route.ready && !view.contains(document.activeElement) && !$('.modal-back')) view.focus({ preventScroll: true });
-    window.scrollTo(0, kept ? kept.y : 0);
+    if (kept) findPlace(kept); else window.scrollTo(0, 0);
     if (isManuscript() && animOn() && route.ready && !how.stay) Quill.turnPage();
     route.ready = true;
   }
@@ -1016,7 +1031,7 @@
       reveal(true);
       setTimeout(function () { var box = $('#result'); if (box) box.scrollIntoView({ behavior: animOn() ? 'smooth' : 'auto', block: 'start' }); }, 60);
     }
-    if (r.hint && !done) showHint();
+    if (r.hint) showHint();
     if (done) reveal(false); else drawBar();
 
     keyHandler = function (e) {
@@ -1079,10 +1094,10 @@
       q.concepts.map(conceptMini).join('') + '</div>';
     box.innerHTML = '<div class="result">' + html + '</div>';
     var animate = isManuscript() && animOn() && live;
-    var p = Promise.resolve();
-    var ch = $('#ink-choice', box), ty = $('#ink-typed', box);
-    if (ch) p = p.then(function () { return Quill.write(ch, L(entry.chosenLabel).replace(/\*/g, ''), { animate: animate }); });
-    if (ty) p = p.then(function () { return Quill.write(ty, entry.typed, { animate: animate }); });
+    function ink(id, text) { var el = $(id, box); return el ? Quill.write(el, text, { animate: animate }) : Promise.resolve(); }
+    var first = ink('#ink-choice', entry.chosenLabel ? L(entry.chosenLabel).replace(/\*/g, '') : '');
+    if (animate) first.then(function () { ink('#ink-typed', entry.typed); });
+    else ink('#ink-typed', entry.typed);      // both at once, so the page has its full length before we scroll to a place in it
     $all('[data-self]', box).forEach(function (b) {
       b.addEventListener('click', function () {
         var ok = b.dataset.self === '1';
