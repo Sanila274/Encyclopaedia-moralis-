@@ -2181,8 +2181,8 @@
     view.innerHTML = '<section class="which"><div class="card which-intro"><div class="eyebrow"><a href="#/explore">' + esc(t('navExplore')) + '</a></div>' +
       '<h1>' + esc(t('whichTitle')) + '</h1><p>' + esc(t('whichIntro2', { q: C.questions.length, a: Object.keys(C.axes).length, p: ids.length })) + '</p>' +
       '<ul class="which-how"><li>' + esc(t('whichHow1')) + '</li><li>' + esc(t('whichHow2', { n: E.MIN, q: C.questions.length })) + '</li><li>' + esc(t('whichHow3')) + '</li></ul>' +
-      '<div class="btn-row"><button class="btn btn-primary" id="which-start">' + esc(t(run ? 'whichRestart' : 'whichStart')) + '</button>' +
-      (run ? '<button class="btn btn-ghost" id="which-resume">' + esc(t('whichResume', { n: run.answers.length })) + '</button>' : '') +
+      '<div class="btn-row">' + (run ? '<button class="btn btn-primary" id="which-resume">' + esc(t('whichResume', { n: run.answers.length })) + '</button>' : '') +
+      '<button class="btn ' + (run ? 'btn-ghost' : 'btn-primary') + '" id="which-start">' + esc(t(run ? 'whichRestart' : 'whichStart')) + '</button>' +
       (saved ? '<a class="btn btn-ghost" href="#/which/result">' + esc(t('whichLast', { name: L(phil(saved.id).n) })) + '</a>' : '') + '</div>' +
       '<details class="which-all"><summary>' + esc(t('whichAll', { n: ids.length })) + '</summary><div class="which-all-list">' +
       ids.map(function (id) { return '<a class="chip" href="#/philosopher/' + id + '">' + esc(L(phil(id).n)) + '</a>'; }).join('') + '</div>' +
