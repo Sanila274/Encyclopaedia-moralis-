@@ -2,7 +2,7 @@
    thinkers' positions and more portraits are in which-compass.js. */
 EM.whichQuiz = {
   results: {
-    socrates: ['You love questions more than answers, and you would rather find your own mistake than win an argument. Like Socrates, you think the unexamined life is not worth living.', '你爱问题胜过爱答案，宁可发现自己的错误也不愿赢得争论。和苏格拉底一样，你认为未经审视的人生不值得过。'],
+    socrates: ['You love questions more than answers, and you would rather find your own mistake than win an argument. Like Socrates, you think the unexamined life is not worth living.', '你爱问题胜过爱答案，宁可发现自己的错误也不愿赢得争论。和苏格拉底一样，你认为未经省察的人生不值得过。'],
     aristotle: ['You want to understand how everything fits together and you believe a good life is built from good habits. Like Aristotle, you look for the mean between extremes and for human flourishing (eudaimonia).', '你想弄明白一切如何相互联系，并相信美好生活由良好习惯构成。和亚里士多德一样，你在两个极端之间寻找中道，追求人的繁荣（幸福）。'],
     epicurus: ['You value friendship, simple pleasures and peace of mind over wealth and fame. Like Epicurus, you think the good life is calm and free from fear.', '你看重友谊、简单的快乐和内心的平静，胜过财富与名声。和伊壁鸠鲁一样，你认为美好生活是平静而无所畏惧的。'],
     'marcus-aurelius': ['You stay calm by separating what you can control from what you cannot. Like the Stoic emperor Marcus Aurelius, you try to meet every day with duty, reason and composure.', '你通过区分能控制和不能控制的事来保持冷静。和斯多葛派皇帝马可·奥勒留一样，你努力以责任、理性与沉着面对每一天。'],

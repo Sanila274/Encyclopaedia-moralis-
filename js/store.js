@@ -25,7 +25,7 @@
       maps: [],             // mind maps: {id, title, nodes: [{id, text, parent, link}], created, updated}
       quotes: [],           // quote cards: {id, text, who, work, border, paper, font, created, updated}
       mastery: {},          // conceptId -> {r: right, w: wrong, last: bool}
-      which: null,          // last "Which philosopher are you?" result: {v: 2, id, top: [[thinker, percent]], answers: [{q, o}], ts}
+      which: null,          // last "Which philosopher are you?" result: {v: 3, id, top: [[thinker, percent]], answers: [{q, o}], ts}
       whichRun: null,       // the questionnaire in progress: {answers, ts}
       votes: {},            // great debates: debateId -> 'a' | 'b' | 'n' (not sure)
       paths: {},            // learning paths: pathId -> [finished day indexes]

@@ -678,7 +678,13 @@ ul.plain { padding-left: 1.1rem; }
 .which-tile:first-of-type { border-top: 0; }
 .which-tile-name { font-weight: 600; font-size: 1.05rem; }
 .which-tile .which-why { margin: .3rem 0 .4rem; }
-.which-diff li b, .which-why li b { margin-right: .25rem; }
+.which-why li b { margin-right: .15rem; }
+.which-why li + li { margin-top: .6rem; }
+.wq, .wa { display: block; }
+.wq { color: var(--muted); font-size: .88rem; }
+.wa b { font-weight: 600; }
+.which-close { font-weight: 600; }
+.which-text details .cx { margin-top: .7rem; }
 .chip-strong { border-color: var(--accent); font-weight: 600; }
 .cx { display: grid; gap: .9rem; }
 .cx-row { min-width: 0; }

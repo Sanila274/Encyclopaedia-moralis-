@@ -2152,16 +2152,26 @@
   /* ---------- Which philosopher are you? (the philosophical compass) ---------- */
   var whichState = null;   // { answers: [{q, o}], cur: question index, sel: chosen option or null }
   function whichPortrait(id) { return (EM.whichQuiz.results || {})[id] || EM.compass.blurbs[id]; }
-  function whichPct(score) { return Math.round(score * 100); }
+  function whichTop5(answers) { return EM.compassEngine.rank(answers).slice(0, 5).map(function (x) { return [x.id, x.pct]; }); }
+  // Results saved before the matching was improved (v 2) are worked out again from the saved answers.
+  function whichRefresh() {
+    var p = Store.current(), w = p && p.which;
+    if (!w || w.v >= 3 || !w.answers || !EM.compassEngine.count(w.answers)) return;
+    var top = whichTop5(w.answers);
+    Store.setField('which', { v: 3, id: top[0][0], top: top, answers: w.answers, ts: w.ts });
+  }
+  whichRefresh();
+  function whichBegin(answers) { whichState = { answers: answers, cur: -1, sel: null }; }
   function viewWhich(arg) {
+    whichRefresh();
     var C = EM.compass, E = EM.compassEngine, p = Store.current();
-    var saved = p.which && p.which.answers && phil(p.which.id) ? p.which : null;
+    var saved = p.which && p.which.answers && phil(p.which.id) && E.count(p.which.answers) ? p.which : null;
     if (arg === 'result') return saved ? whichResult(saved) : location.replace('#/which');
     if (arg === 'go') {
       if (!whichState) {
-        var run = p.whichRun && p.whichRun.answers ? p.whichRun : null;
-        if (!run) return location.replace('#/which');
-        whichState = { answers: run.answers.slice(), cur: -1, sel: null };
+        var last = p.whichRun && p.whichRun.answers ? p.whichRun : null;
+        if (!last) return location.replace('#/which');
+        whichBegin(last.answers.slice());
       }
       return drawWhichQ();
     }
@@ -2178,26 +2188,36 @@
       ids.map(function (id) { return '<a class="chip" href="#/philosopher/' + id + '">' + esc(L(phil(id).n)) + '</a>'; }).join('') + '</div>' +
       '<p class="small muted">' + esc(t('whichAllNote')) + '</p></details>' +
       '<p class="small muted">' + esc(t('whichNote2')) + '</p></div></section>';
-    $('#which-start').addEventListener('click', function () { whichState = { answers: [], cur: -1, sel: null }; Store.setField('whichRun', { answers: [] }); go('#/which/go'); });
-    if ($('#which-resume')) $('#which-resume').addEventListener('click', function () { whichState = { answers: run.answers.slice(), cur: -1, sel: null }; go('#/which/go'); });
+    $('#which-start').addEventListener('click', function () { whichBegin([]); Store.setField('whichRun', { answers: [] }); go('#/which/go'); });
+    if ($('#which-resume')) $('#which-resume').addEventListener('click', function () { whichBegin(run.answers.slice()); go('#/which/go'); });
   }
   function whichSave() { Store.setField('whichRun', { answers: whichState.answers.slice(), ts: Date.now() }); }
   function whichFinish() {
-    var E = EM.compassEngine, st = whichState, r = E.rank(st.answers);
-    var res = { v: 2, id: r[0].id, top: r.slice(0, 5).map(function (x) { return [x.id, whichPct(x.score)]; }), answers: st.answers.slice(), ts: Date.now() };
-    Store.setField('which', res);
+    var st = whichState, top = whichTop5(st.answers);
+    Store.setField('which', { v: 3, id: top[0][0], top: top, answers: st.answers.slice(), ts: Date.now() });
     whichSave();
     location.replace('#/which/result');
   }
-  function drawWhichQ() {
+  // Every question has been shown, but too many were left open for a fair match.
+  function drawWhichThin(real) {
     var C = EM.compass, E = EM.compassEngine, st = whichState;
+    setTitle(t('whichTitle'));
+    view.innerHTML = '<section class="which"><div class="card which-q"><h2>' + esc(t('whichThinTitle')) + '</h2>' +
+      '<p>' + esc(t('whichThin', { n: E.MIN, m: real })) + '</p>' +
+      '<div class="btn-row"><button type="button" class="btn btn-primary" id="which-back">' + esc(t('whichSkipped', { n: C.questions.length - real })) + '</button>' +
+      '<button type="button" class="btn btn-ghost" id="which-again">' + esc(t('whichRestart')) + '</button></div></div></section>';
+    $('#which-back').addEventListener('click', function () { whichBegin(whichReal(st.answers)); whichSave(); drawWhichQ(); window.scrollTo(0, 0); });
+    $('#which-again').addEventListener('click', function () { whichBegin([]); whichSave(); drawWhichQ(); window.scrollTo(0, 0); });
+  }
+  function whichReal(answers) { return answers.filter(function (a) { return a.o !== null && a.o !== undefined; }); }
+  function drawWhichQ() {
+    var C = EM.compass, E = EM.compassEngine, st = whichState, real = E.count(st.answers), ready = real >= E.MIN;
     if (st.cur < 0) st.cur = E.next(st.answers);
-    if (st.cur < 0) return whichFinish();
+    if (st.cur < 0) return ready ? whichFinish() : drawWhichThin(real);
     var q = C.questions[st.cur], n = st.answers.length, total = C.questions.length;
     setTitle(t('whichTitle'));
     // answers are shuffled, but always in the same order for the same question
     var order = shuffle(q.o.map(function (_, i) { return i; }), seeded('compass' + st.cur));
-    var ready = n >= E.MIN;
     view.innerHTML = '<section class="which"><div class="card which-q">' +
       '<div class="which-top"><span class="small muted">' + esc(t('whichCount', { i: n + 1, n: total })) + '</span>' +
       (n ? '<button type="button" class="btn btn-ghost btn-sm" id="which-prev">← ' + esc(t('whichPrev')) + '</button>' : '') + '</div>' +
@@ -2208,7 +2228,7 @@
       }).join('') + '</div>' +
       '<div class="btn-row which-actions"><button type="button" class="btn btn-primary" id="which-ok" disabled>' + esc(t('whichConfirm')) + '</button>' +
       '<button type="button" class="btn btn-ghost" id="which-skip">' + esc(t('whichNotSure')) + '</button></div>' +
-      '<p class="small muted which-status">' + esc(ready ? t('whichReady') : t('whichUntil', { n: E.MIN - n })) + '</p>' +
+      '<p class="small muted which-status">' + esc(ready ? t('whichReady') : t('whichUntil', { n: E.MIN - real })) + '</p>' +
       (ready ? '<div class="btn-row"><button type="button" class="btn btn-ghost" id="which-done">' + esc(t('whichSeeNow')) + '</button></div>' : '') +
       '</div></section>';
     // a fresh screen: nothing is chosen, and nothing keeps focus from the last tap
@@ -2226,7 +2246,6 @@
       st.answers.push({ q: st.cur, o: o });
       whichSave();
       st.cur = -1;
-      if (st.answers.length >= C.questions.length) return whichFinish();
       drawWhichQ(); window.scrollTo(0, 0);
     }
     ok.addEventListener('click', function () { if (st.sel !== null) answer(st.sel); });
@@ -2241,9 +2260,13 @@
     var C = EM.compass, E = EM.compassEngine;
     var ranked = E.rank(res.answers), top = ranked.slice(0, 5), ph = phil(top[0].id);
     var me = E.where(res.answers), cmp = E.compare(top[0].id, res.answers), ideas = E.ideas(res.answers);
-    var answered = res.answers.filter(function (a) { return a.o !== null && a.o !== undefined; }).length;
+    var answered = E.count(res.answers), unseen = C.questions.length - res.answers.length, open = C.questions.length - answered;
     var nameOf = function (id) { return L(phil(id).n); };
-    var poleText = function (a, v) { return Math.abs(v) < 0.5 ? t('whichMiddle', { axis: L(C.axes[a].n) }) : L(v > 0 ? C.axes[a].hi : C.axes[a].lo); };
+    // One question, with your answer and the thinker's.
+    var ask = function (x) { return '<span class="wq">' + esc(L(C.questions[x.q].q)) + '</span>'; };
+    var say = function (who, x, o) { return '<span class="wa"><b>' + esc(who) + '</b> ' + esc(L(C.questions[x.q].o[o].t)) + '</span>'; };
+    var both = function (x) { return '<li>' + ask(x) + say(t('whichBoth'), x, x.me) + '</li>'; };
+    var apart = function (x, name) { return '<li>' + ask(x) + say(t('whichYouSay'), x, x.me) + say(t('whichTheySay', { name: name }), x, x.they) + '</li>'; };
     var axisRow = function (a) {
       var u = me[a].v, tv = E.pos[top[0].id][a];
       var pos = function (v) { return (50 + v * 25).toFixed(1) + '%'; };
@@ -2252,7 +2275,8 @@
         '<span class="cx-track">' + (tv !== undefined ? '<i class="cx-them" style="left:' + pos(tv) + '" title="' + esc(L(ph.n)) + '"></i>' : '') +
         '<i class="cx-me" style="left:' + pos(u) + '"></i></span></div></div>';
     };
-    var axesShown = E.axes.filter(function (a) { return me[a]; });
+    // your clearest positions first; the rest folds away
+    var axesShown = E.axes.filter(function (a) { return me[a]; }).sort(function (a, b) { return Math.abs(me[b].v) - Math.abs(me[a].v); });
     var chip = function (id, strong) { var c = concept(id); return c ? '<a class="chip' + (strong ? ' chip-strong' : '') + '" href="#/concept/' + id + '">' + esc(L(c.n)) + '</a>' : ''; };
     var maxW = ideas.like.length ? ideas.like[0].w : 1;
     var readsBy = (EM.reads || []).filter(function (r) { return top.slice(0, 3).some(function (x) { return x.id === r.by; }); }).slice(0, 6);
@@ -2264,16 +2288,15 @@
       var rs = (EM.reads || []).filter(function (r) { return readAuthors(r).length === 1 && readAuthors(r)[0] === id; });
       return rs.filter(function (r) { return r.k !== 'guide'; })[0] || rs[0] || null;
     };
-    var thinkerTile = function (id, near) {
-      var c = E.compare(id, res.answers), p = phil(id), r = readOf(id);
-      var lines = near
-        ? c.agree.slice(0, 2).map(function (x) { return '<li>' + esc(poleText(x.a, E.pos[id][x.a])) + '</li>'; })
-        : c.differ.slice(0, 2).map(function (x) { return '<li>' + esc(t('whichYouThey', { you: poleText(x.a, me[x.a].v), they: poleText(x.a, E.pos[id][x.a]) })) + '</li>'; });
-      return '<div class="which-tile"><a class="which-tile-name" href="#/philosopher/' + id + '">' + esc(L(p.n)) + '</a> <span class="small muted">' + esc(lifespan(p)) + '</span>' +
-        (lines.length ? '<ul class="which-why' + (near ? '' : ' which-diff') + '">' + lines.join('') + '</ul>' : '') +
+    var thinkerTile = function (x, near) {
+      var id = x.id, c = E.compare(id, res.answers), p = phil(id), r = readOf(id);
+      var lines = near ? c.same.slice(0, 2).map(both) : c.differ.slice(0, 2).map(function (d) { return apart(d, L(p.n)); });
+      return '<div class="which-tile"><a class="which-tile-name" href="#/philosopher/' + id + '">' + esc(L(p.n)) + '</a> <span class="small muted">' + esc(lifespan(p) + (near ? ' · ' + x.pct + '%' : '')) + '</span>' +
+        (lines.length ? '<ul class="which-why">' + lines.join('') + '</ul>' : '') +
         '<div class="small">' + (r ? esc(t(r.k === 'guide' ? 'whichGuideRead' : (near ? 'whichKinRead' : 'whichOppRead'))) + ' <a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.k === 'guide' ? (r.src || L(r.t)) : L(r.t)) + '</a> · ' : '') +
         '<a href="#/philosopher/' + id + '">' + esc(t('whichSeeThinker')) + '</a></div></div>';
     };
+    var moreBtn = open ? '<button class="btn btn-primary which-more">' + esc(unseen ? t('whichMore', { n: unseen }) : t('whichSkipped', { n: open })) + '</button>' : '';
     setTitle(t('whichTitle'));
     view.innerHTML = '<section class="which"><div class="which-result">' +
       '<div class="card which-card-wrap"><canvas id="which-cv" width="1080" height="1350"></canvas>' +
@@ -2281,35 +2304,38 @@
       '<button class="btn btn-ghost" id="which-share" hidden>' + esc(t('whichShare')) + '</button></div></div>' +
       '<div class="which-text">' +
       '<div class="card"><div class="eyebrow">' + esc(t('whichYouAre')) + '</div>' +
-      '<h1><a href="#/philosopher/' + top[0].id + '">' + esc(L(ph.n)) + '</a> <span class="which-pct">' + whichPct(top[0].score) + '%</span></h1>' +
+      '<h1><a href="#/philosopher/' + top[0].id + '">' + esc(L(ph.n)) + '</a> <span class="which-pct">' + top[0].pct + '%</span></h1>' +
       '<div class="sub">' + esc([other(ph.n), lifespan(ph)].filter(Boolean).join(' · ')) + '</div>' +
       prose(L(whichPortrait(top[0].id))) +
-      '<p class="small muted">' + esc(t('whichBasis', { n: answered, a: axesShown.length })) + '</p></div>' +
+      (top[0].pct - top[1].pct <= 1 ? '<p class="which-close">' + esc(t('whichClose', { name: nameOf(top[1].id) })) + '</p>' : '') +
+      '<p class="small muted">' + esc(t('whichBasis', { n: answered, a: axesShown.length })) + (answered < 20 && moreBtn ? ' ' + esc(t('whichEarly')) : '') + '</p>' +
+      (answered < 20 && moreBtn ? '<div class="btn-row">' + moreBtn + '</div>' : '') + '</div>' +
       '<div class="card"><h3>' + esc(t('whichTop5')) + '</h3><div class="which-bars">' + top.map(function (x, i) {
-        return '<div class="which-row"><a href="#/philosopher/' + x.id + '">' + (i + 1) + '. ' + esc(nameOf(x.id)) + '</a><span class="which-bar"><i style="width:' + whichPct(x.score) + '%"></i></span><b>' + whichPct(x.score) + '%</b></div>';
+        return '<div class="which-row"><a href="#/philosopher/' + x.id + '">' + (i + 1) + '. ' + esc(nameOf(x.id)) + '</a><span class="which-bar"><i style="width:' + x.pct + '%"></i></span><b>' + x.pct + '%</b></div>';
       }).join('') + '</div><p class="small muted">' + esc(t('whichPctNote')) + '</p></div>' +
       '<div class="card"><h3>' + esc(t('whichWhy', { name: L(ph.n) })) + '</h3>' +
-      (cmp.agree.length ? '<ul class="which-why">' + cmp.agree.slice(0, 6).map(function (x) { return '<li><b>' + esc(L(C.axes[x.a].n)) + '</b> ' + esc(poleText(x.a, E.pos[top[0].id][x.a] || me[x.a].v)) + '</li>'; }).join('') + '</ul>' : '') +
-      (cmp.differ.length ? '<h4>' + esc(t('whichDiffer', { name: L(ph.n) })) + '</h4><ul class="which-why which-diff">' + cmp.differ.slice(0, 4).map(function (x) {
-        return '<li><b>' + esc(L(C.axes[x.a].n)) + '</b> ' + esc(t('whichYouThey', { you: poleText(x.a, me[x.a].v), they: poleText(x.a, E.pos[top[0].id][x.a]) })) + '</li>';
-      }).join('') + '</ul>' : '') + '</div>' +
+      '<p>' + esc(t('whichSame', { name: L(ph.n), s: top[0].same, n: top[0].shared })) + '</p>' +
+      (cmp.same.length ? '<p class="small muted">' + esc(t('whichTelling')) + '</p><ul class="which-why">' + cmp.same.slice(0, 6).map(both).join('') + '</ul>' : '') +
+      (cmp.differ.length ? '<h4>' + esc(t('whichDiffer', { name: L(ph.n) })) + '</h4><ul class="which-why">' + cmp.differ.slice(0, 4).map(function (x) { return apart(x, L(ph.n)); }).join('') + '</ul>' : '') +
+      (cmp.all.length ? '<details class="which-all"><summary>' + esc(t('whichCompare', { n: cmp.all.length, name: L(ph.n) })) + '</summary><ul class="which-why">' +
+        cmp.all.map(function (x) { return x.me === x.they ? both(x) : apart(x, L(ph.n)); }).join('') + '</ul></details>' : '') + '</div>' +
       '<div class="card"><h3>' + esc(t('whichStand')) + '</h3><p class="small muted"><i class="cx-me cx-key"></i> ' + esc(t('whichYou')) + ' &nbsp; <i class="cx-them cx-key"></i> ' + esc(L(ph.n)) + '</p>' +
-      '<div class="cx">' + axesShown.map(axisRow).join('') + '</div></div>' +
+      '<div class="cx">' + axesShown.slice(0, 8).map(axisRow).join('') + '</div>' +
+      (axesShown.length > 8 ? '<details class="which-all"><summary>' + esc(t('whichStandAll', { n: axesShown.length - 8 })) + '</summary><div class="cx">' + axesShown.slice(8).map(axisRow).join('') + '</div></details>' : '') + '</div>' +
       '<div class="card"><h3>' + esc(t('whichIdeas')) + '</h3><p class="small muted">' + esc(t('whichIdeasNote')) + '</p><div class="chips">' +
       ideas.like.map(function (x) { return chip(x.id, x.w >= maxW * 0.6); }).join('') + '</div>' +
       (ideas.challenge.length ? '<h4>' + esc(t('whichChallenge')) + '</h4><div class="chips">' + ideas.challenge.map(function (id) { return chip(id); }).join('') + '</div>' : '') + '</div>' +
       '<div class="card which-kin"><h3>' + esc(t('whichKin')) + '</h3><p class="small muted">' + esc(t('whichKinNote')) + '</p>' +
-        kin.map(function (x) { return thinkerTile(x.id, true); }).join('') + '</div>' +
+        kin.map(function (x) { return thinkerTile(x, true); }).join('') + '</div>' +
       (opp.length ? '<div class="card which-opp"><h3>' + esc(t('whichOpp')) + '</h3><p class="small muted">' + esc(t('whichOppNote')) + '</p>' +
-        opp.map(function (x) { return thinkerTile(x.id, false); }).join('') + '</div>' : '') +
+        opp.map(function (x) { return thinkerTile(x, false); }).join('') + '</div>' : '') +
       (readsBy.length || debates.length ? '<div class="card">' +
         (readsBy.length ? '<h3>' + esc(t('whichRead')) + '</h3><ul class="plain">' + readsBy.map(function (r) { return '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(L(r.t)) + '</a> <span class="muted small">' + esc(nameOf(r.by)) + '</span></li>'; }).join('') + '</ul>' : '') +
         (debates.length ? '<h3>' + esc(t('whichDebates')) + '</h3><ul class="plain">' + debates.map(function (d) { return '<li><a href="#/debate/' + d.id + '">' + esc(L(d.q)) + '</a></li>'; }).join('') + '</ul>' : '') + '</div>' : '') +
-      '<div class="btn-row">' + (res.answers.length < C.questions.length ? '<button class="btn btn-primary" id="which-more">' + esc(t('whichMore', { n: C.questions.length - res.answers.length })) + '</button>' : '') +
-      '<button class="btn btn-ghost" id="which-again">' + esc(t('whichAgain')) + '</button></div>' +
+      '<div class="btn-row">' + moreBtn + '<button class="btn btn-ghost" id="which-again">' + esc(t('whichAgain')) + '</button></div>' +
       '<p class="small muted">' + esc(t('whichNote2')) + '</p></div></div></section>';
     var cv = $('#which-cv');
-    var top5 = top.map(function (x) { return [x.id, whichPct(x.score)]; });
+    var top5 = top.map(function (x) { return [x.id, x.pct]; });
     function draw() { drawWhichCard(cv, top5); }
     draw(); quoteFontsReady().then(draw);
     var fname = 'my-philosopher-' + top[0].id + '.png';
@@ -2324,8 +2350,9 @@
         navigator.share({ files: [new File([b], fname, { type: 'image/png' })], title: t('whichTitle'), text: t('whichShareText', { name: L(ph.n) }) }).catch(function () {});
       });
     });
-    if ($('#which-more')) $('#which-more').addEventListener('click', function () { whichState = { answers: res.answers.slice(), cur: -1, sel: null }; go('#/which/go'); });
-    $('#which-again').addEventListener('click', function () { whichState = { answers: [], cur: -1, sel: null }; Store.setField('whichRun', { answers: [] }); go('#/which/go'); });
+    // more questions: the ones not seen yet, or else the ones left at "Not sure"
+    $all('.which-more').forEach(function (b) { b.addEventListener('click', function () { whichBegin(unseen ? res.answers.slice() : whichReal(res.answers)); go('#/which/go'); }); });
+    $('#which-again').addEventListener('click', function () { whichBegin([]); Store.setField('whichRun', { answers: [] }); go('#/which/go'); });
   }
   function drawWhichCard(cv, top5) {
     var g = cv.getContext('2d'), W = 1080, H = 1350, ms = isManuscript(), zh = lang() === 'zh', ph = phil(top5[0][0]);
