@@ -21,7 +21,7 @@ EM.paths = [
       { t: ['The view from above', '从高处俯瞰'], k: ['view-from-above', 'cosmopolitanism', 'oikeiosis'], p: ['marcus-aurelius'], r: 'marcus-meditations',
         txt: ['Marcus Aurelius, Roman emperor, wrote private notes to himself, now called the Meditations. He often pictured human affairs from high above: tiny and brief against the vastness of time and space. The Stoics also saw every person as a fellow citizen of one world.', '罗马皇帝马可·奥勒留给自己写下私人笔记，今称《沉思录》。他常常从高处想象人间事务：在浩瀚的时空中，它们渺小而短暂。斯多葛派还把每个人都视为同一个世界的公民。'],
         try: ['Imagine your town, then your country, then the whole Earth from space. What still seems important?', '想象你的城镇，再想象你的国家，再从太空俯瞰整个地球。还有什么显得重要？'] },
-      { t: ['Remember you will die', '记住你终有一死'], k: ['memento-mori'], p: ['seneca', 'marcus-aurelius'],
+      { t: ['Remember you will die', '勿忘你终有一死'], k: ['memento-mori'], p: ['seneca', 'marcus-aurelius'],
         txt: ['The Stoics returned often to death, not to frighten themselves but to live well now. Seneca wrote that we waste much of life and that it is long enough if we know how to use it (On the Shortness of Life).', '斯多葛派经常思考死亡，不是为了吓唬自己，而是为了现在好好地生活。塞涅卡写道，我们浪费了大部分生命，而只要懂得如何利用，生命就足够长（《论生命之短暂》）。'],
         try: ['If today were one of your last, what would you stop doing, and what would you start?', '如果今天是你最后的日子之一，你会停止做什么，又会开始做什么？'] },
       { t: ['Virtue is the only good', '德性是唯一的善'], k: ['arete', 'cardinal-virtues'], p: ['zeno-citium', 'epictetus'],
@@ -34,7 +34,7 @@ EM.paths = [
     d: ['A week of the most common tricks in arguments, adverts and online debates, and how to answer them.', '用一周时间认识辩论、广告和网络争论中最常见的花招，以及如何回应它们。'],
     days: [
       { t: ['Attacking the person', '攻击人而非论点'], k: ['ad-hominem', 'tu-quoque', 'poisoning-the-well'], p: ['aristotle', 'locke'],
-        txt: ['The most common fallacy of all: rejecting a claim because of who makes it. A hypocrite or a rude person can still be right; the argument has to be judged on its own.', '最常见的谬误：因为说话者是谁而拒绝一个主张。一个伪君子或一个粗鲁的人仍可能是对的；论证必须就其本身来评判。'],
+        txt: ['One of the most common fallacies: rejecting a claim because of who makes it. A hypocrite or a rude person can still be right; the argument has to be judged on its own.', '最常见的谬误之一：因为说话者是谁而拒绝一个主张。一个伪君子或一个粗鲁的人仍可能是对的；论证必须就其本身来评判。'],
         try: ['Find an online comment that attacks a person instead of their point. Rewrite it to address the point.', '找一条攻击人而非观点的网络评论。把它改写成针对观点的回应。'] },
       { t: ['Distorting the other side', '歪曲对方'], k: ['straw-man', 'motte-and-bailey'], p: ['schopenhauer'], r: 'schopenhauer-controversy',
         txt: ['A straw man replaces someone’s real view with a weaker version that is easier to knock down. Motte-and-bailey does the opposite trick with your own view: defend a bold claim, and retreat to a modest one when challenged.', '稻草人谬误用一个更弱、更容易推倒的版本替换对方的真实观点。“城堡与庄园”则对自己的观点玩相反的把戏：捍卫一个大胆的主张，受到挑战时就退守到一个温和的主张。'],
@@ -142,10 +142,10 @@ EM.paths = [
         txt: ['Thomas Nagel asked what it is like to be a bat (1974): science could tell us everything about echolocation without telling us how it feels. Frank Jackson’s Mary knows all the physics of colour but has never seen red. Does she learn something new when she does?', '托马斯·内格尔问：成为一只蝙蝠是什么感觉（1974年）？科学可以告诉我们关于回声定位的一切，却无法告诉我们那是什么感觉。弗兰克·杰克逊笔下的玛丽知道所有关于颜色的物理知识，却从未见过红色。当她看到红色时，她学到了新东西吗？'],
         try: ['Try to describe the taste of coffee to someone who has never tasted it. What gets lost?', '试着向一个从未尝过咖啡的人描述它的味道。丢失了什么？'] },
       { t: ['The hard problem', '困难问题'], k: ['hard-problem', 'explanatory-gap', 'philosophical-zombie'], p: ['chalmers'],
-        txt: ['David Chalmers (1995) separated the “easy” problems of explaining how the brain processes information from the hard problem: why any of it is accompanied by experience at all. Could there be a “zombie” that behaves exactly like you with no inner experience?', '大卫·查尔默斯（1995年）把解释大脑如何处理信息的“容易”问题与困难问题区分开来：为什么这一切都伴随着经验？会不会有一个行为与你完全一样、却毫无内在经验的“僵尸”？'],
+        txt: ['David Chalmers (1995) separated the “easy” problems of explaining how the brain processes information from the hard problem: why any of it is accompanied by experience at all. Could there be a “zombie” that behaves exactly like you with no inner experience?', '大卫·查默斯（1995年）把解释大脑如何处理信息的“容易”问题与困难问题区分开来：为什么这一切都伴随着经验？会不会有一个行为与你完全一样、却毫无内在经验的“僵尸”？'],
         try: ['Is a zombie twin of you even imaginable? Write down your gut answer and one reason.', '你的僵尸双胞胎是可以想象的吗？写下你的直觉答案和一条理由。'] },
       { t: ['Can machines think?', '机器能思考吗？'], k: ['chinese-room', 'computational-theory-mind', 'extended-mind'], p: ['turing', 'searle', 'chalmers'], r: 'sep-chinese-room',
-        txt: ['Turing (1950) proposed judging machine intelligence by conversation. Searle’s Chinese room (1980) replied that following rules for symbols is not understanding them. And Clark and Chalmers asked whether a notebook, or a phone, can be part of your mind.', '图灵（1950年）提议通过对话来判断机器智能。塞尔的中文屋（1980年）回应说，遵循符号规则并不等于理解它们。克拉克和查尔默斯则追问：一本笔记本或一部手机，能否成为你心灵的一部分？'],
+        txt: ['Turing (1950) proposed judging machine intelligence by conversation. Searle’s Chinese room (1980) replied that following rules for symbols is not understanding them. And Clark and Chalmers asked whether a notebook, or a phone, can be part of your mind.', '图灵（1950年）提议通过对话来判断机器智能。塞尔的中文屋（1980年）回应说，遵循符号规则并不等于理解它们。克拉克和查默斯则追问：一本笔记本或一部手机，能否成为你心灵的一部分？'],
         try: ['When you chat with an AI system, does it understand you? What would convince you either way?', '当你和一个人工智能系统聊天时，它理解你吗？什么能让你相信它理解或不理解？'] }
     ] },
 
@@ -154,7 +154,7 @@ EM.paths = [
     d: ['Why obey the state? How free should we be? What is a fair society? The classic answers, from Hobbes to Rawls.', '为什么要服从国家？我们应当有多自由？什么是公平的社会？从霍布斯到罗尔斯的经典回答。'],
     days: [
       { t: ['Life without government', '没有政府的生活'], k: ['state-of-nature', 'social-contract'], p: ['hobbes'], r: 'hobbes-leviathan',
-        txt: ['Hobbes, writing after the English Civil War, imagined life without a state as “solitary, poor, nasty, brutish, and short”. We agree to obey a sovereign for the sake of peace.', '霍布斯在英国内战之后写作，他想象没有国家的生活是“孤独、贫困、卑污、残忍而短寿”的。为了和平，我们同意服从一个主权者。'],
+        txt: ['Hobbes, writing in the shadow of the English Civil War, imagined life without a state as “solitary, poor, nasty, brutish, and short”. We agree to obey a sovereign for the sake of peace.', '霍布斯在英国内战的阴影下写作，他想象没有国家的生活是“孤独、贫困、卑污、残忍而短寿”的。为了和平，我们同意服从一个主权者。'],
         try: ['If all laws vanished tomorrow, what would you worry about first?', '如果明天所有的法律都消失了，你首先会担心什么？'] },
       { t: ['Natural rights and consent', '自然权利与同意'], k: ['natural-rights', 'consent-of-governed', 'labour-theory-property'], p: ['locke'], r: 'locke-treatise',
         txt: ['Locke held that people have natural rights to life, liberty and property before any government. Governments exist to protect them, rest on the consent of the governed, and may be resisted if they become tyrannical.', '洛克认为，人在任何政府存在之前就拥有生命、自由与财产的自然权利。政府的存在是为了保护这些权利，建立在被统治者的同意之上，如果它变得暴虐，人们可以反抗。'],

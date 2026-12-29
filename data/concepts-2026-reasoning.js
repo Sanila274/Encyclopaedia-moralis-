@@ -77,7 +77,7 @@ EM.addConcepts('fallacy', [
       '用来结束讨论或压下疑问、而不是回答问题的套话，例如“事情就是这样”或“凡事皆有缘由”。精神病学家罗伯特·杰伊·利夫顿在1961年研究“思想改造”时为其命名。'],
     ex: ['When a student asks why a rule exists, the teacher answers, “Rules are rules,” and moves on.',
       '一名学生问某条规定为什么存在，老师回答：“规定就是规定。”然后便继续讲课。'],
-    p: [], r: ['red-herring', 'appeal-to-tradition'] },
+    p: [], r: ['red-herring', 'appeal-to-tradition'], x: ['begging-the-question'] },
   { id: 'two-wrongs', l: 1, n: ['Two wrongs make a right', '以错制错'],
     d: ['Arguing that a wrong act is justified because someone else did something wrong first. Another person’s wrongdoing may explain a reaction, but it does not make an otherwise wrong act right.',
       '论证某个错误行为是正当的，理由是别人先做了错事。别人的过错或许能解释一个人的反应，却不能让一个本来错误的行为变成正确的。'],
@@ -86,7 +86,7 @@ EM.addConcepts('fallacy', [
     p: [], r: ['tu-quoque', 'whataboutism'] },
   { id: 'bulverism', l: 2, n: ['Bulverism', '布尔弗主义'],
     d: ['Assuming that an opponent is wrong and then explaining why they hold the view (their motives, background or psychology) instead of showing that it is wrong. C. S. Lewis named it in 1941 after an imaginary Ezekiel Bulver, who learned that you can “refute” anyone by explaining how they came to be so silly.',
-      '先假定对手是错的，然后去解释他们为何持有这种观点（动机、背景或心理），而不是证明这个观点是错的。C. S. 路易斯在1941年以一个虚构人物以西结·布尔弗命名它：布尔弗发现，只要解释对方是怎么变得如此愚蠢的，就能“驳倒”任何人。'],
+      '先假定对手是错的，然后去解释他们为何持有这种观点（动机、背景或心理），而不是证明这个观点是错的。C·S·路易斯在1941年以一个虚构人物以西结·布尔弗命名它：布尔弗发现，只要解释对方是怎么变得如此愚蠢的，就能“驳倒”任何人。'],
     ex: ['“You only think the tax is unfair because you’re rich.” Nothing is said about whether the tax is fair.',
       '“你认为这项税不公平，只是因为你有钱。”至于这项税是否公平，却只字未提。'],
     p: [], r: ['ad-hominem', 'genetic-fallacy', 'begging-the-question'] },
@@ -119,7 +119,7 @@ EM.addConcepts('fallacy', [
       '通过煽动对某人的怨恨或不满来说服人们拒绝一个主张或采取行动，而不是就主张本身给出理由。'],
     ex: ['“Don’t vote for the new park. The people who proposed it never helped us when our street flooded.”',
       '“别投票支持新公园。提出这个方案的人在我们街道被淹时从没帮过我们。”'],
-    p: [], r: ['appeal-to-emotion', 'ad-hominem', 'ressentiment'] }
+    p: [], r: ['appeal-to-emotion', 'ad-hominem', 'ressentiment'], x: ['genetic-fallacy'] }
 ]);
 
 EM.addConcepts('logic', [
@@ -155,7 +155,7 @@ EM.addConcepts('logic', [
     p: ['socrates', 'gettier'], r: ['gettier-problem', 'socratic-method', 'falsifiability'] },
   { id: 'modal-logic', l: 2, n: ['Modal logic', '模态逻辑'],
     d: ['The logic of necessity and possibility (“it must be that…”, “it could be that…”). C. I. Lewis began its modern study in 1912, and Saul Kripke gave it a “possible worlds” semantics around 1959–63: necessary means true in all accessible worlds, possible means true in at least one.',
-      '关于必然性与可能性（“必定……”“可能……”）的逻辑。C. I. 刘易斯于1912年开创了它的现代研究，索尔·克里普克在约1959至1963年间为它提供了“可能世界”语义：必然就是在所有可及世界中为真，可能就是至少在一个可及世界中为真。'],
+      '关于必然性与可能性（“必定……”“可能……”）的逻辑。C·I·刘易斯于1912年开创了它的现代研究，索尔·克里普克在约1959至1963年间为它提供了“可能世界”语义：必然就是在所有可及世界中为真，可能就是至少在一个可及世界中为真。'],
     ex: ['“Two plus two is four” could not have been otherwise, but “Paris is the capital of France” could have been. How do we reason precisely about that difference?',
       '“二加二等于四”不可能是别的样子，而“巴黎是法国首都”本可以不是这样。我们如何精确地推理这种区别？'],
     p: ['kripke', 'lewis'], r: ['possible-worlds', 'rigid-designator'] },
@@ -185,7 +185,7 @@ EM.addConcepts('logic', [
     p: [], r: ['bayesianism', 'base-rate-fallacy', 'gamblers-fallacy'] },
   { id: 'berry-paradox', l: 3, n: ['Berry paradox', '贝里悖论'],
     d: ['Consider “the smallest positive integer not definable in under sixty letters”. That phrase has fewer than sixty letters, yet it defines that number. Russell published it in 1906, crediting the librarian G. G. Berry. It shows the trouble with self-reference in talk about definability.',
-      '考虑“不能用少于六十个字母定义的最小正整数”。这个短语的英文原文不到六十个字母，却定义了那个数。罗素在1906年发表了它，并归功于图书馆员G. G. 贝里。它揭示了在谈论可定义性时自我指涉带来的麻烦。'],
+      '考虑“不能用少于六十个字母定义的最小正整数”。这个短语的英文原文不到六十个字母，却定义了那个数。罗素在1906年发表了它，并归功于图书馆员G·G·贝里。它揭示了在谈论可定义性时自我指涉带来的麻烦。'],
     ex: ['A puzzle book asks for “the smallest number that cannot be described in this book.” The request itself is in the book.',
       '一本谜题书要求找出“本书中无法描述的最小的数”。可这个要求本身就写在这本书里。'],
     p: ['russell'], r: ['liar-paradox', 'russells-paradox', 'grelling-paradox'] },

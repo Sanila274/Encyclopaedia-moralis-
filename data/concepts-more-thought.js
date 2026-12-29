@@ -56,7 +56,7 @@ EM.addConcepts('thought', [
     p: [], r: ['bayesianism', 'simulation-argument', 'newcombs-problem'] },
   { id: 'pascals-mugging', l: 3, n: ['Pascal’s mugging', '帕斯卡抢劫'],
     d: ['A puzzle for expected-value reasoning, named by Eliezer Yudkowsky and developed by Nick Bostrom (2009): a mugger with no weapon promises an astronomically large reward tomorrow if you hand over your wallet. However unlikely the promise, the reward can be made so huge that the expected value says pay.',
-      '一个关于期望值推理的难题，由埃利泽·尤德考斯基命名，经尼克·博斯特罗姆（2009年）发展：一个没带武器的劫匪承诺，只要你交出钱包，明天就给你天文数字般的回报。无论这个承诺多么不可能，回报都可以大到让期望值告诉你应该给钱。'],
+      '一个关于期望值推理的难题，由埃利泽·尤德科夫斯基命名，经尼克·博斯特罗姆（2009年）发展：一个没带武器的劫匪承诺，只要你交出钱包，明天就给你天文数字般的回报。无论这个承诺多么不可能，回报都可以大到让期望值告诉你应该给钱。'],
     ex: ['A stranger says that if you give him £10 he will use magic powers to give you a billion years of bliss; the odds are tiny, but the payoff is so vast that the maths says yes.',
       '一个陌生人说，只要你给他10英镑，他就会用魔力赐予你十亿年的极乐；几率微乎其微，可回报大到数学告诉你应该答应。'],
     p: ['bostrom'], r: ['pascals-wager', 'st-petersburg-paradox', 'bayesianism'] },

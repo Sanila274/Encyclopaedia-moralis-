@@ -68,7 +68,7 @@ EM.addPhilosophers({
     b: ['English moral philosopher at Oxford who held that moral judgements are universalisable prescriptions, a kind of command that binds the speaker in all similar cases, and argued that this leads to a form of preference utilitarianism. Peter Singer was his student.',
       '牛津的英国道德哲学家，主张道德判断是可普遍化的规定，即在所有相似情形下都约束说话者本人的命令，并论证这会导向一种偏好功利主义。彼得·辛格是他的学生。'],
     w: [['The Language of Morals', '《道德语言》', 1952], ['Freedom and Reason', '《自由与理性》', 1963], ['Moral Thinking', '《道德思维》', 1981]], inf: ['kant', 'mill'] },
-  smart: { n: ['J. J. C. Smart', 'J. J. C. 斯马特'], y: [1920, 2012], s: ['Physicalism; act utilitarianism', '物理主义；行为功利主义'],
+  smart: { n: ['J. J. C. Smart', 'J·J·C·斯马特'], y: [1920, 2012], s: ['Physicalism; act utilitarianism', '物理主义；行为功利主义'],
     b: ['British-born Australian philosopher who defended the mind–brain identity theory (“Sensations and Brain Processes”) and act utilitarianism, debating Bernard Williams in Utilitarianism: For and Against.',
       '生于英国的澳大利亚哲学家，捍卫心脑同一论（《感觉与大脑过程》）和行为功利主义，并在《功利主义：赞成与反对》中与伯纳德·威廉斯展开辩论。'],
     w: [['Sensations and Brain Processes', '《感觉与大脑过程》', 1959], ['Utilitarianism: For and Against (with Williams)', '《功利主义：赞成与反对》（与威廉斯合著）', 1973]], inf: ['ryle', 'bentham'] },

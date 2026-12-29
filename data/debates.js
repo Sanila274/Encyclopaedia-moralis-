@@ -6,7 +6,7 @@ EM.debates = [
   { id: 'lying-murderer', c: 'ethics', k: ['lying', 'murderer-at-the-door', 'categorical-imperative', 'utilitarianism'],
     q: ['May you lie to a murderer who asks where your friend is hiding?', '凶手问你朋友藏在哪里时，你可以撒谎吗？'],
     intro: ['A friend runs into your house to hide. A man with a knife knocks and asks if your friend is inside. Kant discussed this very case in 1797, replying to the French writer Benjamin Constant.',
-      '一位朋友跑进你家躲藏。一个拿刀的人敲门，问你朋友是否在里面。康德在1797年回应法国作家本杰明·贡斯当时，讨论的正是这个案例。'],
+      '一位朋友跑进你家躲藏。一个拿刀的人敲门，问你朋友是否在里面。康德在1797年回应法国作家邦雅曼·贡斯当时，讨论的正是这个案例。'],
     a: { p: 'kant', stance: ['No. Lying is always wrong, whatever the consequences.', '不可以。无论后果如何，撒谎总是错的。'],
       points: [
         ['A maxim of lying when convenient cannot be willed as a universal law: if everyone lied, no one would believe statements, and lying itself would be impossible.', '“在方便时撒谎”这条准则无法被意愿为普遍法则：如果人人都撒谎，就没有人会相信任何陈述，撒谎本身也就不可能了。'],
@@ -160,7 +160,7 @@ EM.debates = [
       points: [
         ['Reason and objective proof can never settle the deepest questions of how to live.', '理性与客观证明永远无法解决如何生活这一最深刻的问题。'],
         ['“Subjectivity is truth”: what matters is how a person relates to what they believe, with inwardness and passion.', '“主观性即真理”：重要的是一个人以内在性和激情与其所信之物建立的关系。'],
-        ['Abraham, ready to sacrifice Isaac in Fear and Trembling (1843), shows a faith that goes beyond ethics and understanding.', '在《恐惧与战栗》（1843年）中，准备献祭以撒的亚伯拉罕展现了一种超越伦理与理解的信仰。']] },
+        ['Abraham, ready to sacrifice Isaac in Fear and Trembling (1843), shows a faith that goes beyond ethics and understanding.', '在《恐惧与颤栗》（1843年）中，准备献祭以撒的亚伯拉罕展现了一种超越伦理与理解的信仰。']] },
     b: { p: 'camus', stance: ['No. The leap is “philosophical suicide”. We should live with the absurd, in revolt.', '不。这种跳跃是“哲学自杀”。我们应当在反抗中与荒诞共存。'],
       points: [
         ['The absurd is the clash between our demand for meaning and the silence of the world. Neither side can be dropped.', '荒诞是我们对意义的要求与世界的沉默之间的冲突。双方都不能被抛弃。'],
@@ -225,7 +225,7 @@ EM.debates = [
         ['Reason tells us what is true and how to get what we want, but it cannot by itself make us want anything.', '理性告诉我们什么是真的，以及如何得到我们想要的东西，但它本身无法让我们想要任何东西。'],
         ['Look at a wilful murder as hard as you like: you will find only facts until you turn to the feeling of disapproval in your own breast.', '你可以尽力审视一桩蓄意谋杀：你只会发现事实，直到你转向自己内心的不赞同之情。'],
         ['You cannot get an “ought” from an “is” by reasoning alone.', '单凭推理，你无法从“是”推出“应当”。']],
-      quote: { t: ['Reason is, and ought only to be the slave of the passions.', '理性是并且应当仅仅是激情的奴隶。'], w: ['A Treatise of Human Nature (1739–40), book 2, part 3, section 3', '《人性论》（1739至1740年）第二卷第三部分第三节'] } },
+      quote: { t: ['Reason is, and ought only to be the slave of the passions.', '理性是、并且也只应该是激情的奴隶。'], w: ['A Treatise of Human Nature (1739–40), book 2, part 3, section 3', '《人性论》（1739至1740年）第二卷第三章第三节'] } },
     b: { p: 'kant', stance: ['Reason. The moral law is given by reason and binds every rational being.', '理性。道德法则由理性给出，约束每一个理性存在者。'],
       points: [
         ['Feelings vary between people and moments; morality must hold necessarily and universally.', '情感因人因时而异；道德必须必然而普遍地成立。'],

@@ -32,10 +32,10 @@ EM.addConcepts('aesthetics', [
       '当我们关注某物的外观、声音或感受，而不是它的用途时所获得的那种特殊经验。康德把它描述为无利害的愉悦；杜威（《艺术即经验》，1934年）则把它视为被完成并被强化了的日常经验。'],
     ex: ['A builder walking past a half-finished bridge stops, not to check the bolts, but just to look at how its lines curve against the sky.',
       '一位建筑工人路过一座未完工的桥时停下脚步，不是为了检查螺栓，只是为了看它的线条如何在天空下弯曲。'],
-    p: ['kant', 'dewey'], r: ['disinterestedness', 'art-as-experience', 'the-sublime'] },
+    p: ['kant', 'dewey'], r: ['disinterestedness', 'art-as-experience', 'the-sublime'], x: ['formalism-art'] },
   { id: 'definition-of-art', l: 2, n: ['The definition of art', '艺术的定义'],
     d: ['Can art be defined? Morris Weitz (1956) argued, following Wittgenstein, that “art” is an open concept with only family resemblances. In reply, Arthur Danto’s “artworld” and George Dickie’s institutional theory focused on the context that makes an object art.',
-      '艺术能被定义吗？莫里斯·韦茨（1956年）追随维特根斯坦论证说，“艺术”是一个只有家族相似的开放概念。作为回应，阿瑟·丹托的“艺术界”和乔治·迪基的体制论把注意力转向使一个物品成为艺术的语境。'],
+      '艺术能被定义吗？莫里斯·韦茨（1956年）追随维特根斯坦论证说，“艺术”是一个只有家族相似性的开放概念。作为回应，阿瑟·丹托的“艺术界”和乔治·迪基的体制论把注意力转向使一个物品成为艺术的语境。'],
     ex: ['A pile of bricks in a gallery, a cathedral, a pop song and a child’s drawing: what, if anything, do they all share?',
       '画廊里的一堆砖、一座大教堂、一首流行歌和一幅儿童画：它们有什么共同之处，如果有的话？'],
     p: ['danto', 'wittgenstein'], r: ['institutional-theory', 'family-resemblance', 'formalism-art'] },
@@ -44,7 +44,7 @@ EM.addConcepts('aesthetics', [
       '一种日本美学，在不完美、无常和不完整中发现美：风化的木头、不规整的茶碗、石上的青苔。它源于禅宗佛教和茶道，尤以十六世纪的千利休为代表。'],
     ex: ['A potter is offered a perfect machine-made bowl and a slightly lopsided one fired in a wood kiln. She treasures the second.',
       '一位陶艺家面前有一只完美的机制碗和一只在柴窑中烧成、略微歪斜的碗。她珍爱的是后者。'],
-    p: [], r: ['mono-no-aware', 'impermanence', 'koan'] },
+    p: [], r: ['mono-no-aware', 'impermanence', 'koan'], x: ['aura'] },
   { id: 'aesthetic-testimony', l: 3, n: ['Aesthetic testimony', '审美证言'],
     d: ['Can you know that a painting is beautiful just because a reliable critic tells you so, the way you can know a fact about history? Many philosophers, following Kant, think aesthetic judgement requires first-hand experience, unlike most other knowledge.',
       '你能仅仅因为一位可靠的评论家告诉你，就知道一幅画很美吗，就像你可以这样知道一个历史事实那样？许多哲学家追随康德，认为审美判断需要亲身经验，这与大多数其他知识不同。'],
@@ -59,7 +59,7 @@ EM.addConcepts('continental', [
       '保罗·利科（《弗洛伊德与哲学》，1965年）在马克思、尼采和弗洛伊德这三位“怀疑大师”身上发现的共同诠释方式：他们把人们所说和所信的东西解读为对隐藏力量的掩饰：阶级利益、权力意志、无意识欲望。'],
     ex: ['A company says its new policy is “all about customer choice”. A reader asks who really gains from it.',
       '一家公司说它的新政策“完全是为了顾客的选择”。一位读者追问：真正从中得利的是谁？'],
-    p: ['marx', 'nietzsche'], r: ['hermeneutics', 'false-consciousness', 'genealogy'] },
+    p: ['marx', 'nietzsche'], r: ['hermeneutics', 'false-consciousness', 'genealogy', 'critical-theory'] },
   { id: 'intersubjectivity', l: 3, n: ['Intersubjectivity', '主体间性'],
     d: ['The shared world of experience between subjects. Husserl’s Cartesian Meditations (1931) asked how I can experience another person as a subject like me rather than an object; later thinkers such as Merleau-Ponty and Levinas made the relation to others basic to experience itself.',
       '主体之间共享的经验世界。胡塞尔的《笛卡尔式的沉思》（1931年）追问：我如何能把他人体验为像我一样的主体，而不是一个客体？梅洛-庞蒂、列维纳斯等后来的思想家则把与他人的关系视为经验本身的基础。'],
@@ -71,7 +71,7 @@ EM.addConcepts('continental', [
       '结构主义与后结构主义思想（列维-斯特劳斯、巴特、福柯）中的一个主题：现代哲学中那个自由、自觉的个体并不是意义的源头，而是语言、社会结构与历史的产物。福柯在《词与物》（1966年）的结尾说，人将被抹去，“如同大海边沙地上的一张脸”。'],
     ex: ['A writer believes her opinions are entirely her own, until she reads the newspapers and textbooks she grew up with and finds the same phrases.',
       '一位作家相信她的观点完全是她自己的，直到她读到伴随她长大的报纸和课本，发现了同样的措辞。'],
-    p: ['foucault', 'barthes'], r: ['structuralism', 'death-of-the-author', 'episteme'] }
+    p: ['foucault', 'barthes'], r: ['structuralism', 'death-of-the-author', 'episteme'], x: ['ideological-state-apparatus'] }
 ]);
 
 EM.addConcepts('existentialism', [
@@ -140,7 +140,7 @@ EM.addConcepts('eastern', [
       '在儒家思想中，智首先是知人、明辨是非。孟子把“是非之心”视为智之端，即四端之一。孔子说：“知之为知之，不知为不知，是知也”（《论语·为政》）。'],
     ex: ['Asked a question she cannot answer, a respected professor says simply, “I don’t know. Let’s find out.”',
       '被问到一个她答不上来的问题时，一位受人尊敬的教授只说：“我不知道。我们一起查查吧。”'],
-    p: ['confucius', 'mencius'], r: ['four-sprouts', 'socratic-ignorance', 'ren'] },
+    p: ['confucius', 'mencius'], r: ['four-sprouts', 'socratic-ignorance', 'ren'], x: ['junzi'] },
   { id: 'tian', l: 2, n: ['Tian (Heaven)', '天'],
     d: ['A central and changing idea in Chinese thought: a supreme power that grants the mandate to rule (Zhou dynasty), a moral order that Confucius trusted, and in Xunzi simply the regular workings of nature, which do not respond to human wishes.',
       '中国思想中一个核心而不断变化的观念：授予统治天命的至高力量（周代），孔子所信赖的道德秩序，而在荀子那里，天只是自然的规律运行，不会回应人的愿望。'],

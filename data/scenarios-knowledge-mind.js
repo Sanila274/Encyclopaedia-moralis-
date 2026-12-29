@@ -59,8 +59,8 @@ EM.addScenarios([
         '可追溯到柏拉图《泰阿泰德篇》的传统分析认为，知识是**得到辩护的真信念**。**埃德蒙·盖蒂尔**的三页论文（1963年）给出了三个条件都满足、而我们却不会称之为知识的案例，因为信念凭运气才是真的。停走的钟这个例子来自**伯特兰·罗素**（《人类的知识》，1948年），现在被视为一个盖蒂尔案例。**盖蒂尔问题**引发了几十年来补充第四个条件的尝试。分支：认识论。'] },
 
   { id: 'cave-prisoner', k: ['allegory-of-the-cave', 'theory-of-forms'], c: 'ancient', l: 1, p: ['plato', 'socrates'],
-    s: ['Prisoners chained since birth see only shadows on a wall and take them for reality. One is freed, struggles up into the sunlight, and finally sees real things and the sun itself. When he returns to tell the others, they mock him and would kill him if they could.',
-      '一群从出生就被锁住的囚徒只能看到墙上的影子，并把它们当作真实。其中一个被释放了，挣扎着走到阳光下，终于看到了真实的事物和太阳本身。当他回去告诉其他人时，他们嘲笑他，如果可以的话还会杀了他。'],
+    s: ['Prisoners chained since childhood see only shadows on a wall and take them for reality. One is freed, struggles up into the sunlight, and finally sees real things and the sun itself. When he returns to tell the others, they mock him and would kill him if they could.',
+      '一群从小就被锁住的囚徒只能看到墙上的影子，并把它们当作真实。其中一个被释放了，挣扎着走到阳光下，终于看到了真实的事物和太阳本身。当他回去告诉其他人时，他们嘲笑他，如果可以的话还会杀了他。'],
     q: ['In Plato’s allegory, what does the sun represent?', '在柏拉图的寓言中，太阳代表什么？'],
     o: [['The Form of the Good, the source of truth and understanding', '善的理型，真理与理解的源泉'], ['The ruler of the city', '城邦的统治者'], ['Physical light, which science studies', '科学所研究的物理之光'], ['Pleasure, the highest good', '快乐，最高的善']],
     a: 0,
@@ -253,8 +253,8 @@ EM.addScenarios([
     q: ['Whose argument is this, and what is a common objection?', '这是谁的论证？一个常见的反驳是什么？'],
     o: [['Pascal’s wager; the “many gods” objection asks which God to bet on', '帕斯卡的赌注；“诸神”反驳问应该押哪一位神'], ['Anselm’s ontological argument; Gaunilo’s island', '安瑟伦的本体论论证；高尼罗的岛屿'], ['Aquinas’s first way; infinite regress', '阿奎那的第一路；无限倒退'], ['Kierkegaard’s leap; it is too rational', '克尔凯郭尔的信仰的跳跃；它太理性了']],
     a: 0,
-    x: ['**Blaise Pascal**’s wager (*Pensées*, published 1670) treats belief as a decision under uncertainty: infinite gain outweighs finite loss. Pascal adds that one who cannot believe should act as believers do, taking holy water and having masses said, and belief may follow. Objections: the **many gods** problem (which religion?), whether belief can be chosen, and whether God would reward belief held for self-interest. Pascal was a **fideist** in thinking reason cannot prove God. Branch: philosophy of religion.',
-        '**布莱兹·帕斯卡**的赌注（《思想录》，1670年出版）把信仰看作不确定条件下的决策：无限的收益胜过有限的损失。帕斯卡补充说，无法相信的人应当像信徒那样行事，取圣水、请人做弥撒，信仰可能随之而来。反驳包括：**诸神**问题（哪一种宗教？）、信仰能否被选择，以及上帝是否会奖赏出于私利而持有的信仰。帕斯卡认为理性无法证明上帝，在这一点上他是**信仰主义者**。分支：宗教哲学。'] },
+    x: ['**Blaise Pascal**’s wager (*Pensées*, published 1670) treats belief as a decision under uncertainty: infinite gain outweighs finite loss. Pascal adds that one who cannot believe should act as believers do, taking holy water and having masses said, and belief may follow. Objections: the **many gods** problem (which religion?), whether belief can be chosen, and whether God would reward belief held for self-interest. Because he held that reason alone cannot settle whether God exists, Pascal is often called a **fideist**. Branch: philosophy of religion.',
+        '**布莱兹·帕斯卡**的赌注（《思想录》，1670年出版）把信仰看作不确定条件下的决策：无限的收益胜过有限的损失。帕斯卡补充说，无法相信的人应当像信徒那样行事，取圣水、请人做弥撒，信仰可能随之而来。反驳包括：**诸神**问题（哪一种宗教？）、信仰能否被选择，以及上帝是否会奖赏出于私利而持有的信仰。帕斯卡认为仅凭理性无法断定上帝是否存在，因此常被称为**信仰主义者**。分支：宗教哲学。'] },
 
   { id: 'euthyphro-command', k: ['euthyphro', 'divine-command-theory'], c: 'religion', l: 2, p: ['plato', 'socrates'],
     s: ['A preacher says: “Things are good simply because God commands them.” A student asks: “Then if God commanded cruelty, would cruelty be good? And if God commands things because they are good, isn’t goodness independent of God?”',
