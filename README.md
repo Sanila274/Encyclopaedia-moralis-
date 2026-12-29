@@ -11,7 +11,8 @@
 - **Progress.** Streaks, badges (one per branch, e.g. “Stoic”, “Existentialist”), mastery per concept, bookmarks, concept of the day, and a list of every past question.
 - **Two looks**, switchable any time: a clean dark modern one, and a medieval manuscript with parchment, blackletter, drop caps, page-turn animation and a quill that writes your answer.
 - **English and 中文**, switchable any time. Everything (questions, explanations, dictionary) is written in both. English mode shows English only; Chinese mode adds the English original as a small subtitle.
-- In-app Back button, keyboard shortcuts (1–4, H, Enter, N), built for laptop and desktop screens.
+- **Easy to find your way.** Five menu buttons, at the bottom of a phone screen and at the top on a computer: Home, Quiz, Dictionary, Explore (thinkers, timeline, debates, paths, reads) and Yours (notes, bookmarks, past questions, progress, settings). The Back button returns to the exact place you left. Four text sizes in Settings. On a computer: 1–4, H, Enter and N in the quiz, / to search, ← and → between dictionary entries.
+- **Nothing gets lost.** An unfinished quiz, note, quote card, questionnaire or learning path waits under “Continue where you left off”, even after closing the app. The site can be open in two tabs without one overwriting the other.
 - **Home-screen app.** On iPhone or iPad, open the site in Safari, tap Share, then “Add to Home Screen”. It gets its own icon, opens full screen on the **Idea of the day** page, and works offline once visited (`manifest.webmanifest`, `sw.js`). Android and desktop Chrome offer “Install app”.
 - Login is just a name, stored only on this device (localStorage). Progress can be exported and imported as a file in Settings.
 
@@ -42,6 +43,18 @@ node tools/validate.js
 ```
 
 It reports unknown thinkers or cross-links, missing translations, wrong answer indexes and examples that give away their own answer.
+
+## Checking and publishing a change
+
+`node tools/validate.js` checks the content, `node tools/which-test.js` the philosopher quiz, and
+
+```
+node tools/ui-test.js
+```
+
+uses the site like a person would (about a minute): every page on a phone and a computer, in both looks and both languages, then the quiz, notes, Back, shared links, two tabs and text sizes. Add words to run only some of it, for example `node tools/ui-test.js quiz notes`. It needs Playwright; the first lines of the file say how to install it.
+
+When you publish, raise the number in `CACHE` at the top of `sw.js`. Phones and computers that have the site open then offer a Refresh button for the new version.
 
 ## Logo
 
