@@ -1,11 +1,12 @@
 /* "Which philosopher are you?": the philosophical compass.
-   Each answer places you on one of 24 real philosophical questions ("axes"), from -2 to +2.
+   Every thinker has answered the same questions as the visitor, from their own writings. Where a
+   thinker has no clear documented view, the question is left out for them, so nobody is matched on a guess.
+   Your match with a thinker compares the two sets of answers question by question (js/compass.js).
+   Each question belongs to one of 30 topics ("axes"), used for the map of where you stand and for variety.
+   The next question is the one that best tells apart the thinkers still in the running.
    Religious leaders, clergy, monks, saints and theologians are not among the possible matches, with one exception sanila approved: Berkeley (a bishop), as the classic idealist.
-   Each thinker has a position on the axes where their documented views are clear; where a thinker
-   has no clear view, the axis is left out for them, so they are never matched on a guess.
-   Your match with a thinker is how close you are on the axes you both have, averaged.
-   The next question is the one that best separates the thinkers still in the running.
-   Positions are simplifications of real views and are explained in each thinker's dictionary entries.
+   Adding to it: put new questions at the end of the list and new answers at the end of a question,
+   because saved results remember questions and answers by their place.
    Check with `node tools/validate.js` and `node tools/which-test.js`. */
 EM.compass = {
   axes: {
@@ -27,69 +28,81 @@ EM.compass = {
     P: { n: ['Near or far?', '亲近者还是远方的人？'], lo: ['We owe most to those close to us', '我们对亲近的人负有最多的义务'], hi: ['Everyone counts equally, near or far', '每个人同样重要，无论远近'], kLo: ['care-ethics', 'communitarianism'], kHi: ['cosmopolitanism', 'effective-altruism'] },
     Q: { n: ['System or questions?', '体系还是追问？'], lo: ['Keep questioning; dissolve false problems', '不断追问；消解虚假的问题'], hi: ['Build a complete system', '建立一个完整的体系'], kLo: ['socratic-method', 'language-games'], kHi: ['rationalism', 'absolute-idealism'] },
     R: { n: ['Fixed human nature?', '固定的人性？'], lo: ['No fixed nature: we make ourselves', '没有固定的本性：我们创造自己'], hi: ['There is a fixed human nature', '存在固定的人性'], kLo: ['existence-precedes-essence', 'historical-materialism'], kHi: ['natural-law', 'teleology'] },
-    T: { n: ['Why do people do wrong?', '人为什么作恶？'], lo: ['Because of a bad will or selfish desire', '因为意志败坏或自私的欲望'], hi: ['Because of ignorance or thoughtlessness', '因为无知或不思考'], kLo: ['evil-as-privation', 'akrasia'], kHi: ['virtue-is-knowledge', 'banality-of-evil'] },
+    T: { n: ['Why do people do wrong?', '人为什么作恶？'], lo: ['Because of a bad will or selfish desire', '因为意志败坏或自私的欲望'], hi: ['Because of ignorance, thoughtlessness or hard conditions', '因为无知、不思考或恶劣的环境'], kLo: ['evil-as-privation', 'akrasia'], kHi: ['virtue-is-knowledge', 'banality-of-evil'] },
     U: { n: ['Women and men?', '女性与男性？'], lo: ['Their different roles are natural', '他们不同的角色是自然的'], hi: ['Their roles are made by society and should be equal', '他们的角色由社会造成，应当平等'], kLo: ['natural-law'], kHi: ['feminism', 'woman-as-other'] },
     V: { n: ['After death?', '死后？'], lo: ['Death is the end', '死亡就是终结'], hi: ['The soul goes on', '灵魂继续存在'], kLo: ['death-is-nothing'], kHi: ['immortality-of-soul'] },
     W: { n: ['Do animals count?', '动物重要吗？'], lo: ['Our duties are to people, not animals', '我们的义务是对人的，不是对动物的'], hi: ['Animal suffering counts as much as ours', '动物的痛苦与我们的同样重要'], kLo: ['animal-automata', 'moral-status'], kHi: ['speciesism', 'animal-rights'] },
     X: { n: ['Mind or matter?', '心还是物？'], lo: ['Reality is, at bottom, matter', '实在归根结底是物质'], hi: ['Reality is, at bottom, mind, ideas or spirit', '实在归根结底是心灵、理念或精神'], kLo: ['materialism', 'atomism'], kHi: ['absolute-idealism', 'subjective-idealism'] },
-    Y: { n: ['Reality or appearance?', '实在还是表象？'], lo: ['We only know how things appear to us', '我们只知道事物向我们显现的样子'], hi: ['We can know the world as it really is', '我们能认识世界的本来面目'], kLo: ['phenomena-noumena', 'indirect-realism'], kHi: ['direct-realism', 'common-sense-philosophy'] }
+    Y: { n: ['Reality or appearance?', '实在还是表象？'], lo: ['We only know how things appear to us', '我们只知道事物向我们显现的样子'], hi: ['We can know the world as it really is', '我们能认识世界的本来面目'], kLo: ['phenomena-noumena', 'indirect-realism'], kHi: ['direct-realism', 'common-sense-philosophy'] },
+    Z: { n: ['Pleasure or something higher?', '快乐，还是更高的价值？'], lo: ['A good life is a pleasant life', '好的生活就是快乐的生活'], hi: ['Some things matter more than pleasure', '有些东西比快乐更重要'], kLo: ['hedonism', 'hedonic-calculus'], kHi: ['eudaimonia', 'higher-pleasures'] },
+    FO: { n: ['Force or peace?', '武力还是和平？'], lo: ['Violence is wrong, even for a good cause', '即使为了好的事业，暴力也是错的'], hi: ['Force can be right when the cause is just', '只要事业正义，使用武力可以是正当的'], kLo: ['pacifism', 'satyagraha'], kHi: ['just-war', 'dirty-hands'] },
+    PU: { n: ['Punish or heal?', '惩罚还是治愈？'], lo: ['Wrongdoers deserve to be punished', '作恶者理应受到惩罚'], hi: ['Heal people, and change what drives them to crime', '治愈人，并改变驱使人犯罪的原因'], kLo: ['retributivism'], kHi: ['hard-determinism'] },
+    CO: { n: ['Alone or together?', '独自还是共同？'], lo: ['A person comes before any group', '个人先于任何群体'], hi: ['Our bonds with others make us who we are', '与他人的联系使我们成为自己'], kLo: ['crowd-is-untruth', 'separateness-of-persons'], kHi: ['communitarianism', 'ren'] },
+    S: { n: ['How far can science go?', '科学能走多远？'], lo: ['The questions that matter most lie beyond science', '最重要的问题在科学之外'], hi: ['Science can answer every real question', '科学能回答一切真正的问题'], kLo: ['is-ought', 'leap-of-faith'], kHi: ['verificationism', 'naturalised-epistemology'] },
+    AR: { n: ['Art: lesson or beauty?', '艺术：教化还是美？'], lo: ['Art should teach what is true and good', '艺术应当教人真与善'], hi: ['Beauty needs no further purpose', '美不需要别的目的'], kLo: ['mimesis', 'banishing-the-poets'], kHi: ['art-for-arts-sake', 'disinterestedness'] }
   },
 
-  /* Positions: axis letter + value, from -2 to 2. Only views the thinker clearly held. */
+  /* How each thinker would answer: question id + answer letter (a is the first answer), taken from the works
+     named at the end of the line. A star marks the views a thinker is best known for; these count double.
+     No entry means no clear documented view on that question. */
   thinkers: {
-    socrates: 'B2 C1 D-1 F1 G1 H1 L2 M-1 N1 O1 Q-1 T2 V1',
-    plato: 'A-1 B2 C2 D2 F2 G1 I2 K2 L2 N1 O1 Q2 R1 T1 U1 V2 X2 Y1',
-    aristotle: 'A-1 B2 C-1 D2 E1 F0 G1 H1 I1 J-1 K2 L2 M1 N2 O1 P-2 Q2 R2 T-1 U-2 V-1 W-1 X0 Y2',
-    diogenes: 'B1 I-2 L1 M-2 N-1 P1 Q-1',
-    epicurus: 'A1 B0 C-2 D1 E1 G-1 K-2 L1 M-1 N-2 O1 P-1 Q1 V-2 X-2 Y1',
-    'marcus-aurelius': 'A-1 B2 C1 D1 E-1 G2 H1 I1 K2 L2 M1 N2 O1 P2 V-1 X-1',
-    confucius: 'A-1 B2 G1 H0 I1 J-1 K1 M2 N2 O1 P-2 R1 U-1',
-    mencius: 'A-1 B2 G1 H2 I0 J1 K1 M2 N2 O1 P-2 R2 T1',
-    xunzi: 'A-1 B2 G-1 H-2 I1 L2 M2 N2 R2 T-1',
-    mozi: 'A2 B-1 G1 I1 J1 M-2 N2 P2',
-    'han-fei': 'A1 B-2 H-2 I2 M-2 N2 R2 T-1',
-    laozi: 'D-1 H1 I-2 K1 L-1 M-2 N-1 O1',
-    zhuangzi: 'D-2 E-1 F-1 I-2 L-1 M-2 N-2 O2 Q-1 Y-1',
-    'wang-yangming': 'B2 C1 H2 K1 M1 N2 X2',
-    avicenna: 'C2 D2 F2 G2 L2 Q2 V2',
-    montaigne: 'D-1 F-1 L-1 M1 N-1 O1 Q-1 W1 Y-1',
-    machiavelli: 'A2 B-1 H-2 I1 N2 R2 T-1',
-    hobbes: 'C-1 E-2 F-1 H-2 I2 K-2 L-1 R2 T-1 X-2 Y-1',
-    descartes: 'C2 D2 E2 F2 G2 L2 M-1 N-1 Q2 V1 W-2 X0 Y1',
-    pascal: 'D-1 G2 H-1 L-2 M1 O-1 Q-1 V2',
-    spinoza: 'C2 D2 E-2 F-1 G0 I-1 K-1 L2 M-1 O1 Q2 T1 V0 W-2 X0 Y2',
-    locke: 'C-2 D0 F1 G1 H1 I-1 J-1 L2 M-1 N1 V1 X-1 Y-1',
-    hume: 'A1 C-2 D-1 E-1 F-2 G-1 H1 I0 J-1 L-2 M1 O1 P-1 R2 V-2 Y-1',
-    rousseau: 'E1 G1 H2 J2 L-1 M-1 N2 O0 R-1 T1 U-2 V1 W1',
-    kant: 'A-2 B-1 C1 D1 E2 F1 G1 H-1 L2 M-1 P2 Q2 R1 T-1 V1 W-1 X1 Y-2',
-    bentham: 'A2 B-2 G-1 L1 M-1 P2 W2',
-    wollstonecraft: 'B1 G1 I-1 J1 L2 M-2 N1 U2 V1',
-    hegel: 'D2 G1 K2 M1 N1 O1 Q2 R-1 X2 Y2',
-    mill: 'A2 B-1 C-2 D-1 E-1 G-1 H0 I-2 J1 L1 M-1 N1 O1 P2 U2 W1',
-    schopenhauer: 'E-2 G-2 H-1 K-1 L-1 N-2 O-2 P2 Q2 U-2 W2 X2 Y-2',
-    kierkegaard: 'D-1 E2 F1 G2 L-2 M-1 N-2 O-1 Q-1 V2',
-    marx: 'C-1 E-1 G-2 J2 K-1 M-2 N2 O1 P1 R-1 U1 X-2',
-    nietzsche: 'E-1 F-2 G-2 J-2 K-2 L-1 M-2 N-1 O2 P-1 Q-1 R-1 V-2 Y-2',
-    kropotkin: 'G-2 H2 I-2 J2 M-1 N2',
-    james: 'D-1 E1 G1 L-1 O1 Q-1',
-    dewey: 'D-1 G-1 M-1 N2 O1 Q-1 X-1',
-    gandhi: 'A-2 G2 I-1 J1 N2 O1 P2 W2',
-    wittgenstein: 'D1 F-1 M1 Q-2',
-    sartre: 'E2 F-1 G-2 K-2 M-1 N2 O-1 R-2 T-1 V-2',
-    beauvoir: 'E2 G-2 J1 K-2 M-2 N2 R-2 U2 V-2',
-    camus: 'A-1 D-1 G-2 I-1 K-2 M-1 N1 O-1 P1 Q-1 R1 V-2',
-    arendt: 'E1 I-1 L1 N2 R-1 T2',
-    leibniz: 'C2 D2 F2 G2 K2 O2 Q2 X2 Y1',
-    berkeley: 'C-2 D1 F2 G2 I2 V2 X2 Y2',
-    peirce: 'D-1 G1 L1 Q1 X2 Y1',
-    moore: 'A1 D1 G-1 Q-1 X-1 Y2',
-    russell: 'D-1 G-1 I-1 J1 L2 M-1 N2 U2 V-2 Y-1',
-    plotinus: 'F2 G2 K2 L2 N-2 V2 X2',
-    rawls: 'A-1 I-1 J2 L1 M0 N1 P1 Q1',
-    singer: 'A2 B-1 G-2 J2 L1 M-1 N1 P2 W2'
+    socrates: 'A2d B1b D1c* F1a G1b G2b I2c K1b L1a L2a M1c M2b N1b N2b Q1c* Q2c* T1a* T2a V1b V2c Y2c I3b Z1d* Z2d S1d PU1c', // Plato's Apology, Crito, Gorgias, Protagoras, Euthyphro; Xenophon's Memorabilia
+    plato: 'B1a B2a C1a* C2a D1a E1b F1a* F2a G1a G2a I1a I2a J1a K1a K2a L1a L2a N1e N2c Q1a R1a T1a U1b U2a V1a* V2a X2a Y1e* Y2d I3b* X4a* Y3a Z1d Z2d AR1d* PU1c CO1b', // Republic, Phaedo, Meno, Timaeus, Laws
+    aristotle: 'A1c A2d B1a* B2a* C1c C2d D1a D2b E1b E2b F2a G1b G2b H1e H2c I2b J1c J2c K1b* K2b L1a L2b* M1b N1e O1b P1c P2c Q1b Q2b R1a T1c U1d U2d V1c Y1a Y2d W2d FO1b I3b X4c Y3a Z1c Z2c* AR1c PU1c CO1a*', // Nicomachean Ethics, Politics, De Anima, Metaphysics, Poetics
+    diogenes: 'B1a B2a I1d I2d K1b L1a M1d* M2d* O1b P2a* R1a V1d X4d Z1d Z2b* S1d AR1e CO1d*', // Diogenes Laertius, Lives, book 6
+    epicurus: 'A1b B1b B2b C1d C2d D1b D2b E1b F1c G1b G2d K1b K2c L1b L2a M1c N1d* N2d O1b P1c R1a V1d* V2d X1d* X2d X3d Y1a X4d Z1a* Z2b* S1b PU1b', // Letter to Menoeceus, Letter to Herodotus, Principal Doctrines
+    'marcus-aurelius': 'A1d B1a B2b E1c E2d F2c G1a G2c H1a K1a K2a* L1a* L2a M1b N1b N2b O1b P1b P2b* R1a R2a T1a V1d* V2c W1c X2b W2c I3b Z1d Z2d* PU1c CO1a', // Meditations
+    confucius: 'B1a* B2b C1c G1b H1e I1a J1b J2b K1a K2a L1b L2b M1a* M2a* N1a N2b O1b P1d* P2d Q2b R1b R2b U1c V2c W1c W2c FO1b I3b* Z1d Z2d AR1d PU1c CO1a*', // Analects
+    mencius: 'A2d B1a* B2b G1b H1a* H2b I1c J1a* J2b K1a L1b M1b M2b N1a N2b O1b P1d* P2d R1a R2a T1e* U1d W1c W2c FO1b I3b Z1d Z2d PU1d CO1a', // Mencius
+    xunzi: 'A2d B1a B2a* C1c D1b E1b G1d* G2d H1d* H2d* I1a I2a J1c K2c L1a L2a M1a* M2a N1a N2b P1d R1b R2a T1c V1c FO1b I3b Z1d Z2d AR1d PU1b CO1a', // Xunzi, esp. on human nature, Heaven, ritual and music
+    mozi: 'A2b B1c B2d* C1c E1b G1a G2b H2d I1a I2a J1a J2a K1a K2a L1a L2a M1c M2c N1a N2a P1a* P2a* T1c V1a V2b FO1b* I3b Y3c Z2d AR1e* PU1b', // Mozi, esp. on universal love, the will of Heaven, frugality and music
+    'han-fei': 'A2a B1d B2c C1c G1c H1d* H2d I1a* I2a J1d* J2d L1a L2a M1c N1a P2c R2a T1c U1d FO1a I3a* Y3c AR1e PU1b*', // Han Feizi, esp. The Five Vermin and Eminence in Learning
+    laozi: 'D1c G1b G2c H1b H2b I1c J1a J2a K1a K2a M1d M2c N1d* N2d* R1a T1c FO1c* I3d* Z2b* S1d AR1e PU1d CO1d', // Daodejing
+    zhuangzi: 'D1d* D2d* F1d F2c G1b G2c I1d L2c M1d M2c N1d* N2d O1a Q1c W1b Y1d Y2b* FO1c I3d Y3d* Z2b S1d PU1d CO1d', // Zhuangzi
+    'wang-yangming': 'B1a C1a C2a* D1a H1a* H2b K1a K2a L1b M1b M2b N1a N2a* O1b P1d P2b R1a R2a T1c W1b X1a* X2a W2c FO1b Z1d Z2d S1d* AR1d PU1c CO1a', // Instructions for Practical Living
+    avicenna: 'C1b C2a* D1a D2a* E1c F1a* F2a G1a* G2a K1a K2a L1a L2a Q1a* Q2a R1a U1d V1a V2a X3c Y1b Y2d I3b X4c Y3a Z1d Z2c CO1b', // The Healing, The Salvation
+    montaigne: 'A1d B1b B2a C1c D1d* D2d* F1d F2c G1b I1a K1b L2b M1b M2b N1e* O1a O2a* P2a Q1c R1b R2b U1a W1b Y1d Y2b W2c FO1c Y3d* Z2b S1d PU1d CO1d', // Essays
+    machiavelli: 'A1a* A2a B1d B2b C1c E1b H1d* H2d I1b M1a N1a* P2c Q2b R2a T1c FO1a* Z2e PU1b CO1b', // The Prince, Discourses on Livy
+    hobbes: 'C1c C2d D1a E1c* E2c F1c F2c H1c H2d* I1a* I2a K1d Q1a Q2a R2a U1a W1d X1c X2d* X3d Y1c W2d FO1b I3a* X4d S1b PU1b CO1c', // Leviathan, De Cive
+    descartes: 'C1a C2a* D1a* D2a* E1a F1a* F2a G1a G2a L1a L2a M1c M2b N1e N2c Q1a Q2a T1b V1a V2b W1d* X1c X3c* Y1b Y2d W2d X4b Y3a Z1d S1b CO1b', // Meditations, Discourse on the Method, letters to Elisabeth and to More
+    pascal: 'A1d D2c G1a* G2a H1d I1a K1a L1c* L2d* M1b M2b N1d O1c* T1d V1a V2a Z1d Z2d S1d* AR1e', // Pensées
+    spinoza: 'A1d B1b C1a C2a D1a D2a E1d* E2d F2c G1b G2c* I1c I2d* K1b L1a L2a M1c N1e O1b Q1a Q2a* R2a T1b U1d V1b V2c X2b* Y1b Y2d W2d I3c X4b Y3a Z1d Z2c S1b PU1b CO1b', // Ethics, Theological-Political Treatise, Political Treatise
+    locke: 'B1a B2a C1d* C2d D1b D2b F1b F2b* G1a G2b H1e H2b I1d* I2c* J1c* J2b K1a L1a L2a M1c M2b N2b Q1b R1b U1c V1a V2b W1c X1c X3c Y1c Y2c W2c FO1b I3c* X4c Y3a AR1e PU1b CO1c', // Essay Concerning Human Understanding, Two Treatises, Letter Concerning Toleration, Some Thoughts Concerning Education
+    hume: 'A1b B1b C1d C2d* D1c* D2c E1c E2c F1d* F2c G1c G2d H1a I1a I2c J1c K2c L1d* L2c M1b P1c R2a V1d V2c W1c Y1c W2c FO1b I3c X4d Y3a Z2a S1c* AR1b PU1b CO1b', // Treatise, both Enquiries, Essays, Dialogues
+    smith: 'B1b C1c G1b G2b H1a* I1c* I2c J1c J2d* K1a L1c* M1b P1d P2c Q1b R1b R2b T1c V2b FO1b Z2b PU1a CO1b*', // The Theory of Moral Sentiments, The Wealth of Nations
+    rousseau: 'C1c E1b F1a G1b G2b H1b* H2b I1d I2b J1a J2b L1c* L2c M1d* M2c O1b P1c P2c R1c R2c T1e* U1d U2d V1a V2b W1b X3c W2b I3e* S1d AR1d PU1c CO1d', // Discourse on Inequality, Social Contract, Emile
+    kant: 'A1d* A2d* B1c B2c C1b* C2b D1a D2a E1a* E2a F1b G1b H1c H2d I1a I2c J2b K2b L1a L2a M1c M2b N2b O2c P1b P2a Q1a R2b T1d T2c U1d U2d V1b V2b W1c X1b* X3b Y1d* W2c I3c X4b Z1d Z2d S1c AR1a PU1a CO1c', // three Critiques, Groundwork, Metaphysics of Morals, Religion
+    burke: 'B1b B2b C1c G1a G2b I1a I2b J1c K1a K2a L1c L2b M1a* M2a* N1a N2b P1d* P2d* Q2b R1b U1d V1a V2b FO1b I3b CO1a*', // Reflections on the Revolution in France, Letters on a Regicide Peace, Appeal from the New to the Old Whigs
+    bentham: 'A1a* A2a B1d* B2d C1c G1c G2d H1c H2c I1c I2c J1b J2b L1a L2a M1c M2c N1a N2b P1a P2b R2b U1b W1a* W2c FO1b I3c X4d Z1a* Z2a* S1b AR1b PU1b* CO1c', // Principles of Morals and Legislation, Rationale of Reward
+    wollstonecraft: 'B1a B2a F1a G1a G2b H1e I1d J1a K1a L1a* L2a M1d* M2c N1a N2b O1b T1a U1a* U2a* V1a V2a W1c Y2d I3c Z1d Z2c PU1d CO1c', // both Vindications, Letters from Sweden, Norway and Denmark
+    hegel: 'B2a C1a D1a G1b I1a I2b J1c K1a L1b M1b M2b N1a O1b P1c P2c Q1a* R1c R2c* U1d U2d X1a X2a* Y1b Y2d I3b Y3b* AR1c PU1a CO1a*', // Phenomenology of Spirit, Philosophy of Right, Encyclopaedia, lectures
+    mill: 'A1b A2b B1c C1d C2d D1c E1c E2c F1d G1c H1e I1c* I2d* J1b J2b L1b L2b M1c M2c N1a N2b O1b P1a P2b Q1b R1b R2c U1a* U2a* V1b V2c W1a Y1c Y2b FO1b I3c X4c Z1c Z2c S1c AR1b PU1b CO1c*', // System of Logic, On Liberty, Utilitarianism, The Subjection of Women, Three Essays on Religion
+    schopenhauer: 'C1b E1d E2d G1d G2d H1d H2d I1a K1d L1c N1e N2d* O1d* O2d* Q1a R2a T1c T2d U1d U2d W1a* X1a X3a* Y1d W2c I3b Z2b S1d AR1b PU1b CO1d', // The World as Will and Representation, On the Basis of Morality, Parerga and Paralipomena
+    kierkegaard: 'D1c E1a* E2a G1a* G2a L1c L2d* M1c M2c N1d O1c P1a Q1c* T1d T2c V1a V2a Z1d Z2d S1d CO1d*', // Fear and Trembling, Concluding Unscientific Postscript, Works of Love, The Sickness unto Death
+    marx: 'C1c E1c E2d G1d G2d H1e I2d J1a* J2a M1d N1a N2a* P2a R1c R2c* T1e* U1a U2a V1c V2d X2c X3d FO1a* I3e Y3c Z1c Z2c S1b PU1d CO1a', // 1844 Manuscripts, Theses on Feuerbach, Communist Manifesto, Capital
+    nietzsche: 'C1c D1c E1d E2d F1d F2c G1d* G2d I1c J1c K1c K2d L1c L2c M1d* M2c N1d O1a* O2a* P2b Q1c R1c R2c U1d U2d V1d V2d Y1d Y2a* FO1a I3b X4d Y3d* Z1c Z2e* S1c AR1b PU1d CO1d', // The Gay Science, Zarathustra, Beyond Good and Evil, On the Genealogy of Morality, Twilight of the Idols
+    kropotkin: 'C1c E2d G1d G2d H1a* H2a* I1d* I2d J1a J2a* M1c M2c N1a N2a O1b P2a T1e U1a U2a X2d FO1b I3d* Z1c Z2c S1a PU1d CO1b', // Mutual Aid, The Conquest of Bread, Modern Science and Anarchism
+    james: 'A1b B2a C1c D1c E1b* F1d F2c G1b K1c L1c L2d* N2b O1b Q1c* V1b V2b X2b Y2b Y3c* Z1c Z2c S1c CO1c', // Principles of Psychology, The Will to Believe, Varieties, Pragmatism
+    dewey: 'A1b B1b C1c D1c D2b F2c G1d G2d H1e I1d I2c J1a J2b K1c L1b L2b M1c M2b N1a N2b O1b Q1c R1b R2c* T1e U1a U2a V1c V2d X2c I3e* X4c Y3c* Z1c Z2c S1b* AR1b* PU1c CO1a FO1b', // Human Nature and Conduct, The Public and Its Problems, Liberalism and Social Action, A Common Faith, Art as Experience
+    gandhi: 'A1d* A2d B1a B2b D1c F1a F2a G1a H1a H2b I1d I2c J1b J2a* K1a K2a L1a M1b M2b N1a N2a* O1b P1c P2b U1b U2c V1a W1a Y2b W2a* FO1d* I3d X4b Z1d Z2d AR1d PU1c CO1b', // Hind Swaraj, Autobiography, articles in Young India and Harijan
+    wittgenstein: 'D1b D2b* F1d G1b K2b L2d M1b N1e Q1d* Q2d* R2b V1d V2c S1d* AR1c', // Tractatus, Philosophical Investigations, On Certainty, Culture and Value
+    sartre: 'A2c B1c D2a E1a* E2a* F1d G1d G2d H1e I1d J1a K1c* L2d M1c M2c N1a N2a O1c R1d* R2d* T2c* U1a V1c V2d FO1a I3e Z1c Z2c AR1c CO1b', // Being and Nothingness, Existentialism Is a Humanism, What Is Literature?
+    beauvoir: 'E1b E2b G1d G2d H1e I1d J1a K1c* M1d* M2c N1a N2a R1d* R2d T2c U1a* U2a* V1c V2d FO1b Z1c Z2c AR1c CO1b', // The Ethics of Ambiguity, The Second Sex
+    camus: 'A2d D1c G1c G2d H1b I1d I2c K1d* K2c* M1c M2c N1b N2a O1a* O2a P1c P2b Q1c R1b R2b T1b V1c V2d FO1c* I3c Z1c S1d AR1c PU1d* CO1b', // The Myth of Sisyphus, The Rebel, The Plague, Reflections on the Guillotine
+    arendt: 'E1b I1d I2c L1b L2a N1a* N2b O1b P2c Q1c R1c R2d T1b* T2a* Y2b FO1c* I3e* Y3a Z1c Z2e S1d AR1a CO1b', // The Human Condition, Eichmann in Jerusalem, On Violence, Between Past and Future
+    leibniz: 'C1a* C2a* D1a E1c F1a F2a G1a G2a K1a K2b L1a L2a N1a O1a* O2b P2a Q1a Q2a* V1a X1a* X2a X3b Y1b Y2b I3b X4b Z2c S1b PU1a', // Discourse on Metaphysics, New Essays, Theodicy, Monadology
+    berkeley: 'A1d A2d B1c C1d C2d* D1b E1b F1a F2a G1a G2b* I1a I2b K1a K2a L1a P2b V1a V2a X1a* X2a X3a* Y1a* Y2d X4d', // Principles of Human Knowledge, Three Dialogues, Passive Obedience
+    peirce: 'C1c D1c* D2b* E1b G1b G2b K1a L1c L2c M1b N1e Q1a V1b X2a* Y1b Y2c X4b Y3e* PU1c CO1a', // The Fixation of Belief, How to Make Our Ideas Clear, The Law of Mind, Collected Papers 1.615-621, later essays
+    moore: 'A1c B1c D1b D2b* E1c G1c G2d M1b N1c* Q1b Q2d X1c X3c Y1a* Y2c X4b Y3a Z1c S1c* AR1a* PU1a', // Principia Ethica, A Defence of Common Sense, Proof of an External World
+    russell: 'A1b B2a C1c D1c D2c F1d F2c G1c* G2d H1e I1c I2d* J1a J2b K1d* K2c L1b L2b M1c M2c N1a N2a* O1b O2a P2a Q1b* U1b U2a V1d V2d W1b X2b Y1c Y2c FO1b I3c X4b Y3a Z1d Z2c S1c* PU1c CO1c', // The Problems of Philosophy, Roads to Freedom, What I Believe, On Education, Autobiography
+    plotinus: 'B1a C1a C2a D1a F1a F2a G1a* G2a K1a K2a L1a L2a N1e* N2d V1a V2a X1a* X2a Y1e* Y2d W2a X4a* Z1d Z2d AR1c CO1d', // Enneads; Porphyry's Life of Plotinus
+    rawls: 'A2d* B1c I1d I2c J1b* J2b* L1b L2b N2b Q1b Q2b U1b U2a W1c FO1b I3c* Z1c Z2c PU1b CO1c', // Two Concepts of Rules, A Theory of Justice, Political Liberalism
+    nozick: 'A2d D1b D2c E1b F2c I1d* I2d J1d* J2d* K1c K2b Q1c W1b W2a FO1b I3d* Z1c* PU1a CO1c*', // Anarchy, State, and Utopia; Philosophical Explanations
+    singer: 'A1a* A2a B1d B2d G1d G2d I2c J1b J2a* K1c K2c L1a L2a M1c M2c N1a N2b P1a* P2a R1b R2b U1b U2a V1c W1a* W2a* FO1b I3c Z1b S1c AR1e' // Famine, Affluence, and Morality; Animal Liberation; Practical Ethics
   },
 
-  /* Each answer moves you on one axis: v from -2 to 2. k: dictionary ideas the answer points to. */
+  /* v: where the answer sits on its topic, from -2 to 2. off: how far it stands to one side of that line,
+     for answers that are not simply between their neighbours. k: dictionary ideas the answer points to. */
   questions: [
     { id: 'A1', a: 'A', q: ['A lie would save a friend from serious trouble, and no one would ever find out. Do you tell it?', '一个谎言能让朋友免于大麻烦，而且永远不会有人发现。你会说这个谎吗？'],
       o: [
@@ -194,7 +207,8 @@ EM.compass = {
         { t: ['Yes: we are born with the beginnings of kindness, and only need to help them grow', '是的：我们生来就有善的萌芽，只需要帮助它们成长'], v: 2, k: ['four-sprouts'] },
         { t: ['Mostly good, but easily spoiled by society', '大体是善的，但很容易被社会败坏'], v: 1, k: ['state-of-nature'] },
         { t: ['Mostly selfish, but we can learn to be good', '大体是自私的，但我们可以学会向善'], v: -1, k: ['psychological-egoism'] },
-        { t: ['Bad: goodness comes only from hard training or strong laws', '本性恶：善只来自刻苦的修习或严厉的法律'], v: -2, k: ['human-nature-bad'] }
+        { t: ['Bad: goodness comes only from hard training or strong laws', '本性恶：善只来自刻苦的修习或严厉的法律'], v: -2, k: ['human-nature-bad'] },
+        { t: ['Neither: we become good or bad through habit, upbringing and choice', '都不是：我们因习惯、教养和选择而变好或变坏'], v: 0, off: 0.6, k: ['tabula-rasa', 'arete'] }
       ] },
     { id: 'H2', a: 'H', q: ['With no laws or police for a whole month, most people would…', '如果整整一个月没有法律和警察，大多数人会……'],
       o: [
@@ -241,7 +255,7 @@ EM.compass = {
     { id: 'K2', a: 'K', q: ['Looking up at the stars, you feel…', '仰望星空，你感到……'],
       o: [
         { t: ['That everything has its place in a great order', '一切都在一个伟大的秩序中有其位置'], v: 2, k: ['logos'] },
-        { t: ['Wonder, and a wish to understand why it is all there', '惊奇，并想弄明白这一切为何存在'], v: 1, k: ['why-something'] },
+        { t: ['Wonder, and a wish to understand why it is all there', '惊奇，并想弄明白这一切为何存在'], v: 0, k: ['why-something'] },
         { t: ['That the universe doesn’t care, so we must care for each other', '宇宙并不在乎，所以我们必须彼此关心'], v: -1, k: ['revolt-camus'] },
         { t: ['That none of it means anything, which is strangely freeing', '这一切都没有任何意义，而这竟然让人感到自由'], v: -2, k: ['nihilism', 'absurdism'] }
       ] },
@@ -275,10 +289,11 @@ EM.compass = {
       ] },
     { id: 'N1', a: 'N', q: ['Where would you rather spend your energy?', '你更愿意把精力花在哪里？'],
       o: [
-        { t: ['In public life: politics, debates, causes', '在公共生活中：政治、辩论、事业'], v: 2, k: ['political-animal'] },
+        { t: ['In public life: politics, debates, causes', '在公共生活中：政治、辩论、社会事业'], v: 2, k: ['political-animal'] },
         { t: ['Helping my community where I can', '尽我所能帮助我的社区'], v: 1, k: ['ren'] },
         { t: ['With a few good friends, away from the noise', '和几个好朋友在一起，远离喧嚣'], v: -1, k: ['aristotelian-friendship'] },
-        { t: ['Living unnoticed, far from politics', '默默无闻地生活，远离政治'], v: -2, k: ['live-unnoticed', 'wu-wei'] }
+        { t: ['Living unnoticed, far from politics', '默默无闻地生活，远离政治'], v: -2, k: ['live-unnoticed', 'wu-wei'] },
+        { t: ['In quiet study, trying to understand things', '安静地钻研，努力理解事物'], v: -1, off: 1, k: [] }
       ] },
     { id: 'N2', a: 'N', q: ['A great injustice is happening in your country. You…', '你的国家正在发生一场巨大的不公。你……'],
       o: [
@@ -348,7 +363,8 @@ EM.compass = {
         { t: ['Because they don’t know any better: no one does wrong on purpose', '因为他们不懂：没有人故意作恶'], v: 2, k: ['virtue-is-knowledge'] },
         { t: ['Mostly ignorance and thoughtlessness', '主要是无知和不思考'], v: 1, k: ['banality-of-evil'] },
         { t: ['Mostly weakness and selfish desire', '主要是软弱和自私的欲望'], v: -1, k: ['akrasia'] },
-        { t: ['Because the will itself turns away from the good', '因为意志本身背离了善'], v: -2, k: ['evil-as-privation'] }
+        { t: ['Because the will itself turns away from the good', '因为意志本身背离了善'], v: -2, k: ['evil-as-privation'] },
+        { t: ['Mostly bad conditions: poverty, injustice, a harsh upbringing', '主要因为恶劣的环境：贫困、不公、严酷的成长经历'], v: 1, off: 1.3, k: ['moral-luck'] }
       ] },
     { id: 'T2', a: 'T', q: ['A clerk helped send thousands to their deaths by filling in forms and following orders. Was he a monster?', '一个文员通过填写表格、服从命令，参与把成千上万的人送向死亡。他是个恶魔吗？'],
       o: [
@@ -382,7 +398,7 @@ EM.compass = {
       o: [
         { t: ['Yes: this life is a preparation for what comes after', '重要：今生是为来世做准备'], v: 2, k: ['immortality-of-soul'] },
         { t: ['It gives hope, and a reason to be good', '它给人希望，以及向善的理由'], v: 1, k: ['moral-argument'] },
-        { t: ['Not much: we should be good either way', '不太重要：无论如何我们都应当向善'], v: -1, k: [] },
+        { t: ['Not much: we should be good either way', '不太重要：无论如何我们都应当向善'], v: 0, k: [] },
         { t: ['Hoping for another life distracts us from the only one we have', '寄望于另一种生命，会让我们分心，忽视我们唯一拥有的生命'], v: -2, k: ['death-of-god'] }
       ] },
     { id: 'W1', a: 'W', q: ['Do animals matter morally as much as people?', '在道德上，动物和人一样重要吗？'],
@@ -418,7 +434,8 @@ EM.compass = {
         { t: ['Yes: in normal conditions we see things as they are', '是的：在正常情况下，我们看到的就是事物本身'], v: 2, k: ['direct-realism'] },
         { t: ['Roughly, and careful thinking can correct the senses', '大致如此，而仔细的思考可以纠正感官'], v: 1, k: ['scientific-realism'] },
         { t: ['We only perceive our own ideas of things, which match them only in part', '我们只感知到自己关于事物的观念，它们与事物只是部分相符'], v: -1, k: ['indirect-realism', 'sense-data'] },
-        { t: ['We can never know things as they are in themselves, only as they appear to us', '我们永远无法认识事物本身，只能认识它们向我们显现的样子'], v: -2, k: ['phenomena-noumena'] }
+        { t: ['We can never know things as they are in themselves, only as they appear to us', '我们永远无法认识事物本身，只能认识它们向我们显现的样子'], v: -2, k: ['phenomena-noumena'] },
+        { t: ['No: the senses show only shadows, but reason can reach what is truly real', '不是：感官只显示影子，但理性能抵达真正真实的东西'], v: 1, off: 1.3, k: ['allegory-of-the-cave', 'theory-of-forms'] }
       ] },
     { id: 'Y2', a: 'Y', q: ['Someone says there are as many truths as there are points of view. You say…', '有人说，有多少种观点，就有多少种真理。你说……'],
       o: [
@@ -433,6 +450,80 @@ EM.compass = {
         { t: ['Eat less of it, and only from animals that were treated well', '少吃一些，而且只吃受到善待的动物'], v: 1, k: ['animal-rights'] },
         { t: ['It is natural, though we should not be cruel', '这是自然的，尽管我们不应残忍'], v: -1, k: ['moral-status'] },
         { t: ['No: animals are there for our use', '不是：动物本来就是供我们使用的'], v: -2, k: ['animal-automata'] }
+      ] },
+    { id: 'FO1', a: 'FO', q: ['Is it ever right to use violence for a just cause?', '为了正义的事业，可以使用暴力吗？'],
+      o: [
+        { t: ['Yes, without hesitation, if that is what winning takes', '可以：如果取胜需要，就毫不犹豫'], v: 2, k: ['dirty-hands', 'political-realism'] },
+        { t: ['Yes, but only as a last resort, against tyranny or attack', '可以，但只能是反抗暴政或抵御侵略的最后手段'], v: 1, k: ['just-war'] },
+        { t: ['Hardly ever: violence mostly breeds more violence, even in a good cause', '几乎不可以：即使事业正当，暴力多半也只会滋生更多暴力'], v: -1, k: ['pacifism'] },
+        { t: ['Never: a good end cannot justify a cruel means', '绝不可以：好的目的不能为残酷的手段辩护'], v: -2, k: ['ahimsa', 'satyagraha', 'pacifism'] }
+      ] },
+    { id: 'I3', a: 'I', q: ['Who should rule?', '应当由谁来统治？'],
+      o: [
+        { t: ['One strong ruler whom everyone obeys', '一位人人服从的强大统治者'], v: 2, k: ['legalism'] },
+        { t: ['The wisest and best people', '最有智慧、最贤德的人'], v: 1, k: ['philosopher-kings'] },
+        { t: ['Whoever the people elect, within limits set by law', '由人民选举产生、并受法律约束的人'], v: -1, k: ['consent-of-governed', 'rule-of-law'] },
+        { t: ['Nobody, or as little government as possible: people can manage their lives together', '没有人，或者政府越小越好：人们能够共同管理自己的生活'], v: -2, k: ['anarchism', 'wu-wei'] },
+        { t: ['The people themselves, deciding together', '人民自己，共同作出决定'], v: -1, off: 1.2, k: ['general-will', 'deliberative-democracy'] }
+      ] },
+    { id: 'X4', a: 'X', q: ['No one has ever drawn a perfect circle. Is there such a thing?', '从来没有人画出过完美的圆。完美的圆存在吗？'],
+      o: [
+        { t: ['Yes, and it is more real than the drawn ones, which are only copies of it', '存在，而且比画出来的圆更真实，它们只是它的摹本'], v: 2, k: ['theory-of-forms'] },
+        { t: ['Yes: it is an eternal truth that any mind can discover', '存在：它是任何心灵都能发现的永恒真理'], v: 1, k: ['a-priori', 'innate-ideas'] },
+        { t: ['Only as an idea, which our minds make by ignoring the flaws in real circles', '只作为观念存在：我们的心灵忽略真实圆形的瑕疵，从而形成了它'], v: -1, k: ['universals'] },
+        { t: ['No: only particular things exist, and the rest is just words', '不存在：只有个别的事物存在，其余的只是词语'], v: -2, k: ['nominalism'] }
+      ] },
+    { id: 'Y3', a: 'Y', q: ['What makes a belief true?', '是什么使一个信念为真？'],
+      o: [
+        { t: ['It matches the facts, whatever anyone thinks', '它符合事实，不管任何人怎么想'], v: 2, k: ['correspondence-truth'] },
+        { t: ['It fits together with everything else we know', '它与我们所知道的其他一切相互融贯'], v: 1, off: 0.8, k: ['coherence-truth'] },
+        { t: ['It works: it guides us well and stands the test of experience', '它行得通：它能很好地引导我们，并经得起经验的检验'], v: -1, k: ['pragmatic-truth'] },
+        { t: ['It is true from a certain point of view; there is no view from nowhere', '它从某个视角来看为真；不存在不带视角的观点'], v: -2, k: ['perspectivism'] },
+        { t: ['Everyone who looked into it for long enough would come to agree on it', '只要探究得足够久，人人最终都会对它达成一致'], v: 0.5, off: 1.2, k: ['pragmatism'] }
+      ] },
+    { id: 'Z1', a: 'Z', q: ['A machine could give you a lifetime of perfect happiness, but none of it would be real. Would you plug in?', '有一台机器能给你一生完美的幸福，但其中没有一样是真实的。你会接入吗？'],
+      o: [
+        { t: ['Yes: if it feels perfect, nothing is missing', '会：如果感觉完美，就什么也不缺'], v: -2, k: ['hedonism', 'experience-machine'] },
+        { t: ['Perhaps: happiness is what counts, though I would worry about who might need me', '也许会：幸福才是最重要的，不过我会担心那些可能需要我的人'], v: -1, k: ['utilitarianism'] },
+        { t: ['No: I want to do real things with real people, not just feel as if I did', '不会：我想和真实的人一起做真实的事，而不只是感觉自己做了'], v: 1, k: ['experience-machine'] },
+        { t: ['No: truth and goodness matter more than being happy', '不会：真与善比快乐更重要'], v: 2, k: ['allegory-of-the-cave'] }
+      ] },
+    { id: 'Z2', a: 'Z', q: ['Which life is best?', '哪种生活最好？'],
+      o: [
+        { t: ['The pleasant one: as much joy and as little pain as possible', '快乐的生活：尽可能多的快乐，尽可能少的痛苦'], v: -2, k: ['hedonism', 'hedonic-calculus'] },
+        { t: ['The calm one: few wants and no fears', '平静的生活：少欲而无惧'], v: -1, k: ['ataraxia'] },
+        { t: ['The active one: using your best abilities to the full', '积极的生活：充分发挥自己最好的能力'], v: 0.8, k: ['eudaimonia'] },
+        { t: ['The upright one, even if it brings you pain', '正直的生活，哪怕会给你带来痛苦'], v: 2, k: ['stoicism', 'yi-righteousness'] },
+        { t: ['The daring one: creating something great, whatever it costs', '敢于冒险的生活：不惜代价去创造伟大的东西'], v: 1.2, off: 1.6, k: ['ubermensch'] }
+      ] },
+    { id: 'S1', a: 'S', q: ['Could science one day answer every question that matters?', '科学有一天能回答所有重要的问题吗？'],
+      o: [
+        { t: ['Yes: any real question is a question for science', '能：任何真正的问题都是科学的问题'], v: 2, k: ['verificationism'] },
+        { t: ['Most of them: even how to live can be studied with scientific methods', '大部分能：连应当怎样生活也可以用科学方法来研究'], v: 1, k: ['pragmatism'] },
+        { t: ['No: it can tell us what is, but never what ought to be', '不能：它能告诉我们事实如何，却永远不能告诉我们应当如何'], v: -1, k: ['is-ought', 'naturalistic-fallacy'] },
+        { t: ['No: even with every scientific answer, the problems of life would be left untouched', '不能：即使有了一切科学答案，人生的问题仍然丝毫没有触及'], v: -2, k: ['leap-of-faith'] }
+      ] },
+    { id: 'AR1', a: 'AR', q: ['What is art for?', '艺术是为了什么？'],
+      o: [
+        { t: ['For its own sake: beauty needs no other reason', '为了它自身：美不需要别的理由'], v: 2, k: ['art-for-arts-sake', 'disinterestedness'] },
+        { t: ['To make life richer, or at least easier to bear', '让生活更丰富，或者至少更容易承受'], v: 1, k: ['aesthetic-experience', 'art-as-experience'] },
+        { t: ['To show us something true about life and the world', '向我们揭示关于生活和世界的某种真相'], v: -1, k: ['mimesis'] },
+        { t: ['To make people better: art that corrupts does harm', '使人变得更好：败坏人心的艺术是有害的'], v: -2, k: ['banishing-the-poets'] },
+        { t: ['Not much: it is a luxury while there is real work to do', '没有多大用处：还有正事要做的时候，它是一种奢侈'], v: -1.6, off: 1.4, k: [] }
+      ] },
+    { id: 'PU1', a: 'PU', q: ['What is the best reason to punish a criminal?', '惩罚罪犯的最好理由是什么？'],
+      o: [
+        { t: ['They deserve it: justice demands it', '他们罪有应得：这是正义的要求'], v: -2, k: ['retributivism'] },
+        { t: ['To scare others off and keep people safe', '震慑他人，保护大家的安全'], v: -0.4, k: ['deterrence-theory'] },
+        { t: ['To teach and heal them, so that they can live well again', '教育和治愈他们，使他们能重新好好生活'], v: 1, k: [] },
+        { t: ['Usually there is none: punishment makes people worse, so change what drives them to crime', '通常没有好理由：惩罚使人变得更坏，应当改变驱使他们犯罪的原因'], v: 2, k: ['hard-determinism'] }
+      ] },
+    { id: 'CO1', a: 'CO', q: ['What would you be without your family, friends and country?', '如果没有家人、朋友和国家，你会是什么？'],
+      o: [
+        { t: ['Nobody: my bonds with others make me who I am', '谁也不是：正是与他人的联系使我成为我'], v: 2, k: ['communitarianism', 'ren'] },
+        { t: ['Much less: we need others to become ourselves', '会失去很多：我们需要他人才能成为自己'], v: 1, k: ['recognition', 'political-animal'] },
+        { t: ['Still me: a person comes before any group', '仍然是我：个人先于任何群体'], v: -1, k: ['liberalism', 'separateness-of-persons'] },
+        { t: ['More myself than ever: the crowd is where people lose themselves', '比任何时候都更是我自己：人正是在人群中迷失自己的'], v: -2, k: ['crowd-is-untruth', 'authenticity'] }
       ] }
   ],
 
@@ -461,16 +552,19 @@ EM.compass = {
     berkeley: ['You think that to be is to be perceived: the things around you are real, but they are ideas, kept in being by minds and in the end by God. Like George Berkeley, you trust experience and common sense, and see no need for an unseen “matter” behind them.', '你认为存在就是被感知：你周围的事物是真实的，但它们是观念，由心灵、并最终由神维持其存在。和乔治·贝克莱一样，你相信经验和常识，认为在它们背后不需要一种看不见的“物质”。'],
     leibniz: ['You believe everything has a reason, that reality is made of countless simple, mind-like units, and that this is the best of all possible worlds. Like Leibniz, you want to bring logic, science and God into one harmonious picture.', '你相信凡事皆有理由，实在由无数单纯的、类似心灵的单元构成，而这个世界是一切可能世界中最好的。和莱布尼茨一样，你想把逻辑、科学和神融入一幅和谐的图景。'],
     peirce: ['You think we find the truth by inquiring together and correcting our mistakes, never by being certain. Like Charles Sanders Peirce, you suspect that matter itself may be a kind of mind that has settled into habits.', '你认为我们是通过共同探究、纠正错误来找到真理的，而不是靠确定无疑。和查尔斯·桑德斯·皮尔士一样，你猜想物质本身也许是一种已经固化为习惯的心灵。'],
-    moore: ['You trust common sense: you know you have hands, and no clever argument will talk you out of it. Like G. E. Moore, you prefer careful, plain analysis, and you value friendship and beauty above all.', '你相信常识：你知道自己有手，没有任何巧妙的论证能让你放弃这一点。和G. E. 摩尔一样，你喜欢细致而朴实的分析，并把友谊和美看得高于一切。'],
+    moore: ['You trust common sense: you know you have hands, and no clever argument will talk you out of it. Like G. E. Moore, you prefer careful, plain analysis, and you value friendship and beauty above all.', '你相信常识：你知道自己有手，没有任何巧妙的论证能让你放弃这一点。和G·E·摩尔一样，你喜欢细致而朴实的分析，并把友谊和美看得高于一切。'],
     russell: ['You want clear thinking, evidence and logic, and you are not afraid to challenge custom, religion or governments. Like Bertrand Russell, you think “the good life is one inspired by love and guided by knowledge”.', '你追求清晰的思考、证据和逻辑，不怕挑战习俗、宗教或政府。和伯特兰·罗素一样，你认为“美好的生活是由爱激发、由知识引导的生活”。'],
     plotinus: ['You sense that everything flows from one source beyond all words, and that the soul can turn inward and return to it. Like Plotinus, you value contemplation above the busy world.', '你感到万物都源于一个超越一切言语的本源，而灵魂可以转向内心，回归于它。和普罗提诺一样，你把沉思看得高于忙碌的尘世。'],
     kropotkin: ['You think cooperation, not just competition, drives life and progress, and that people can organise themselves freely without rulers. Like Kropotkin, you trust mutual aid more than the state.', '你认为驱动生命和进步的不只是竞争，还有合作，人们可以在没有统治者的情况下自由地组织起来。和克鲁泡特金一样，你相信互助胜过相信国家。'],
-    james: ['You judge ideas by the difference they make in life, and you think we sometimes have the right to believe before all the evidence is in. Like William James, you are open-minded, warm and practical.', '你根据观念在生活中造成的差别来评判它们，并认为我们有时有权在证据齐备之前就去相信。和威廉·詹姆士一样，你思想开放、热情而务实。'],
+    james: ['You judge ideas by the difference they make in life, and you think we sometimes have the right to believe before all the evidence is in. Like William James, you are open-minded, warm and practical.', '你根据观念在生活中造成的差别来评判它们，并认为我们有时有权在证据齐备之前就去相信。和威廉·詹姆斯一样，你思想开放、热情而务实。'],
     dewey: ['You see thinking as a tool for solving real problems together, and democracy as a way of life, not just a way of voting. Like John Dewey, you learn by doing and keep testing your ideas.', '你把思考看作共同解决实际问题的工具，把民主看作一种生活方式，而不只是一种投票方式。和约翰·杜威一样，你在做中学，并不断检验你的观念。'],
     gandhi: ['You hold to truth and non-violence even when it is hard, and you believe the way you struggle matters as much as what you win. Like Gandhi, you want change that begins with yourself.', '即使很艰难，你也坚持真理与非暴力，你相信斗争的方式与赢得什么同样重要。和甘地一样，你希望改变从自己开始。'],
     wittgenstein: ['You suspect that many deep puzzles come from the way we use words, and you would rather look closely than build theories. Like Wittgenstein, you think the meaning of a word lies in its use.', '你怀疑许多深奥的难题来自我们使用语言的方式，你宁愿仔细观察，而不是构建理论。和维特根斯坦一样，你认为词的意义在于它的用法。'],
     sartre: ['You believe we are “condemned to be free”: nothing decides for us, and excuses are a way of hiding. Like Sartre, you think we are defined by what we do.', '你相信我们“被判定为自由的”：没有什么替我们作决定，借口只是一种逃避。和萨特一样，你认为我们由我们的所作所为来定义。'],
     arendt: ['You care about thinking for yourself and acting together with others in public. Like Hannah Arendt, you know that great evil can come from people who simply stop thinking.', '你重视独立思考，以及与他人在公共领域中共同行动。和汉娜·阿伦特一样，你知道巨大的恶可能来自那些只是停止了思考的人。'],
-    singer: ['You think suffering matters wherever it happens and whoever feels it, and that we should do the most good we can. Like Peter Singer, you take the child drowning in front of you and the one far away equally seriously.', '你认为痛苦无论发生在哪里、无论谁感受到，都同样重要，而我们应当尽己所能做最多的好事。和彼得·辛格一样，你同样认真地对待眼前溺水的孩子和远方的孩子。']
+    singer: ['You think suffering matters wherever it happens and whoever feels it, and that we should do the most good we can. Like Peter Singer, you take the child drowning in front of you and the one far away equally seriously.', '你认为痛苦无论发生在哪里、无论谁感受到，都同样重要，而我们应当尽己所能做最多的好事。和彼得·辛格一样，你同样认真地对待眼前溺水的孩子和远方的孩子。'],
+    nozick: ['You think people own their lives and their honest earnings, and that nobody may be used for some greater good without their consent. Like Robert Nozick, you want a state that protects rights and otherwise leaves people free, and you would choose a real life over a perfect illusion.', '你认为人们拥有自己的生命和正当所得，未经同意，任何人都不能为了某种更大的利益而被利用。和罗伯特·诺齐克一样，你希望国家只保护权利，其余的让人们自由决定；你宁愿过真实的生活，也不要完美的幻象。'],
+    burke: ['You trust customs and institutions that have stood the test of time, and you would rather repair them than tear them down. Like Edmund Burke, you see society as a partnership between the living, the dead and those yet to be born, and you think love of humankind begins with the “little platoon” closest to you.', '你信任经受住时间考验的习俗与制度，宁愿修补它们，也不愿将其推倒。和埃德蒙·伯克一样，你把社会看作生者、逝者与尚未出生者之间的合作，并认为对人类的爱始于自己身边的“小团体”。'],
+    smith: ['You think morality grows out of sympathy: we imagine ourselves in other people’s place, and learn to see our own conduct as an impartial spectator would. Like Adam Smith, you trust people to manage their own affairs, and you know that peace of mind is worth more than riches.', '你认为道德源于同情：我们设想自己处在他人的位置，并学会像公正的旁观者那样看待自己的行为。和亚当·斯密一样，你相信人们能管好自己的事务，也明白内心的平静比财富更珍贵。']
   }
 };

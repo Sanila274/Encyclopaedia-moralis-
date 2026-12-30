@@ -33,7 +33,7 @@
       quizOpts: null,       // the choices made on the quiz page last time: {type, cats, level, count}
       pathLast: null,       // the learning path worked on last
       lastBackup: null,     // when a backup was last made
-      which: null,          // last "Which philosopher are you?" result: {v: 2, id, top: [[thinker, percent]], answers: [{q, o}], ts}
+      which: null,          // last "Which philosopher are you?" result: {v: 3, id, top: [[thinker, percent]], answers: [{q, o}], ts}
       whichRun: null,       // the questionnaire in progress: {answers, ts}
       votes: {},            // great debates: debateId -> 'a' | 'b' | 'n' (not sure)
       paths: {},            // learning paths: pathId -> [finished day indexes]

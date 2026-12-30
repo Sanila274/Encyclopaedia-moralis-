@@ -125,32 +125,52 @@ Object.entries(EM.optionLinks || {}).forEach(([sid, links]) => {
 });
 EM.scenarios.forEach(s => { if (EM.optionLinks && !EM.optionLinks[s.id]) problems.push(`option links: scenario ${s.id} has none (add it to data/option-links.js)`); });
 Object.keys(EM.philosophers).forEach(id => { if (!onTree[id]) problems.push(`tree: ${id} is on no branch (add it to data/tree.js)`); });
-// "Which philosopher are you?": positions, questions, ideas and portraits all line up
+// "Which philosopher are you?": thinkers' answers, questions, ideas and portraits all line up
 const pair = (x) => Array.isArray(x) && x[0] && x[1];
 if (EM.compass) {
   const C = EM.compass, axes = Object.keys(C.axes), port = Object.assign({}, (EM.whichQuiz || {}).results, C.blurbs);
+  const quiz = m => problems.push('which quiz: ' + m), byId = {};
   axes.forEach(a => {
     const x = C.axes[a];
-    ['n', 'lo', 'hi'].forEach(f => { if (!pair(x[f])) problems.push(`which quiz: axis ${a} missing ${f}`); });
-    [...x.kLo, ...x.kHi].forEach(k => { if (!EM.byId[k]) problems.push(`which quiz: axis ${a} idea ${k} unknown`); });
-    if (!C.questions.some(q => q.a === a)) problems.push(`which quiz: no question for axis ${a}`);
+    ['n', 'lo', 'hi'].forEach(f => { if (!pair(x[f])) quiz(`axis ${a} missing ${f}`); });
+    [...x.kLo, ...x.kHi].forEach(k => { if (!EM.byId[k]) quiz(`axis ${a} idea ${k} unknown`); });
+    if (!C.questions.some(q => q.a === a)) quiz(`no question for axis ${a}`);
   });
-  Object.entries(C.thinkers).forEach(([id, s]) => {
-    if (!EM.philosophers[id]) problems.push(`which quiz: unknown thinker ${id}`);
-    if (!pair(port[id])) problems.push(`which quiz: no portrait for ${id}`);
-    s.trim().split(/\s+/).forEach(t => { const v = Number(t.slice(1)); if (!axes.includes(t[0]) || !(v >= -2 && v <= 2)) problems.push(`which quiz: ${id} bad position ${t}`); });
-    if (s.trim().split(/\s+/).length < 4) problems.push(`which quiz: ${id} has too few positions to match on`);
-  });
-  Object.keys(port).forEach(id => { if (!C.thinkers[id]) problems.push(`which quiz: portrait for ${id}, who is not in the quiz`); });
   C.questions.forEach((q, i) => {
-    if (!axes.includes(q.a)) problems.push(`which quiz: question ${i} unknown axis ${q.a}`);
-    if (!pair(q.q)) problems.push(`which quiz: question ${i} missing a language`);
-    if (q.o.length !== 4) problems.push(`which quiz: question ${i} should have 4 answers`);
+    if (byId[q.id]) quiz(`two questions called ${q.id}`);
+    byId[q.id] = q;
+    if (!axes.includes(q.a)) quiz(`question ${q.id} unknown axis ${q.a}`);
+    if (!pair(q.q)) quiz(`question ${q.id} missing a language`);
+    if (q.o.length < 4 || q.o.length > 5) quiz(`question ${q.id} should have 4 or 5 answers`);
     q.o.forEach((o, j) => {
-      if (!pair(o.t)) problems.push(`which quiz: question ${i} answer ${j} missing a language`);
-      if (!(o.v >= -2 && o.v <= 2)) problems.push(`which quiz: question ${i} answer ${j} bad value`);
-      (o.k || []).forEach(k => { if (!EM.byId[k]) problems.push(`which quiz: question ${i} idea ${k} unknown`); });
+      if (!pair(o.t)) quiz(`question ${q.id} answer ${j} missing a language`);
+      if (!(o.v >= -2 && o.v <= 2) || !((o.off || 0) >= 0 && (o.off || 0) <= 2)) quiz(`question ${q.id} answer ${j} bad value`);
+      (o.k || []).forEach(k => { if (!EM.byId[k]) quiz(`question ${q.id} idea ${k} unknown`); });
     });
+  });
+  // Saved results remember a question by its place in the list, so these must never move or go. Add new ids at the end here too.
+  const ORDER = 'A1 A2 B1 B2 C1 C2 D1 D2 E1 E2 F1 F2 G1 G2 H1 H2 I1 I2 J1 J2 K1 K2 L1 L2 M1 M2 N1 N2 O1 O2 P1 P2 Q1 Q2 R1 R2 T1 T2 U1 U2 V1 V2 W1 X1 X2 X3 Y1 Y2 W2 FO1 I3 X4 Y3 Z1 Z2 S1 AR1 PU1 CO1';
+  if (C.questions.map(q => q.id).join(' ') !== ORDER) quiz('the questions are not in the saved order (add new ones at the end, and to ORDER in tools/validate.js)');
+  Object.entries(C.thinkers).forEach(([id, s]) => {
+    if (!EM.philosophers[id]) quiz(`unknown thinker ${id}`);
+    if (!pair(port[id])) quiz(`no portrait for ${id}`);
+    const seen = {}; let stars = 0;
+    s.trim().split(/\s+/).forEach(t => {
+      const m = /^([A-Z]+\d+)([a-e])(\*?)$/.exec(t), q = m && byId[m[1]];
+      if (!q || !q.o['abcde'.indexOf(m[2])]) return quiz(`${id} has an unknown answer ${t}`);
+      if (seen[m[1]]) quiz(`${id} answers ${m[1]} twice`);
+      seen[m[1]] = 1; if (m[3]) stars++;
+    });
+    if (Object.keys(seen).length < 15) quiz(`${id} has too few answers to match on`);
+    if (stars < 3 || stars > 8) quiz(`${id} should have 3 to 8 starred answers, not ${stars}`);
+  });
+  Object.keys(port).forEach(id => { if (!C.thinkers[id]) quiz(`portrait for ${id}, who is not in the quiz`); });
+  // English mode shows no Chinese, and initials in Chinese names are written G·E·摩尔
+  const texts = [...axes.flatMap(a => ['n', 'lo', 'hi'].map(f => C.axes[a][f])), ...C.questions.flatMap(q => [q.q, ...q.o.map(o => o.t)]), ...Object.values(port)];
+  texts.forEach(x => {
+    if (/[\u3400-\u9fff]/.test(x[0])) quiz(`Chinese characters in the English text "${x[0].slice(0, 40)}"`);
+    if (!/[\u3400-\u9fff]/.test(x[1])) quiz(`no Chinese in the Chinese text "${x[1].slice(0, 40)}"`);
+    if (/[A-Z]\. ?[\u4e00-\u9fff]/.test(x[1])) quiz(`spaced initials in "${x[1].slice(0, 40)}"`);
   });
 }
 // great debates

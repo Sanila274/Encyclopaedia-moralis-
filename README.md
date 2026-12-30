@@ -38,6 +38,7 @@ All content lives in `data/` as plain JavaScript files, with English and Chinese
 - `data/scenarios*.js`: quiz scenarios (`EM.addScenarios([...])`). The format is described at the top of `data/scenarios.js`.
 - `data/reads.js`: Philosophy reads (`EM.addReads([...])`). Only link texts that are free and legal to read.
 - `data/tree.js`: which branch of the tree each thinker sits on, and an optional key idea to show under their name. Every thinker must be on exactly one branch.
+- `data/which-compass.js`: “Which philosopher are you?”: the questions, the answers each thinker would give (taken from their own works) and a short portrait. The format is described at the top of the file. After a change, run `node tools/which-test.js` (about a minute): it plays the quiz as every thinker, as people who mostly agree with them, as realistic visitors and as someone who clicks at random, and says who comes out on top.
 
 New files need a `<script>` line in `index.html`. Then check everything with:
 
