@@ -30,9 +30,32 @@ EM.concepts.forEach(c => {
     if (zh.length > 1 && c.ex[1].includes(zh)) problems.push(`concept ${c.id}: zh example contains its own name "${zh}"`);
   }
 });
+// one entry per title, and no "also known as" that is really another entry
+const titleOf = {}, aliasOf = {}, low = s => s.toLowerCase();
+EM.concepts.forEach(c => c.n.forEach(t => {
+  if (titleOf[low(t)]) problems.push(`concept ${c.id}: same title as ${titleOf[low(t)]} ("${t}")`);
+  titleOf[low(t)] = c.id;
+}));
+EM.concepts.forEach(c => (c.aka || []).forEach(a => {
+  const owner = titleOf[low(a)] || aliasOf[low(a)];
+  if (owner) problems.push(`concept ${c.id}: "also known as ${a}" is already used by ${owner}`);
+  aliasOf[low(a)] = c.id;
+}));
+// links show on both pages, so a pair is either related or opposed, never both
+EM.concepts.forEach(c => (c.o || []).forEach(id => {
+  if ((c.r || []).includes(id) || ((EM.byId[id] || {}).r || []).includes(c.id)) problems.push(`concepts ${c.id} and ${id}: both related and opposed`);
+}));
+// a quotation used twice reads the same in Chinese
+const quoteZh = {};
+EM.concepts.filter(c => c.q).forEach(c => {
+  const k = low(c.q.en).replace(/[^a-z]/g, '');
+  if (quoteZh[k] && quoteZh[k].zh !== c.q.zh) problems.push(`concept ${c.id}: same quote as ${quoteZh[k].id} but different Chinese`);
+  quoteZh[k] = { id: c.id, zh: c.q.zh };
+});
 Object.entries(EM.philosophers).forEach(([id, p]) => {
   (p.inf || []).forEach(x => { if (!EM.philosophers[x]) problems.push(`thinker ${id}: influenced by unknown ${x}`); });
   if (!p.n || !p.b || !p.s || !p.y) problems.push(`thinker ${id}: missing fields`);
+  (p.w || []).forEach(w => { if (!/^《.+》(（.+）)?$/.test(w[1])) problems.push(`thinker ${id}: the Chinese title "${w[1]}" needs 《》`); });
 });
 const ids = new Set();
 EM.scenarios.forEach(s => {
@@ -43,6 +66,33 @@ EM.scenarios.forEach(s => {
   if (!(s.a >= 0 && s.a < s.o.length)) problems.push(`scenario ${s.id}: bad answer index`);
   ['s', 'q', 'x'].forEach(k => { if (!s[k] || !s[k][0] || !s[k][1]) problems.push(`scenario ${s.id}: missing ${k}`); });
   s.o.forEach((o, i) => { if (!o[0] || !o[1]) problems.push(`scenario ${s.id}: option ${i} missing a language`); });
+});
+// an answer option that names an entry or a thinker outright uses the same Chinese name
+const plain = s => s.replace(/\s*(\(.*?\)|（.*?）)/g, '').replace(/[“”‘’《》]/g, '').trim(), zhName = {};
+EM.concepts.forEach(c => { zhName[low(plain(c.n[0]))] = plain(c.n[1]); });
+Object.values(EM.philosophers).forEach(p => { zhName[low(plain(p.n[0]))] = plain(p.n[1]); });
+EM.scenarios.forEach(s => s.o.forEach((o, i) => {
+  const zh = zhName[low(plain(o[0]))];
+  if (zh && !plain(o[1]).includes(zh)) problems.push(`scenario ${s.id}: option ${i} says "${o[1]}", the dictionary says "${zh}"`);
+}));
+// English mode shows no Chinese characters (`aka` mixes both languages and is sorted out when it is shown)
+const han = /[\u3400-\u9fff]/;
+const noHan = (where, o, key) => {
+  if (key === 'aka' || !o || typeof o !== 'object') return;
+  if (Array.isArray(o) && typeof o[0] === 'string' && typeof o[1] === 'string' && han.test(o[1])) {
+    if (han.test(o[0])) problems.push(`${where}: Chinese characters in the English text ("${o[0].match(/.{0,20}[\u3400-\u9fff]+/)[0]}")`);
+    return;
+  }
+  if (typeof o.en === 'string' && han.test(o.en)) problems.push(`${where}: Chinese characters in the English text ("${o.en}")`);
+  Object.entries(o).forEach(([k, v]) => noHan(`${where} ${k}`, v, k));
+};
+EM.concepts.forEach(c => noHan(`concept ${c.id}`, c));
+EM.scenarios.forEach(s => noHan(`scenario ${s.id}`, s));
+Object.entries(EM.philosophers).forEach(([id, p]) => noHan(`thinker ${id}`, p));
+[['reads', EM.reads], ['debates', EM.debates], ['paths', EM.paths]].forEach(([name, part]) => (part || []).forEach(x => noHan(`${name} ${x.id}`, x)));
+// initials in Chinese names: G·E·摩尔, not G. E. 摩尔
+[EM.concepts, EM.philosophers, EM.scenarios, EM.reads, EM.debates, EM.paths].forEach(part => {
+  (JSON.stringify(part || []).match(/[A-Z]\. ?[\u4e00-\u9fff]{1,4}/g) || []).forEach(m => problems.push(`Chinese name with spaced initials: ${m}`));
 });
 // philosophy reads
 const readIds = new Set();

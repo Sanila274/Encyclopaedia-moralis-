@@ -70,7 +70,7 @@ EM.addScenarios([
     q: ['Which fallacy does this argument commit?', '这个论证犯了哪种谬误？'],
     o: [['Equivocation: “light” shifts meaning between the premises', '歧义谬误：“light”在前提之间改变了意思'], ['Affirming the consequent', '肯定后件'], ['Appeal to nature', '诉诸自然'], ['Composition', '合成谬误']],
     a: 0,
-    x: ['In English, “light” means “not heavy” in the first premise and “bright, not dark” in the second. An argument that slides between two meanings of a word only looks valid: this is **equivocation**. **Aristotle** lists fallacies due to ambiguity (homonymy) first among the verbal fallacies in *Sophistical Refutations*. (The Chinese translation marks the pun with the English word, because 轻 and 亮 are different words in Chinese.) Branch: logic.',
+    x: ['In English, “light” means “not heavy” in the first premise and “bright, not dark” in the second. An argument that slides between two meanings of a word only looks valid: this is **equivocation**. **Aristotle** lists fallacies due to ambiguity (homonymy) first among the verbal fallacies in *Sophistical Refutations*. Branch: logic.',
         '在英语中，“light”在第一个前提中意为“不重的”，在第二个前提中意为“明亮的、不暗的”。一个在词语的两种意思之间滑动的论证只是看起来有效：这就是**歧义谬误**。**亚里士多德**在《辩谬篇》的语言谬误中首先列出了由歧义（同名异义）引起的谬误。（中文译文用英文单词标出了这个双关，因为“轻”和“亮”在中文里是不同的词。）分支：逻辑。'] },
 
   { id: 'rooster-sunrise', k: ['post-hoc', 'correlation-causation'], c: 'fallacy', l: 1, p: ['hume'],
@@ -125,7 +125,7 @@ EM.addScenarios([
     o: [['The sorites paradox (paradox of the heap)', '连锁悖论（谷堆悖论）'], ['The liar paradox', '说谎者悖论'], ['Russell’s paradox', '罗素悖论'], ['Zeno’s arrow', '芝诺的飞矢']],
     a: 0,
     x: ['The **sorites** (from Greek *sōros*, “heap”) is attributed to Eubulides of Miletus (4th century BCE). It exploits **vague** predicates like “heap”, “bald” or “tall”, which have no sharp boundary. Responses include epistemicism (there is a sharp line we cannot know), supervaluationism and degrees of truth. Concluding that because there is no sharp line there is no real difference between a heap and a grain is the **continuum fallacy**. Branch: logic and philosophy of language.',
-        '**连锁悖论**（来自希腊语sōros，“堆”）归于米利都的欧布里德（公元前4世纪）。它利用了“堆”“秃”“高”这类没有清晰界限的**模糊**谓词。回应包括认知主义（存在一条我们无法知道的清晰界线）、超赋值主义和真值度理论。因为没有清晰的界线就断定一堆与一粒之间没有真正的区别，这就是**连续体谬误**。分支：逻辑与语言哲学。'] },
+        '**连锁悖论**（来自希腊语sōros，“堆”）归于米利都的欧布里德（公元前4世纪）。它利用了“堆”“秃”“高”这类没有清晰界限的**模糊**谓词。回应包括认识论主义（epistemicism，存在一条我们无法知道的清晰界线）、超赋值主义和真值度理论。因为没有清晰的界线就断定一堆与一粒之间没有真正的区别，这就是**连续体谬误**。分支：逻辑与语言哲学。'] },
 
   { id: 'liar-sentence', k: ['liar-paradox', 'law-of-excluded-middle'], c: 'logic', l: 2, p: ['russell', 'aristotle'],
     s: ['On a whiteboard is written only: “The sentence on this whiteboard is false.” A student points out that if it is true, it is false, and if it is false, it is true.',
@@ -167,10 +167,10 @@ EM.addScenarios([
     s: ['During an interview a journalist asks a minister: “Have you stopped lying to the public about the budget yet? Yes or no?”',
       '在一次采访中，一位记者问部长：“你停止在预算问题上对公众撒谎了吗？是或不是？”'],
     q: ['What kind of fallacious question is this?', '这是哪种谬误性的问题？'],
-    o: [['A loaded (complex) question that presupposes guilt', '一个预设有罪的诱导性（复合）问题'], ['A rhetorical question with no answer', '一个没有答案的反问'], ['A valid disjunctive syllogism', '一个有效的选言三段论'], ['An appeal to pity', '诉诸怜悯']],
+    o: [['A loaded (complex) question that presupposes guilt', '一个预设有罪的复杂问题（诱导性问题）'], ['A rhetorical question with no answer', '一个没有答案的反问'], ['A valid disjunctive syllogism', '一个有效的选言三段论'], ['An appeal to pity', '诉诸怜悯']],
     a: 0,
     x: ['A **loaded question** smuggles in an unproven assumption, here that the minister has been lying, so either answer seems to admit it. **Aristotle** in *Sophistical Refutations* describes the fallacy of “making two questions into one”. The right response is to reject the presupposition rather than answer yes or no. Branch: informal fallacies.',
-        '**诱导性问题**偷偷塞进了一个未经证明的假设，这里是部长一直在撒谎，所以无论回答哪个似乎都是承认。**亚里士多德**在《辩谬篇》中描述了“把两个问题合成一个”的谬误。正确的回应是拒绝其预设，而不是回答是或不是。分支：非形式谬误。'] },
+        '**复杂问题谬误**偷偷塞进了一个未经证明的假设，这里是部长一直在撒谎，所以无论回答哪个似乎都是承认。**亚里士多德**在《辩谬篇》中描述了“把两个问题合成一个”的谬误。正确的回应是拒绝其预设，而不是回答是或不是。分支：非形式谬误。'] },
 
   { id: 'expert-outside-field', k: ['appeal-to-authority'], c: 'fallacy', l: 1, p: ['locke'],
     s: ['“A Nobel Prize-winning physicist says this diet cures cancer, so it must be true.”',
@@ -194,7 +194,7 @@ EM.addScenarios([
     s: ['A speaker claims: “All of modern science is just a social construction with no special claim to truth.” When challenged, he retreats: “I only mean that scientists are people influenced by their society.” Once the critic agrees, he goes back to the first claim.',
       '一位发言者声称：“整个现代科学都只是一种社会建构，在真理问题上没有任何特殊地位。”受到质疑时，他退一步说：“我的意思只是科学家是受社会影响的人。”一旦批评者表示同意，他又回到了最初的主张。'],
     q: ['What is this tactic called?', '这种策略叫什么？'],
-    o: [['Motte-and-bailey', '城堡与庄园（偷换主张）'], ['Principle of charity', '宽容原则'], ['Reductio ad absurdum', '归谬法'], ['Socratic irony', '苏格拉底式反讽']],
+    o: [['Motte-and-bailey', '城堡与庄园谬误（偷换立场）'], ['Principle of charity', '宽容原则'], ['Reductio ad absurdum', '归谬法'], ['Socratic irony', '苏格拉底式反讽']],
     a: 0,
     x: ['The **motte-and-bailey** tactic, named by philosopher Nicholas Shackel (2005) after a medieval castle design, swaps between a bold, hard-to-defend claim (the bailey) and a modest, easy-to-defend one (the motte), treating a defence of the second as a defence of the first. The remedy is to pin down exactly which claim is being made. Branch: informal fallacies.',
         '**城堡与庄园**策略由哲学家尼古拉斯·沙克尔（2005年）以一种中世纪城堡设计命名，它在一个大胆而难以辩护的主张（庭院）与一个温和而易于辩护的主张（城堡主楼）之间来回切换，把对后者的辩护当作对前者的辩护。补救方法是明确到底在提出哪一个主张。分支：非形式谬误。'] }

@@ -4,17 +4,17 @@ EM.addPhilosophers({
   laplace: { n: ['Pierre-Simon Laplace', '皮埃尔-西蒙·拉普拉斯'], y: [1749, 1827], s: ['Mathematics; determinism', '数学；决定论'],
     b: ['French mathematician and astronomer who developed probability theory and celestial mechanics, and described an intellect that, knowing all forces and positions at one instant, could predict the whole future: a classic picture of determinism.',
       '法国数学家和天文学家，发展了概率论和天体力学，并描述了一种智能：只要知道某一瞬间的所有力和位置，就能预测整个未来。这是决定论的经典图景。'],
-    w: [['Celestial Mechanics', '天体力学', 1799], ['A Philosophical Essay on Probabilities', '概率的哲学随笔', 1814]], inf: ['leibniz'] },
+    w: [['Celestial Mechanics', '《天体力学》', 1799], ['A Philosophical Essay on Probabilities', '《概率的哲学随笔》', 1814]], inf: ['leibniz'] },
   bostrom: { n: ['Nick Bostrom', '尼克·博斯特罗姆'], y: [1973, null], s: ['Analytic philosophy; existential risk', '分析哲学；生存风险'],
     b: ['Swedish philosopher, long at Oxford, known for the simulation argument and for work on the risks of advanced artificial intelligence.',
       '瑞典哲学家，长期任职于牛津大学，以模拟论证以及对先进人工智能风险的研究而闻名。'],
-    w: [['Are You Living in a Computer Simulation?', '你生活在计算机模拟中吗？', 2003], ['Superintelligence', '超级智能', 2014]], inf: ['descartes', 'parfit'] }
+    w: [['Are You Living in a Computer Simulation?', '《你生活在计算机模拟中吗？》', 2003], ['Superintelligence', '《超级智能》', 2014]], inf: ['descartes', 'parfit'] }
 });
 
 EM.addConcepts('thought', [
   { id: 'trolley-problem', l: 1, n: ['Trolley problem', '电车难题'],
-    d: ['A runaway trolley will kill five people unless you pull a lever to divert it onto a track where it will kill one. Most people say pull. But in the “footbridge” variant, the only way to stop it is to push a large man off a bridge into its path, and most people say no. Philippa Foot posed the original (1967); Judith Jarvis Thomson named it and added the footbridge (1976, 1985). The puzzle is why the cases differ.',
-      '一辆失控的电车将撞死五个人，除非你扳动道岔，把它引到另一条轨道上，在那里它会撞死一个人。大多数人说应该扳。但在“天桥”变体中，阻止电车的唯一办法是把一个身材高大的人从桥上推下去挡住电车，大多数人说不行。菲利帕·富特提出了最初的版本（1967年）；朱迪斯·贾维斯·汤姆森为它命名并加入了天桥案例（1976年、1985年）。难题在于：为什么这两个案例不同？'],
+    d: ['A runaway trolley will kill five people unless you pull a lever to divert it onto a track where it will kill one. Most people say pull. But in the “footbridge” variant, the only way to stop it is to push a large man off a bridge into its path, and most people say no. Philippa Foot posed the original, in which the driver must choose (1967); Judith Jarvis Thomson named the problem and added the bystander at the lever and the footbridge (1976, 1985). The puzzle is why the cases differ.',
+      '一辆失控的电车将撞死五个人，除非你扳动道岔，把它引到另一条轨道上，在那里它会撞死一个人。大多数人说应该扳。但在“天桥”变体中，阻止电车的唯一办法是把一个身材高大的人从桥上推下去挡住电车，大多数人说不行。菲利帕·富特提出了最初的版本，其中必须作选择的是电车司机（1967年）；朱迪斯·贾维斯·汤姆森为它命名，并加入了道岔旁的旁观者和天桥案例（1976年、1985年）。难题在于：为什么这两个案例不同？'],
     ex: ['A self-driving car’s software must be programmed in advance: if its brakes fail, should it swerve into one pedestrian to avoid hitting five?',
       '一辆自动驾驶汽车的软件必须预先设定：如果刹车失灵，它是否应该转向撞上一名行人，以避免撞上五名行人？'],
     p: ['foot', 'thomson'], r: ['double-effect', 'doing-allowing', 'utilitarianism', 'deontology', 'formula-of-humanity'] },
@@ -80,7 +80,7 @@ EM.addConcepts('thought', [
       '约翰·塞尔反对“强人工智能”的论证（1980年）：一个不懂中文的人坐在房间里，按照规则手册把中文符号与其他符号配对，给出的回复令屋外以中文为母语的人信服。他什么都不懂；所以塞尔论证说，运行程序（句法）不足以产生理解（语义）。'],
     ex: ['A chatbot gives fluent, witty answers about grief. A critic says it has no more idea what grief is than a man shuffling cards by a rulebook whose symbols he cannot read.',
       '一个聊天机器人对悲伤给出了流畅而机智的回答。一位批评者说，它对悲伤是什么的了解，并不比一个按规则手册洗牌、却看不懂牌上符号的人更多。'],
-    p: ['searle'], r: ['turing-test', 'intentionality', 'qualia'], o: ['functionalism'] },
+    p: ['searle'], r: ['intentionality', 'qualia'], o: ['functionalism'], x: ['turing-test'] },
   { id: 'turing-test', l: 1, n: ['Turing test (imitation game)', '图灵测试（模仿游戏）'],
     d: ['Alan Turing’s proposal (1950) to replace the vague question “Can machines think?” with a test: if a human judge, conversing by text, cannot reliably tell a machine from a human, we should credit the machine with intelligence. Critics such as Searle reply that imitation is not understanding.',
       '艾伦·图灵（1950年）提议用一个测试取代“机器能思考吗？”这个含糊的问题：如果人类评判者通过文字交谈无法可靠地区分机器和人，我们就应当承认机器有智能。塞尔等批评者回应说，模仿并不等于理解。'],
@@ -93,7 +93,7 @@ EM.addConcepts('thought', [
       '莱布尼茨设想把一台会思维的机器放大到磨坊那么大，使我们可以走进去。我们只会发现一些部件相互推动，永远找不到能解释知觉的东西。所以他得出结论：知觉无法用机械来解释。这是意识的“困难问题”的早期形式。'],
     ex: ['A neuroscientist zooms in on a living brain until she can see every neuron firing, and still asks: where in all this is the taste of coffee?',
       '一位神经科学家把一个活体大脑放大，直到能看见每一个神经元放电，却仍然在问：在这一切当中，咖啡的味道在哪里？'],
-    p: ['leibniz'], r: ['hard-problem', 'qualia', 'chinese-room'], o: ['materialism'] },
+    p: ['leibniz'], r: ['hard-problem', 'qualia', 'chinese-room'], o: ['materialism'], x: ['marys-room'] },
   { id: 'ship-of-theseus', l: 1, n: ['Ship of Theseus', '忒修斯之船'],
     d: ['Plutarch reports that the Athenians preserved Theseus’s ship by replacing its rotting planks one by one, until philosophers argued whether it was still the same ship. Hobbes added a twist: if someone collected the old planks and rebuilt them into a ship, which one would be the real Ship of Theseus?',
       '普鲁塔克记载，雅典人通过逐块更换腐烂的木板来保存忒修斯的船，直到哲学家们争论它是否还是同一条船。霍布斯增加了一个转折：如果有人收集旧木板并重新造成一条船，哪一条才是真正的忒修斯之船？'],
@@ -123,13 +123,13 @@ EM.addConcepts('thought', [
       '罗伯特·诺齐克（1974年）设想有一台机器，能在你余生中给你任何想要的体验，与真实生活毫无区别。大多数人不愿接入，这表明我们在乎的是真正去做事情、成为某种人，而不仅仅是生活从内部感觉如何。它是对享乐主义的经典反驳。'],
     ex: ['A company offers a lifetime virtual-reality pod in which you will feel you are winning prizes, falling in love and climbing Everest. You will never know it isn’t real. Do you sign?',
       '一家公司提供一个终身虚拟现实舱，在里面你会觉得自己在获奖、恋爱、攀登珠穆朗玛峰。你永远不会知道那不是真的。你会签约吗？'],
-    p: ['nozick'], r: ['higher-pleasures', 'eudaimonia', 'utility-monster'], o: ['hedonism'] },
+    p: ['nozick'], r: ['higher-pleasures', 'eudaimonia', 'utility-monster'], o: ['hedonism'], x: ['brain-in-a-vat'] },
   { id: 'utility-monster', l: 2, n: ['Utility monster', '效用怪兽'],
     d: ['Nozick’s objection to utilitarianism: imagine a being that gets enormously more pleasure from each resource than anyone else does. Maximising total utility would require feeding everything to the monster while everyone else starves, which seems absurd.',
       '诺齐克对功利主义的反驳：设想有一个存在者，它从每一份资源中获得的快乐都远远多于其他任何人。最大化总效用就要求把一切都喂给这个怪兽，而其他人都挨饿，这似乎是荒谬的。'],
     ex: ['A planner calculates that one billionaire gets far more joy from each extra pound than a thousand poor families do, and proposes, on utilitarian grounds, to give him everything.',
       '一位规划者计算出，一位亿万富翁从每多一英镑中得到的快乐远远多于一千个贫困家庭，于是他基于功利主义的理由提议把一切都给他。'],
-    p: ['nozick'], r: ['utilitarianism', 'repugnant-conclusion', 'experience-machine'], o: ['utilitarianism'] },
+    p: ['nozick'], r: ['repugnant-conclusion', 'experience-machine'], o: ['utilitarianism'] },
   { id: 'violinist', l: 2, n: ['The violinist (Thomson)', '小提琴家（汤姆森）'],
     d: ['Judith Jarvis Thomson’s argument (1971): you wake up with your kidneys plugged into a famous violinist who will die unless he stays attached to you for nine months. Even granting he is a person with a right to life, you are not obliged to stay plugged in; the right to life does not include a right to use someone else’s body. She applied this to abortion.',
       '朱迪斯·贾维斯·汤姆森的论证（1971年）：你醒来发现你的肾脏被连接到一位著名的小提琴家身上，除非他与你连接九个月，否则他就会死。即使承认他是一个享有生命权的人，你也没有义务保持连接；生命权并不包括使用他人身体的权利。她把这一点应用于堕胎问题。'],
@@ -138,7 +138,7 @@ EM.addConcepts('thought', [
     p: ['thomson'], r: ['doing-allowing', 'supererogation', 'autonomy', 'sanctity-of-life'] },
   { id: 'murderer-at-the-door', l: 2, n: ['The murderer at the door (Kant)', '门口的杀人犯（康德）'],
     d: ['Benjamin Constant objected that Kant’s ban on lying would forbid lying even to a murderer asking where your friend is hiding. In his 1797 essay “On a Supposed Right to Lie from Philanthropy”, Kant bit the bullet: truthfulness is a duty to everyone, and you are not to blame for what the murderer does. Many Kantians since have tried to avoid this conclusion.',
-      '本雅明·贡斯当反驳说，康德禁止说谎的主张会导致连对一个询问你朋友藏在哪里的杀人犯说谎也被禁止。在1797年的文章《论出于人类之爱而说谎的所谓权利》中，康德接受了这一结论：诚实是对所有人的义务，杀人犯的所作所为不应归咎于你。此后许多康德主义者试图避免这一结论。'],
+      '邦雅曼·贡斯当反驳说，康德禁止说谎的主张会导致连对一个询问你朋友藏在哪里的杀人犯说谎也被禁止。在1797年的文章《论出于人类之爱而说谎的所谓权利》中，康德接受了这一结论：诚实是对所有人的义务，杀人犯的所作所为不应归咎于你。此后许多康德主义者试图避免这一结论。'],
     ex: ['Hiding a refugee in her attic, a woman answers the door to soldiers who ask if anyone is in the house. She wonders whether lying to them could ever be wrong.',
       '一名女子在阁楼里藏着一位难民，她开门时士兵问屋里有没有人。她想：对他们说谎难道会是错的吗？'],
     p: ['kant'], r: ['categorical-imperative', 'deontology', 'prima-facie-duties', 'universalizability'], o: ['consequentialism'] },
@@ -149,11 +149,11 @@ EM.addConcepts('thought', [
       '一位年轻医生必须在加入战区的援助任务和留下来照顾生病的父亲之间作出选择。她读的每一本伦理学书似乎都指向两个方向。'],
     p: ['sartre'], r: ['radical-freedom', 'anguish', 'existence-precedes-essence', 'bad-faith'] },
   { id: 'jim-and-pedro', l: 3, n: ['Jim and Pedro (Williams)', '吉姆与佩德罗（威廉斯）'],
-    d: ['Bernard Williams (1973): a visitor, Jim, stumbles on a captain, Pedro, about to execute twenty villagers. Pedro offers: if Jim shoots one, the other nineteen go free. Utilitarianism says the answer is obvious; Williams argued it ignores Jim’s integrity and the difference between what he does and what others do.',
-      '伯纳德·威廉斯（1973年）：一名访客吉姆碰上上尉佩德罗正要处决二十名村民。佩德罗提议：如果吉姆亲手射杀一人，其余十九人就可以获释。功利主义说答案显而易见；威廉斯则认为它忽视了吉姆的正直，以及他自己做的事与他人做的事之间的区别。'],
+    d: ['Bernard Williams (1973): a visitor, Jim, stumbles on a captain about to have twenty villagers shot. The captain offers him a “guest’s privilege”: if Jim shoots one himself, the others go free; if he refuses, Pedro, one of the captain’s men, will kill them all. Utilitarianism says the answer is obvious; Williams argued it ignores Jim’s integrity and the difference between what he does and what others do.',
+      '伯纳德·威廉斯（1973年）：一名访客吉姆碰上一名上尉正要下令枪杀二十名村民。上尉给他一项“贵宾特权”：如果吉姆亲手射杀一人，其余的人就可以获释；如果他拒绝，上尉的手下佩德罗就会把他们全部杀死。功利主义说答案显而易见；威廉斯则认为它忽视了吉姆的完整性（忠于自己最深的信念），以及他自己做的事与他人做的事之间的区别。'],
     ex: ['A journalist is told by a warlord that if she personally hands over one source, ten other prisoners will be released. She knows the arithmetic but cannot bring herself to do it.',
       '一位军阀告诉一名记者，如果她亲手交出一名线人，另外十名囚犯就会被释放。她知道这笔账怎么算，却无法说服自己去做。'],
-    p: ['williams'], r: ['integrity-objection', 'doing-allowing', 'dirty-hands', 'utilitarianism'] },
+    p: ['williams'], r: ['integrity-objection', 'doing-allowing', 'dirty-hands', 'utilitarianism', 'trolley-problem'], x: ['survival-lottery', 'transplant-surgeon'] },
   { id: 'buridans-ass', l: 1, n: ['Buridan’s ass', '布里丹之驴'],
     d: ['A perfectly rational donkey placed exactly between two identical piles of hay, with no reason to prefer either, starves to death. Named after Jean Buridan’s views on choice, though the example is not in his surviving works; Aristotle (On the Heavens) has a man equally hungry and thirsty, and Spinoza discusses the ass in his Ethics.',
       '一头完全理性的驴被放在两堆完全相同的干草正中间，没有理由偏爱任何一堆，结果饿死了。它以让·布里丹关于选择的观点命名，但这个例子并不在他现存的著作中；亚里士多德（《论天》）中有一个同样饥饿又同样口渴的人，斯宾诺莎在《伦理学》中也讨论过这头驴。'],
@@ -196,7 +196,7 @@ EM.addConcepts('thought', [
       '在《第二沉思》中，笛卡尔拿起一块刚从蜂巢取下的蜡，把它靠近火：它的气味、颜色、形状、硬度和声音都改变了，但我们仍判断它是同一块蜡。所以我们对它的认识不是来自感官或想象，而是仅仅来自心灵的判断。'],
     ex: ['A chocolate bar melts in a hot car into a shapeless brown puddle. Nothing your eyes see is the same as before, yet you know without hesitation that it is the same chocolate.',
       '一块巧克力在炎热的车里融化成一摊不成形的棕色液体。你眼睛看到的一切都与之前不同，但你毫不犹豫地知道那是同一块巧克力。'],
-    p: ['descartes'], r: ['rationalism', 'substance', 'primary-secondary-qualities', 'cogito'], o: ['empiricism'] }
+    p: ['descartes'], r: ['rationalism', 'substance', 'primary-secondary-qualities', 'cogito'], o: ['empiricism'], x: ['ship-of-theseus'] }
 ]);
 
 EM.addConcepts('epistemology', [

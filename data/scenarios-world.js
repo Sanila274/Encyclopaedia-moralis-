@@ -7,7 +7,7 @@ EM.addScenarios([
     q: ['Who is the teacher, and what is the principle called?', '这位老师是谁？这条原则叫什么？'],
     o: [['Confucius; shu (reciprocity), a negative form of the golden rule', '孔子；恕，黄金法则的否定形式'], ['Laozi; wu wei', '老子；无为'], ['Mozi; universal love', '墨子；兼爱'], ['Han Feizi; the two handles', '韩非子；二柄']],
     a: 0,
-    x: ['This is *Analects* 15.24, where Zigong asks **Confucius** for one word to practise all one’s life: “其恕乎！己所不欲，勿施于人。” **Shu** (reciprocity, empathetic consideration) works together with *zhong* (loyalty, doing one’s best) as the thread of Confucius’s way, and both express **ren** (humaneness). It is often compared with the **golden rule** found in many traditions. Branch: Eastern philosophy (Confucianism).',
+    x: ['This is *Analects* 15.24, where Zigong asks **Confucius** for one word to practise all one’s life, and he answers *shu*. **Shu** (reciprocity, empathetic consideration) works together with *zhong* (loyalty, doing one’s best) as the thread of Confucius’s way, and both express **ren** (humaneness). It is often compared with the **golden rule** found in many traditions. Branch: Eastern philosophy (Confucianism).',
         '这是《论语·卫灵公》（15.24）：子贡问孔子：“有一言而可以终身行之者乎？”子曰：“其恕乎！己所不欲，勿施于人。”**恕**与“忠”一起构成孔子之道的一以贯之，二者都体现了**仁**。它常与许多传统中都有的**黄金法则**相比较。分支：东方哲学（儒家）。'] },
 
   { id: 'rectify-names', k: ['rectification-of-names'], c: 'eastern', l: 2, p: ['confucius'],
@@ -25,7 +25,7 @@ EM.addScenarios([
     q: ['Which philosopher made this argument, and who disagreed?', '是哪位哲学家提出了这个论证？谁不同意？'],
     o: [['Mencius; Xunzi replied that human nature is bad and goodness is acquired', '孟子；荀子回应说人性是恶的，善是后天习得的'], ['Laozi; Confucius disagreed', '老子；孔子不同意'], ['Han Feizi; Mozi disagreed', '韩非子；墨子不同意'], ['Zhuangzi; Mencius disagreed', '庄子；孟子不同意']],
     a: 0,
-    x: ['In *Mencius* 2A6, **Mencius** argues that everyone has a heart of compassion, the first of the **four sprouts** (compassion, shame, deference, and approving/disapproving), which grow into the virtues of humaneness, righteousness, propriety and wisdom if cultivated. **Xunzi** countered: “Human nature is bad; its goodness is the result of deliberate effort” (人之性恶，其善者伪也), so ritual and teachers are needed. Branch: Eastern philosophy (Confucianism).',
+    x: ['In *Mencius* 2A6, **Mencius** argues that everyone has a heart of compassion, the first of the **four sprouts** (compassion, shame, deference, and approving/disapproving), which grow into the virtues of humaneness, righteousness, propriety and wisdom if cultivated. **Xunzi** countered: “Human nature is bad; its goodness is the result of deliberate effort”, so ritual and teachers are needed. Branch: Eastern philosophy (Confucianism).',
         '在《孟子·公孙丑上》中，**孟子**论证说，人皆有恻隐之心，它是**四端**（恻隐、羞恶、辞让、是非）之首，若加以扩充，就会成长为仁、义、礼、智四德。**荀子**反驳说：“人之性恶，其善者伪也”，因此需要礼义和师法。分支：东方哲学（儒家）。'] },
 
   { id: 'mozi-universal', k: ['jian-ai', 'fei-gong'], c: 'eastern', l: 2, p: ['mozi', 'mencius'],
@@ -43,7 +43,7 @@ EM.addScenarios([
     q: ['Which school of Chinese thought is this?', '这是中国哪个思想流派？'],
     o: [['Legalism (Fajia), as systematised by Han Feizi', '法家，由韩非子集大成'], ['Confucianism', '儒家'], ['Daoism', '道家'], ['Mohism', '墨家']],
     a: 0,
-    x: ['**Han Feizi** (d. 233 BCE), a student of **Xunzi**, systematised **Legalism**: since people are self-interested, order comes from clear laws (fa), administrative technique (shu) and the ruler’s position of power (shi), enforced by the “two handles” (二柄) of reward and punishment. The Qin state used Legalist policies to unify China in 221 BCE. Confucians condemned it for governing by fear rather than virtue. Branch: Eastern philosophy (Legalism), political philosophy.',
+    x: ['**Han Feizi** (d. 233 BCE), a student of **Xunzi**, systematised **Legalism**: since people are self-interested, order comes from clear laws (fa), administrative technique (shu) and the ruler’s position of power (shi), enforced by the “two handles” of reward and punishment. The Qin state used Legalist policies to unify China in 221 BCE. Confucians condemned it for governing by fear rather than virtue. Branch: Eastern philosophy (Legalism), political philosophy.',
         '**韩非子**（卒于公元前233年）是**荀子**的学生，他集**法家**之大成：既然人是自利的，秩序就来自明确的法令（法）、驾驭臣下的方法（术）和君主的权势（势），并以赏罚“二柄”来推行。秦国用法家政策于公元前221年统一了中国。儒家谴责它以恐惧而非德行治国。分支：东方哲学（法家）、政治哲学。'] },
 
   { id: 'cook-ding', k: ['wu-wei', 'dao'], c: 'eastern', l: 2, p: ['zhuangzi', 'laozi'],
@@ -52,7 +52,7 @@ EM.addScenarios([
     q: ['Which Daoist ideal does the cook embody?', '这位厨师体现了哪种道家理想？'],
     o: [['Wu wei: effortless action in harmony with the Dao', '无为：与道相合的自然而不费力的行动'], ['Li: ritual propriety', '礼：礼仪规范'], ['Ren: humaneness', '仁：仁爱'], ['Karma: the moral law of cause and effect', '业：因果道德法则']],
     a: 0,
-    x: ['The story of **Cook Ding** (庖丁解牛) is in the “Nourishing the Lord of Life” chapter of the **Zhuangzi**. His skill shows **wu wei**, acting without forcing, following the natural patterns of things, which for Daoists is how one accords with the **Dao**. The *Daodejing* (ch. 37) says: “The Dao never acts, yet nothing is left undone” (道常无为而无不为). The lord who hears the story says he has learned how to nourish life. Branch: Eastern philosophy (Daoism).',
+    x: ['The story of **Cook Ding** is in the “Nourishing the Lord of Life” chapter of the **Zhuangzi**. His skill shows **wu wei**, acting without forcing, following the natural patterns of things, which for Daoists is how one accords with the **Dao**. The *Daodejing* (ch. 37) says: “The Dao never acts, yet nothing is left undone.” The lord who hears the story says he has learned how to nourish life. Branch: Eastern philosophy (Daoism).',
         '**庖丁解牛**的故事出自**《庄子·养生主》**。他的技艺体现了**无为**：不强行，顺应事物的自然纹理，在道家看来这就是与**道**相合的方式。《道德经》第三十七章说：“道常无为而无不为。”听了这个故事的文惠君说：“吾闻庖丁之言，得养生焉。”分支：东方哲学（道家）。'] },
 
   { id: 'happy-fish-bridge', k: ['happy-fish', 'problem-of-other-minds'], c: 'eastern', l: 2, p: ['zhuangzi'],
@@ -61,7 +61,7 @@ EM.addScenarios([
     q: ['Which famous debate is this?', '这是哪场著名的辩论？'],
     o: [['Zhuangzi and Huizi on the bridge over the Hao River', '庄子与惠子的濠梁之辩'], ['Confucius and Laozi on ritual', '孔子与老子论礼'], ['Mencius and Gaozi on human nature', '孟子与告子论人性'], ['Socrates and Thrasymachus on justice', '苏格拉底与色拉叙马霍斯论正义']],
     a: 0,
-    x: ['This exchange from the “Autumn Floods” chapter of the **Zhuangzi** (子非鱼，安知鱼之乐？) raises what Western philosophy calls the **problem of other minds**: how can we know another being’s inner experience? Zhuangzi finally replies that Huizi’s very question showed he already accepted that Zhuangzi knew; “I knew it from here, above the Hao.” Readers still debate whether this is a joke, a sophism, or a point about knowledge as engaged perspective. Branch: Eastern philosophy (Daoism).',
+    x: ['This exchange from the “Autumn Floods” chapter of the **Zhuangzi** raises what Western philosophy calls the **problem of other minds**: how can we know another being’s inner experience? Zhuangzi finally replies that Huizi’s very question showed he already accepted that Zhuangzi knew; “I knew it from here, above the Hao.” Readers still debate whether this is a joke, a sophism, or a point about knowledge as engaged perspective. Branch: Eastern philosophy (Daoism).',
         '这段出自**《庄子·秋水》**的对话（“子非鱼，安知鱼之乐？”）提出了西方哲学所说的**他心问题**：我们如何能知道另一个存在者的内在体验？庄子最后回答说，惠子的提问本身表明他已经承认庄子知道了：“我知之濠上也。”读者们至今仍在争论，这是一个玩笑、一个诡辩，还是关于知识作为在场视角的观点。分支：东方哲学（道家）。'] },
 
   { id: 'useless-tree', k: ['useless-tree', 'dao'], c: 'eastern', l: 2, p: ['zhuangzi'],
@@ -70,7 +70,7 @@ EM.addScenarios([
     q: ['What is the point of this Daoist story?', '这个道家故事的要点是什么？'],
     o: [['What society calls useless may be the most valuable for living out one’s nature', '社会所说的无用，对于活出自己的本性来说可能最有价值'], ['Wood should always be put to practical use', '木材总是应当派上实际用场'], ['Dreams are a reliable source of knowledge', '梦是可靠的知识来源'], ['Carpenters are wiser than trees', '木匠比树更有智慧']],
     a: 0,
-    x: ['The **useless tree** appears in the “In the World of Men” chapter of the **Zhuangzi** (and a similar tree in “Free and Easy Wandering”). The tree says: “I have been seeking to be useless for a long time… if I had been of some use, would I have grown this large?” Zhuangzi calls this “the usefulness of the useless” (无用之用). It challenges values based on utility to others and praises living in accord with the **Dao**. Branch: Eastern philosophy (Daoism).',
+    x: ['The **useless tree** appears in the “In the World of Men” chapter of the **Zhuangzi** (and a similar tree in “Free and Easy Wandering”). The tree says: “I have been seeking to be useless for a long time… if I had been of some use, would I have grown this large?” Zhuangzi calls this “the usefulness of the useless”. It challenges values based on utility to others and praises living in accord with the **Dao**. Branch: Eastern philosophy (Daoism).',
         '**无用之树**出现在**《庄子·人间世》**中（《逍遥游》中也有类似的树）。栎社树说：“且予求无所可用久矣……使予也而有用，且得有此大也邪？”庄子称之为“无用之用”。它挑战了以对他人的用处为基础的价值观，并赞美与**道**相合的生活。分支：东方哲学（道家）。'] },
 
   { id: 'wang-yangming-filial', k: ['unity-knowledge-action', 'liangzhi'], c: 'eastern', l: 2, p: ['wang-yangming', 'zhu-xi'],
@@ -79,7 +79,7 @@ EM.addScenarios([
     q: ['Which doctrine is the philosopher defending?', '这位哲学家在为什么学说辩护？'],
     o: [['Wang Yangming’s unity of knowledge and action', '王阳明的知行合一'], ['Zhu Xi’s investigation of things', '朱熹的格物致知'], ['Xunzi’s human nature is bad', '荀子的性恶论'], ['Mozi’s impartial care', '墨子的兼爱']],
     a: 0,
-    x: ['**Wang Yangming** (1472–1529) taught the **unity of knowledge and action** (知行合一): “Knowledge is the beginning of action; action is the completion of knowledge,” and “to know and not act is simply not yet to know.” He uses the example that seeing a lovely colour and loving it happen together. Against **Zhu Xi**’s emphasis on investigating principles in external things, Wang held that moral knowledge, **liangzhi** (innate good knowing), is already in the mind. Branch: Eastern philosophy (Neo-Confucianism).',
+    x: ['**Wang Yangming** (1472–1529) taught the **unity of knowledge and action** (*zhixing heyi*): “Knowledge is the beginning of action; action is the completion of knowledge,” and “to know and not act is simply not yet to know.” He uses the example that seeing a lovely colour and loving it happen together. Against **Zhu Xi**’s emphasis on investigating principles in external things, Wang held that moral knowledge, **liangzhi** (innate good knowing), is already in the mind. Branch: Eastern philosophy (Neo-Confucianism).',
         '**王阳明**（1472—1529年）提倡**知行合一**：“知是行之始，行是知之成”，“知而不行，只是未知”。他举例说，“见好色属知，好好色属行”，二者同时发生。与**朱熹**强调在外物上格物穷理不同，王阳明认为道德知识，即**良知**，本来就在心中。分支：东方哲学（宋明理学/心学）。'] },
 
   { id: 'chariot-nagasena', k: ['anatta', 'bundle-theory'], c: 'eastern', l: 2, p: ['buddha', 'hume'],
@@ -143,7 +143,7 @@ EM.addScenarios([
     o: [['Epicureanism (Epicurus and Lucretius)', '伊壁鸠鲁主义（伊壁鸠鲁与卢克莱修）'], ['Platonism', '柏拉图主义'], ['Confucianism', '儒家'], ['Existentialism', '存在主义']],
     a: 0,
     x: ['In his *Letter to Menoeceus*, **Epicurus** argues that “death is nothing to us”: good and bad lie in sensation, and death is the end of sensation. The friend’s second point, the “symmetry argument”, is from **Lucretius**’s *On the Nature of Things* (Book III): the time after death will be like the time before birth. Removing the fear of death was meant to bring **ataraxia**, tranquillity. Branch: ancient philosophy (Epicureanism).',
-        '在《致美诺寇的信》中，**伊壁鸠鲁**论证说“死亡对我们来说什么都不是”：善与恶在于感觉，而死亡是感觉的终结。朋友的第二个论点，即“对称论证”，来自**卢克莱修**的《物性论》（第三卷）：死后的时间将与出生前的时间一样。消除对死亡的恐惧是为了带来**心灵宁静**。分支：古代哲学（伊壁鸠鲁主义）。'] },
+        '在《致美诺寇的信》中，**伊壁鸠鲁**论证说“死亡对我们来说什么都不是”：善与恶在于感觉，而死亡是感觉的终结。朋友的第二个论点，即“对称论证”，来自**卢克莱修**的《物性论》（第三卷）：死后的时间将与出生前的时间一样。消除对死亡的恐惧是为了带来**心灵的宁静**。分支：古代哲学（伊壁鸠鲁主义）。'] },
 
   { id: 'diogenes-alexander', k: ['cynicism', 'cosmopolitanism'], c: 'ancient', l: 1, p: ['diogenes'],
     s: ['The most powerful king in the world visits a philosopher who lives in a large jar in the marketplace and asks if there is anything he can do for him. The philosopher, lying in the sun, replies: “Yes. Stand a little out of my sunlight.”',
@@ -158,10 +158,10 @@ EM.addScenarios([
     s: ['An oracle declares that no one is wiser than a certain stonemason’s son. Puzzled, he questions politicians, poets and craftsmen, and finds that each thinks he knows important things he does not know. He concludes that he is wiser only in this: he does not think he knows what he does not know.',
       '一则神谕宣称，没有人比某个石匠的儿子更有智慧。他感到困惑，于是去询问政治家、诗人和工匠，发现每个人都自以为知道一些他们其实并不知道的重要事情。他得出结论：他只在这一点上更有智慧：他不认为自己知道他所不知道的东西。'],
     q: ['Which idea does this story from Plato’s Apology express?', '柏拉图《申辩篇》中的这个故事表达了哪个观念？'],
-    o: [['Socratic ignorance (wisdom as awareness of one’s own ignorance)', '苏格拉底式无知（智慧在于意识到自己的无知）'], ['The theory of Forms', '理型论'], ['The golden mean', '中道'], ['The tripartite soul', '灵魂三分说']],
+    o: [['Socratic ignorance (wisdom as awareness of one’s own ignorance)', '苏格拉底式的无知（智慧在于意识到自己的无知）'], ['The theory of Forms', '理型论'], ['The golden mean', '中道'], ['The tripartite soul', '灵魂三分说']],
     a: 0,
     x: ['In Plato’s *Apology* (21a–23b), **Socrates** tells how the oracle at Delphi said no one was wiser, and how his questioning (the **Socratic method**, or elenchus) revealed others’ false conceit of knowledge. His wisdom was **Socratic ignorance**: not thinking he knows what he does not. The popular slogan “I know that I know nothing” is a later simplification. Later in the *Apology* (38a) he says “the unexamined life is not worth living”. Branch: ancient philosophy.',
-        '在柏拉图的《申辩篇》（21a—23b）中，**苏格拉底**讲述了德尔斐神谕如何说没有人比他更有智慧，以及他的提问（**苏格拉底方法**，即诘问法）如何揭示了他人对知识的虚妄自负。他的智慧是**苏格拉底式无知**：不认为自己知道他所不知道的东西。流行的口号“我只知道我一无所知”是后来的简化说法。在《申辩篇》稍后（38a）他说“未经审视的人生不值得过”。分支：古代哲学。'] },
+        '在柏拉图的《申辩篇》（21a—23b）中，**苏格拉底**讲述了德尔斐神谕如何说没有人比他更有智慧，以及他的提问（**苏格拉底方法**，即诘问法）如何揭示了他人对知识的虚妄自负。他的智慧是**苏格拉底式的无知**：不认为自己知道他所不知道的东西。流行的口号“我只知道我一无所知”是后来的简化说法。在《申辩篇》稍后（38a）他说“未经省察的人生不值得过”。分支：古代哲学。'] },
 
   { id: 'statue-causes', k: ['four-causes', 'teleology'], c: 'ancient', l: 2, p: ['aristotle'],
     s: ['A teacher explains a bronze statue of a god by giving four answers to “why?”: it is made of bronze; it has the shape of the god; the sculptor made it; and it was made to be honoured in a temple.',
@@ -194,10 +194,10 @@ EM.addScenarios([
     s: ['Faced with equally strong arguments for and against a claim, a philosopher neither affirms nor denies it, but suspends judgement. To his surprise, instead of anxiety he finds a kind of peace of mind following, “as a shadow follows a body”.',
       '面对支持和反对一个主张的同样有力的论证，一位哲学家既不肯定也不否定，而是悬置判断。令他惊讶的是，随之而来的不是焦虑，而是一种心灵的平静，“就像影子跟随身体一样”。'],
     q: ['Which ancient school is this?', '这是哪个古代学派？'],
-    o: [['Pyrrhonian scepticism (epoché leading to ataraxia)', '皮浪怀疑主义（悬置判断带来心灵宁静）'], ['Stoicism', '斯多葛主义'], ['Platonism', '柏拉图主义'], ['Atomism', '原子论']],
+    o: [['Pyrrhonian scepticism (epoché leading to ataraxia)', '皮浪怀疑主义（悬置判断带来心灵的宁静）'], ['Stoicism', '斯多葛主义'], ['Platonism', '柏拉图主义'], ['Atomism', '原子论']],
     a: 0,
     x: ['**Pyrrho** of Elis (c. 360–270 BCE) founded the sceptical movement later described by **Sextus Empiricus** in *Outlines of Pyrrhonism*. Opposing equally weighty arguments leads to **epoché**, suspension of judgement, and tranquillity (**ataraxia**) follows “as a shadow follows a body” (Outlines I.29). Unlike dogmatic sceptics, Pyrrhonists do not even assert that knowledge is impossible. Montaigne revived the tradition. Branch: ancient philosophy (Hellenistic epistemology).',
-        '埃利斯的**皮浪**（约公元前360—前270年）开创了怀疑主义运动，后来**塞克斯都·恩披里柯**在《皮浪主义纲要》中对其作了描述。把同样有分量的论证对立起来会导致**悬置判断**，而宁静（**心灵宁静**）“就像影子跟随身体一样”随之而来（《纲要》I.29）。与独断的怀疑论者不同，皮浪主义者甚至不断言知识是不可能的。蒙田复兴了这一传统。分支：古代哲学（希腊化时期认识论）。'] },
+        '埃利斯的**皮浪**（约公元前360—前270年）开创了怀疑主义运动，后来**塞克斯都·恩披里柯**在《皮浪主义纲要》中对其作了描述。把同样有分量的论证对立起来会导致**悬置判断**，而**心灵的宁静**“就像影子跟随身体一样”随之而来（《纲要》I.29）。与独断的怀疑论者不同，皮浪主义者甚至不断言知识是不可能的。蒙田复兴了这一传统。分支：古代哲学（希腊化时期认识论）。'] },
 
   { id: 'machiavelli-feared', k: ['political-realism', 'virtu', 'dirty-hands'], c: 'political', l: 1, p: ['machiavelli'],
     s: ['A new ruler asks his adviser whether it is better to be loved or feared. The adviser says it would be best to be both, but since that is difficult, it is much safer to be feared, provided the ruler avoids being hated.',
@@ -239,7 +239,7 @@ EM.addScenarios([
     s: ['After a performance of a play in which a good king discovers he has unknowingly killed his father and married his mother, the audience leaves shaken and in tears, yet strangely relieved and lighter than before.',
       '一部戏剧讲述一位贤明的国王发现自己在不知情中杀了父亲、娶了母亲。演出结束后，观众离开时震惊而流泪，却奇怪地感到释然，比之前更轻松。'],
     q: ['What did Aristotle call this effect of tragedy?', '亚里士多德把悲剧的这种效果称为什么？'],
-    o: [['Catharsis: the purging or clarification of pity and fear', '净化：对怜悯与恐惧的宣泄或澄清'], ['Mimesis: imitation', '摹仿'], ['Akrasia: weakness of will', '意志薄弱'], ['Ataraxia: tranquillity', '心灵宁静']],
+    o: [['Catharsis: the purging or clarification of pity and fear', '净化：对怜悯与恐惧的宣泄或澄清'], ['Mimesis: imitation', '摹仿'], ['Akrasia: weakness of will', '意志薄弱'], ['Ataraxia: tranquillity', '心灵的宁静']],
     a: 0,
     x: ['In the *Poetics* (ch. 6), **Aristotle** defines tragedy as an imitation (**mimesis**) of a serious action which, through pity and fear, accomplishes the **catharsis** of such emotions. Sophocles’ *Oedipus the King*, described here, was his model tragedy. Aristotle was partly answering **Plato**, who in the *Republic* worried that poetry feeds and strengthens the passions. Scholars still debate whether catharsis means purgation, purification or intellectual clarification. Branch: aesthetics.',
         '在《诗学》第六章中，**亚里士多德**把悲剧定义为对一个严肃行动的摹仿（**摹仿**），它通过怜悯与恐惧使这些情感得到**净化**。这里描述的索福克勒斯的《俄狄浦斯王》是他心目中的典范悲剧。亚里士多德部分地是在回应**柏拉图**，后者在《理想国》中担心诗歌会滋养和强化激情。学者们至今仍在争论净化究竟指宣泄、纯化还是理智上的澄清。分支：美学。'] },
@@ -275,10 +275,10 @@ EM.addScenarios([
     s: ['A student tries to define “game”: must it have winners? (Solitaire, ring-a-ring-o’-roses?) Competition? Skill? Luck? Rules? Every definition leaves some game out or lets in something that isn’t a game. Yet everyone uses the word perfectly well.',
       '一名学生试图给“游戏”下定义：游戏必须有赢家吗？（单人纸牌、转圈圈游戏呢？）必须有竞争吗？技巧？运气？规则？每一个定义要么漏掉某些游戏，要么把不是游戏的东西包括了进来。然而每个人都能很好地使用这个词。'],
     q: ['What did Wittgenstein conclude from this example?', '维特根斯坦从这个例子中得出了什么结论？'],
-    o: [['Games share no single common essence, only overlapping similarities: “family resemblances”', '游戏没有单一的共同本质，只有交叉重叠的相似性：“家族相似”'], ['“Game” is a meaningless word', '“游戏”是一个没有意义的词'], ['Every word must have a strict definition', '每个词都必须有严格的定义'], ['Only board games are real games', '只有棋盘游戏才是真正的游戏']],
+    o: [['Games share no single common essence, only overlapping similarities: “family resemblances”', '游戏没有单一的共同本质，只有交叉重叠的相似性：“家族相似性”'], ['“Game” is a meaningless word', '“游戏”是一个没有意义的词'], ['Every word must have a strict definition', '每个词都必须有严格的定义'], ['Only board games are real games', '只有棋盘游戏才是真正的游戏']],
     a: 0,
     x: ['In *Philosophical Investigations* §§66–67 (1953), **Ludwig Wittgenstein** says: “Don’t think, but look!” and finds “a complicated network of similarities overlapping and criss-crossing”, which he calls **family resemblances**. The meaning of a word lies in its use in **language games**, not in a hidden essence. This challenged the Socratic search for definitions and his own earlier *Tractatus*. Branch: philosophy of language.',
-        '在《哲学研究》第66—67节（1953年）中，**路德维希·维特根斯坦**说：“不要想，而要看！”他发现了“一个相互重叠、交叉的复杂的相似性网络”，并称之为**家族相似**。一个词的意义在于它在**语言游戏**中的用法，而不在于某种隐藏的本质。这挑战了苏格拉底对定义的探求，也挑战了他自己早期的《逻辑哲学论》。分支：语言哲学。'] },
+        '在《哲学研究》第66—67节（1953年）中，**路德维希·维特根斯坦**说：“不要想，而要看！”他发现了“一个相互重叠、交叉的复杂的相似性网络”，并称之为**家族相似性**。一个词的意义在于它在**语言游戏**中的用法，而不在于某种隐藏的本质。这挑战了苏格拉底对定义的探求，也挑战了他自己早期的《逻辑哲学论》。分支：语言哲学。'] },
 
   { id: 'reference-letter', k: ['implicature'], c: 'language', l: 2, p: ['grice'],
     s: ['A professor writes a reference for a student applying for a philosophy post: “Mr X’s command of English is excellent, and his attendance at tutorials has been regular. Yours, etc.” The letter says nothing false, yet the committee understands it as a poor recommendation.',
@@ -314,5 +314,5 @@ EM.addScenarios([
     o: [['Quine’s indeterminacy of translation', '蒯因的翻译的不确定性'], ['Frege’s sense and reference', '弗雷格的涵义与指称'], ['Kripke’s rigid designators', '克里普克的严格指示词'], ['Austin’s speech acts', '奥斯汀的言语行为']],
     a: 0,
     x: ['In *Word and Object* (1960), **W. V. O. Quine** imagines “radical translation” of a wholly unknown language. All the evidence (the speaker’s assent and dissent in observable situations) is compatible with incompatible translation manuals, so there is no fact of the matter about which is correct: the **indeterminacy of translation**. Quine used it to attack the idea of meanings as fixed mental entities. Branch: philosophy of language.',
-        '在《语词和对象》（1960年）中，**W·V·O·蒯因**设想对一种完全未知的语言进行“彻底翻译”。所有的证据（说话者在可观察情境中的同意与否定）都与互不相容的翻译手册相一致，所以关于哪一种是正确的并不存在事实：这就是**翻译的不确定性**。蒯因用它来抨击把意义视为固定的心理实体的观念。分支：语言哲学。'] }
+        '在《语词和对象》（1960年）中，**威拉德·范·奥曼·蒯因**设想对一种完全未知的语言进行“彻底翻译”。所有的证据（说话者在可观察情境中的同意与否定）都与互不相容的翻译手册相一致，所以关于哪一种是正确的并不存在事实：这就是**翻译的不确定性**。蒯因用它来抨击把意义视为固定的心理实体的观念。分支：语言哲学。'] }
 ]);
